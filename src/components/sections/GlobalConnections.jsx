@@ -2,9 +2,10 @@
 
 import { useEffect, useRef, useState } from "react";
 import Image from "next/image";
-import { MotionConfig, motion, useInView, useReducedMotion } from "framer-motion";
+import { MotionConfig, animate, motion, useInView, useReducedMotion } from "framer-motion";
 import { ease } from "@/components/ui/Reveal";
 import { climbDuration, formatCount, nextTarget, valueAt } from "@/lib/countUp.mjs";
+import { EXTRA_CITIES, LINK_LIFE_MS, MAX_ACTIVE, nextDelay, pickCity, remember } from "@/lib/mapLinks.mjs";
 import { interTight } from "@/styles/fonts";
 import { Pill } from "./kit";
 
@@ -33,16 +34,18 @@ const links = [
   ["sydney", "dhaka"]
 ];
 
-const arc = (from, to) => {
-  const a = cities[from];
-  const b = cities[to];
+const curve = (a, b) => {
   const mx = (a.x + b.x) / 2;
   const my = (a.y + b.y) / 2;
   const lift = Math.hypot(b.x - a.x, b.y - a.y) * 0.22;
   return `M${a.x} ${a.y} Q${mx} ${my - lift} ${b.x} ${b.y}`;
 };
+const arc = (from, to) => curve(cities[from], cities[to]);
 
-const POLL_MS = 45_000;
+// How often the counter asks the API for the real number while it is on screen. The server refreshes its copy about every 15 s.
+const POLL_MS = 20_000;
+// One gentle curve for everything that moves on the map.
+const glide = [0.45, 0, 0.2, 1];
 
 /** The black counter: starts from the real number, climbs to it once when it scrolls into view, then follows the real count as it grows. */
 function ReachCounter({ initial }) {
@@ -120,6 +123,103 @@ function ReachCounter({ initial }) {
   );
 }
 
+/**
+ * One extra city lighting up for a moment: the city appears, a line grows from it to its hub, a spark rides the tip of the line, the hub
+ * gives a soft pulse when it arrives, and everything fades away.
+ *
+ * DECORATIVE ONLY. These cities are not real visitors or conversations and have nothing to do with the "People reached" counter: they
+ * never read it, change it or stand for it. Do not connect them.
+ */
+function ExtraLink({ city }) {
+  const hub = cities[city.hub];
+  const path = curve(city, hub);
+  const lineRef = useRef(null);
+  const sparkRef = useRef(null);
+  const life = LINK_LIFE_MS / 1000;
+  const draw = { delay: 0.6, duration: 1.9, ease: glide };
+
+  // The spark rides the tip of the growing line, on the same curve and timing; it moves by changing one attribute, with no React render.
+  useEffect(() => {
+    const line = lineRef.current;
+    const spark = sparkRef.current;
+    if (!line || !spark) return undefined;
+    const length = line.getTotalLength();
+    const controls = animate(0, 1, {
+      ...draw,
+      onUpdate: (t) => {
+        const point = line.getPointAtLength(length * t);
+        spark.setAttribute("transform", `translate(${point.x} ${point.y})`);
+        spark.style.opacity = String(t < 0.1 ? t / 0.1 : t > 0.9 ? (1 - t) / 0.1 : 1);
+      },
+      onComplete: () => {
+        spark.style.opacity = "0";
+      }
+    });
+    return () => controls.stop();
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
+
+  return (
+    <motion.g initial={{ opacity: 0 }} animate={{ opacity: [0, 1, 1, 0] }} transition={{ duration: life, times: [0, 0.06, 0.74, 1], ease: "linear" }}>
+      <motion.path d={path} fill="none" stroke="#F20D45" strokeWidth="9" strokeLinecap="round" opacity=".12" initial={{ pathLength: 0 }} animate={{ pathLength: 1 }} transition={draw} />
+      <motion.path ref={lineRef} d={path} fill="none" stroke="#F20D45" strokeWidth="2" strokeLinecap="round" opacity=".85" initial={{ pathLength: 0 }} animate={{ pathLength: 1 }} transition={draw} />
+      <g ref={sparkRef} style={{ opacity: 0 }}>
+        <circle r="9" fill="#F20D45" opacity=".22" />
+        <circle r="3.4" fill="#fff" stroke="#F20D45" strokeWidth="1.5" />
+      </g>
+      <g transform={`translate(${city.x} ${city.y})`}>
+        <motion.circle fill="none" stroke="#F20D45" strokeWidth="1.5" initial={{ r: 5, opacity: 0 }} animate={{ r: [5, 26], opacity: [0.5, 0] }} transition={{ duration: 2, delay: 0.15, ease: "easeOut" }} />
+        <motion.circle fill="#F20D45" stroke="#fff" strokeWidth="1.6" initial={{ r: 0 }} animate={{ r: 4.6 }} transition={{ duration: 0.5, ease: "easeOut" }} />
+      </g>
+      <g transform={`translate(${hub.x} ${hub.y})`}>
+        <motion.circle fill="none" stroke="#F20D45" strokeWidth="1.8" initial={{ r: 8, opacity: 0 }} animate={{ r: [8, 36], opacity: [0.6, 0] }} transition={{ duration: 1.8, delay: 0.6 + 1.9, ease: "easeOut" }} />
+      </g>
+    </motion.g>
+  );
+}
+
+/** Every few seconds a different city lights up and links to a hub, never more than MAX_ACTIVE at a time. Decorative only, see ExtraLink. */
+function ExtraLinks({ live }) {
+  const [active, setActive] = useState([]);
+
+  useEffect(() => {
+    if (!live) {
+      setActive([]);
+      return undefined;
+    }
+    let current = [];
+    let recent = [];
+    let count = 0;
+    let timer;
+    const removers = new Set();
+    const spawn = () => {
+      if (document.visibilityState === "visible" && current.length < MAX_ACTIVE) {
+        const city = pickCity(EXTRA_CITIES, current.map((item) => item.id), recent);
+        if (city) {
+          const key = `${city.id}-${count++}`;
+          recent = remember(recent, city.id);
+          current = [...current, { key, city }];
+          setActive(current);
+          const remove = setTimeout(() => {
+            removers.delete(remove);
+            current = current.filter((item) => item.key !== key);
+            setActive(current);
+          }, LINK_LIFE_MS);
+          removers.add(remove);
+        }
+      }
+      timer = setTimeout(spawn, nextDelay());
+    };
+    timer = setTimeout(spawn, 2200);
+    return () => {
+      clearTimeout(timer);
+      removers.forEach(clearTimeout);
+    };
+  }, [live]);
+
+  return active.map((item) => <ExtraLink key={item.key} city={item.city} />);
+}
+
 function Network({ live }) {
   return (
     <svg aria-hidden viewBox={`0 0 ${MAP_W} ${MAP_H}`} className="absolute inset-0 h-full w-full" preserveAspectRatio="none">
@@ -129,11 +229,18 @@ function Network({ live }) {
           <stop offset=".5" stopColor="#F20D45" stopOpacity=".85" />
           <stop offset="1" stopColor="#FFB020" stopOpacity=".6" />
         </linearGradient>
+        <radialGradient id="gc-glow">
+          <stop offset="0" stopColor="#F20D45" stopOpacity=".32" />
+          <stop offset="1" stopColor="#F20D45" stopOpacity="0" />
+        </radialGradient>
       </defs>
       {links.map(([from, to], index) => {
         const path = arc(from, to);
+        const trip = 3.8 + (index % 4) * 0.6;
+        const begin = `${2.4 + index * 0.35}s`;
         return (
           <g key={`${from}-${to}`}>
+            <motion.path d={path} fill="none" stroke="#F20D45" strokeWidth="8" strokeLinecap="round" initial={{ pathLength: 0, opacity: 0 }} whileInView={{ pathLength: 1, opacity: 0.1 }} viewport={{ once: true, margin: "-60px" }} transition={{ duration: 1.8, delay: 0.7 + index * 0.18, ease: glide }} />
             <motion.path
               d={path}
               fill="none"
@@ -143,13 +250,15 @@ function Network({ live }) {
               initial={{ pathLength: 0, opacity: 0 }}
               whileInView={{ pathLength: 1, opacity: 1 }}
               viewport={{ once: true, margin: "-60px" }}
-              transition={{ duration: 1.5, delay: 0.7 + index * 0.18, ease: "easeInOut" }}
+              transition={{ duration: 1.8, delay: 0.7 + index * 0.18, ease: glide }}
             />
             {live && (
-              <circle r="3.6" fill="#fff" stroke="#F20D45" strokeWidth="1.6">
-                <animateMotion dur={`${3.4 + (index % 4) * 0.5}s`} begin={`${2.4 + index * 0.35}s`} repeatCount="indefinite" path={path} keyPoints={index % 2 ? "1;0" : "0;1"} keyTimes="0;1" calcMode="linear" />
-                <animate attributeName="opacity" values="0;1;1;0" keyTimes="0;.12;.88;1" dur={`${3.4 + (index % 4) * 0.5}s`} begin={`${2.4 + index * 0.35}s`} repeatCount="indefinite" />
-              </circle>
+              <g>
+                <circle r="9" fill="#F20D45" opacity=".2" />
+                <circle r="3.4" fill="#fff" stroke="#F20D45" strokeWidth="1.5" />
+                <animateMotion dur={`${trip}s`} begin={begin} repeatCount="indefinite" path={path} keyPoints={index % 2 ? "1;0" : "0;1"} keyTimes="0;1" calcMode="spline" keySplines=".45 0 .2 1" />
+                <animate attributeName="opacity" values="0;1;1;0" keyTimes="0;.14;.86;1" dur={`${trip}s`} begin={begin} repeatCount="indefinite" />
+              </g>
             )}
           </g>
         );
@@ -158,12 +267,13 @@ function Network({ live }) {
         <g key={name} transform={`translate(${point.x} ${point.y})`}>
           {live && (
             <>
-              <motion.circle r="9" fill="none" stroke="#F20D45" strokeWidth="2" initial={{ opacity: 0 }} animate={{ r: [8, 30], opacity: [0.7, 0] }} transition={{ duration: 2.6, delay: 1.2 + index * 0.45, repeat: Infinity, ease: "easeOut" }} />
-              <motion.circle r="9" fill="none" stroke="#F20D45" strokeWidth="1.5" initial={{ opacity: 0 }} animate={{ r: [8, 30], opacity: [0.5, 0] }} transition={{ duration: 2.6, delay: 2.5 + index * 0.45, repeat: Infinity, ease: "easeOut" }} />
+              <motion.circle r="26" fill="url(#gc-glow)" initial={{ opacity: 0 }} animate={{ opacity: [0, 0.8, 0] }} transition={{ duration: 3.6, delay: 1 + index * 0.5, repeat: Infinity, ease: "easeInOut" }} />
+              <motion.circle r="8" fill="none" stroke="#F20D45" strokeWidth="1.6" initial={{ opacity: 0 }} animate={{ r: [8, 30], opacity: [0.5, 0] }} transition={{ duration: 3.2, delay: 1.2 + index * 0.45, repeat: Infinity, ease: "easeOut" }} />
             </>
           )}
         </g>
       ))}
+      <ExtraLinks live={live} />
     </svg>
   );
 }
@@ -174,7 +284,10 @@ function Network({ live }) {
  */
 export default function GlobalConnections({ initialReach = null }) {
   const reduce = useReducedMotion();
-  const live = !reduce;
+  const mapRef = useRef(null);
+  // The map only moves while it is on screen (a little before and after), so it costs nothing the rest of the time.
+  const inView = useInView(mapRef, { margin: "120px 0px 120px 0px" });
+  const live = inView && !reduce;
 
   return (
     <MotionConfig reducedMotion="user">
@@ -203,11 +316,11 @@ export default function GlobalConnections({ initialReach = null }) {
             transition={{ duration: 1.3, ease }}
             className="relative mx-auto mt-6 w-full max-w-[1180px] md:mt-3"
           >
-            <div className="relative isolate" style={{ aspectRatio: `${MAP_W} / ${MAP_H}` }}>
+            <div ref={mapRef} className="relative isolate" style={{ aspectRatio: `${MAP_W} / ${MAP_H}` }}>
               <Image src="/images/world-connections.jpg" alt="World map with customer conversations connecting New York, London, Dubai, Dhaka, Singapore and Sydney" width={MAP_W} height={MAP_H} priority={false} sizes="(min-width: 1280px) 1180px, 100vw" className="absolute inset-0 h-full w-full select-none object-contain" />
               {live && (
-                // The same picture again, lit up and fading in and out over itself: the golden city lights twinkle.
-                <motion.div aria-hidden initial={{ opacity: 0 }} animate={{ opacity: [0, 0.55, 0] }} transition={{ duration: 4.2, repeat: Infinity, ease: "easeInOut", delay: 1.6 }} className="pointer-events-none absolute inset-0 mix-blend-screen" style={{ filter: "brightness(1.5) saturate(1.5)" }}>
+                // The same picture again, lit up and fading in and out over itself: the golden city lights twinkle. Left out on phones, where a full-picture blend is the costly part.
+                <motion.div aria-hidden initial={{ opacity: 0 }} animate={{ opacity: [0, 0.5, 0] }} transition={{ duration: 6, repeat: Infinity, ease: "easeInOut", delay: 1.6 }} className="pointer-events-none absolute inset-0 hidden mix-blend-screen sm:block" style={{ filter: "brightness(1.5) saturate(1.5)" }}>
                   <Image src="/images/world-connections.jpg" alt="" width={MAP_W} height={MAP_H} sizes="1180px" className="h-full w-full object-contain" />
                 </motion.div>
               )}

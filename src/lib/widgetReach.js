@@ -4,7 +4,7 @@ import { apiUrl } from "@/data/site";
 //
 // There is no built-in number to fall back on: if the API cannot give an honest one, this returns null and the page leaves the counter out
 // rather than showing something made up.
-export const REACH_REVALIDATE_SECONDS = 30;
+export const REACH_REVALIDATE_SECONDS = 15;
 
 export async function getWidgetReach() {
   try {
