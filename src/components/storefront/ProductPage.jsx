@@ -175,7 +175,9 @@ export default function ProductPage({ token, product }) {
   const [senderNumber, setSenderNumber] = useState("");
   const [tab, setTab] = useState("description");
 
-  const unit = product.salePrice ?? product.price;
+  // A choice the business gave its own price (a flavour that costs more or less) sells at that price; any other costs the product price.
+  const ownPrice = option && product.optionPrices ? product.optionPrices[option] ?? null : null;
+  const unit = ownPrice ?? product.salePrice ?? product.price;
   // With stock counted per option, how many can be ordered depends on the option chosen.
   const maxQuantity = product.optionStock && option ? Math.min(product.maxQuantity, product.optionStock[option] ?? 0) : product.maxQuantity;
   const quantity = Math.min(Math.max(Number(form.quantity) || 1, 1), Math.max(maxQuantity, 1));
@@ -328,11 +330,11 @@ export default function ProductPage({ token, product }) {
 
         <div className="px-5 pt-6 md:px-0 md:pt-0">
           <h1 className="text-2xl font-extrabold leading-tight tracking-tight md:text-3xl">{product.name}</h1>
-          <p className="mt-1 text-sm text-neutral-500">Code {product.code}</p>
+          <p className="mt-1 text-sm text-neutral-500">Code {product.code}{product.weightGrams ? ` · ${product.weightGrams} g` : ""}</p>
 
           <div className="mt-4 flex flex-wrap items-center gap-3">
-            <Price currency={product.currency} price={product.price} salePrice={product.salePrice} size="text-3xl md:text-4xl" />
-            {off > 0 && <span className="rounded-full bg-red-50 px-2.5 py-1 text-sm font-bold text-red-700">−{off}%</span>}
+            <Price currency={product.currency} price={ownPrice ?? product.price} salePrice={ownPrice !== null ? null : product.salePrice} size="text-3xl md:text-4xl" />
+            {ownPrice === null && off > 0 && <span className="rounded-full bg-red-50 px-2.5 py-1 text-sm font-bold text-red-700">−{off}%</span>}
           </div>
           <p className={`mt-3 inline-flex items-center gap-2 text-sm font-semibold ${product.inStock ? "text-emerald-700" : "text-red-700"}`}>
             <span className={`h-2 w-2 rounded-full ${product.inStock ? "bg-emerald-600" : "bg-red-600"}`} aria-hidden="true" />
