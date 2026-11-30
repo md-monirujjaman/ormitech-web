@@ -115,10 +115,10 @@ function ReachCounter({ initial }) {
 
   return (
     <div ref={ref} className="text-center">
-      <p className="text-[56px] font-extrabold leading-none tracking-[-0.04em] text-[#0B0D12] tabular-nums sm:text-[80px]" aria-label={`${formatCount(target)} people reached so far`}>
+      <p className="text-[56px] font-extrabold leading-none tracking-[-0.04em] text-[#0B0D12] tabular-nums sm:text-[80px]" aria-label={`${formatCount(target)} people reached so far across every channel`}>
         <span aria-hidden>{formatCount(seen ? (shown ?? target) : 0)}</span>
       </p>
-      <p className="mt-3 text-[13px] font-medium tracking-[.02em] text-slate-500 sm:text-sm">People reached so far · via the widget</p>
+      <p className="mt-3 text-[13px] font-medium tracking-[.02em] text-slate-500 sm:text-sm">People reached so far · across every channel</p>
     </div>
   );
 }
