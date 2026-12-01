@@ -8,7 +8,8 @@ import { interTight } from "@/styles/fonts";
 
 // Enquiry types that other pages can link to with /contact?topic=…
 const TOPICS = {
-  enterprise: { label: "Enterprise enquiry", message: "I’d like to discuss Enterprise pricing for my business." }
+  enterprise: { label: "Enterprise enquiry", subject: "Enterprise enquiry", message: "I’d like to discuss Enterprise pricing for my business." },
+  addons: { label: "Add-on request", subject: "General enquiry", message: "I’d like to add the following add-on to my OrmiTech account: " }
 };
 
 const SUBJECTS = ["General enquiry", "Product demo", "Enterprise enquiry", "Support"];
@@ -67,7 +68,7 @@ export default function Contact({ headingLevel: Heading = "h2" }) {
     const requested = new URLSearchParams(window.location.search).get("topic");
     if (!requested || !TOPICS[requested]) return;
     setTopic(requested);
-    setSubject("Enterprise enquiry");
+    setSubject(TOPICS[requested].subject);
     if (messageRef.current && !messageRef.current.value) messageRef.current.value = TOPICS[requested].message;
   }, []);
 
