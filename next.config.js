@@ -4,10 +4,43 @@
 // default is repeated here rather than shared.
 const appUrl = (process.env.NEXT_PUBLIC_APP_URL || "https://app.ormitechit.com").replace(/\/+$/, "");
 
+// Content-Security-Policy, Report-Only for now: it only reports violations (via the browser devtools console; no
+// report-uri is wired up yet), it never blocks anything. The known gap before this can be enforced is the inline
+// GA bootstrap script and the JSON-LD <script type="application/ld+json"> tags (OrganizationJsonLd, FaqJsonLd,
+// blog post JSON-LD) — inline <script> elements are governed by script-src regardless of their `type`, and this
+// policy has no 'unsafe-inline' and no nonce for them on purpose, so Report-Only will show exactly those
+// violations. See docs/security-headers.md for what to do with the reports and how to enforce safely (nonce via
+// middleware, or hashing the two is fragile here because gaMeasurementId and the JSON-LD payload differ per
+// build/page).
+const CSP_REPORT_ONLY = [
+  "default-src 'self'",
+  "script-src 'self' https://www.googletagmanager.com",
+  "style-src 'self' 'unsafe-inline'",
+  "font-src 'self'",
+  "img-src 'self' https: data:",
+  "connect-src 'self' https://api.ormitechit.com https://www.google-analytics.com https://www.googletagmanager.com https://region1.google-analytics.com",
+  "frame-ancestors 'none'",
+  "base-uri 'self'",
+  "form-action 'self'",
+  "object-src 'none'"
+].join("; ");
+
+const securityHeaders = [
+  { key: "X-Content-Type-Options", value: "nosniff" },
+  { key: "X-Frame-Options", value: "DENY" },
+  { key: "Referrer-Policy", value: "strict-origin-when-cross-origin" },
+  { key: "Strict-Transport-Security", value: "max-age=63072000; includeSubDomains" },
+  { key: "Permissions-Policy", value: "geolocation=(), camera=(), microphone=()" },
+  { key: "Content-Security-Policy-Report-Only", value: CSP_REPORT_ONLY }
+];
+
 const nextConfig = {
   images: {
     remotePatterns: [],
     formats: ["image/avif", "image/webp"]
+  },
+  async headers() {
+    return [{ source: "/:path*", headers: securityHeaders }];
   },
   // Pull only the icons and components that are used out of these barrel packages, so less JavaScript ships to phones.
   experimental: {
