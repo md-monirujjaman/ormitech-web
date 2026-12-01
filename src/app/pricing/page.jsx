@@ -1,6 +1,7 @@
 import Footer from "@/components/common/Footer";
 import Navbar from "@/components/common/Navbar";
 import SimpleCTA from "@/components/common/SimpleCTA";
+import AddonsSection from "@/components/pricing/AddonsSection";
 import BusinessImpact from "@/components/pricing/BusinessImpact";
 import EnterpriseSection from "@/components/pricing/EnterpriseSection";
 import PlanComparison from "@/components/pricing/PlanComparison";
@@ -13,6 +14,7 @@ import FaqJsonLd from "@/components/ui/FaqJsonLd";
 import FaqSection from "@/components/ui/FaqSection";
 import { MotionProvider } from "@/components/ui/Reveal";
 import { buildFaq } from "@/data/pricing";
+import { getLiveAddons } from "@/lib/liveAddons";
 import { getLivePricing } from "@/lib/livePricing";
 import { interTight } from "@/styles/fonts";
 import { buildMetadata } from "@/lib/seo";
@@ -28,7 +30,7 @@ export const metadata = buildMetadata({ title, description, path: "/pricing", ab
 export const revalidate = 60;
 
 export default async function PricingPage() {
-  const pricing = await getLivePricing();
+  const [pricing, addons] = await Promise.all([getLivePricing(), getLiveAddons()]);
   const { plans, enterprisePlan } = pricing;
   const freePlan = plans.find(plan => plan.id === "free") ?? plans[0];
   const faq = buildFaq(freePlan);
@@ -42,6 +44,7 @@ export default async function PricingPage() {
           <ScrollProgress />
           <PricingPlans />
           <PlanComparison />
+          <AddonsSection addons={addons} />
           <PricingValue />
           <BusinessImpact />
           <PlanFinder />
