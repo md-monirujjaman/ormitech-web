@@ -4,7 +4,6 @@ import { ease } from "@/components/ui/Reveal";
 
 // Small building blocks shared by the redesigned home sections.
 export const fadeUp = { hidden: { opacity: 0, y: 22 }, show: { opacity: 1, y: 0, transition: { duration: 0.6, ease } } };
-export const fadeLeft = { hidden: { opacity: 0, x: -22 }, show: { opacity: 1, x: 0, transition: { duration: 0.55, ease } } };
 export const stagger = (gap = 0.09, delay = 0.1) => ({ hidden: {}, show: { transition: { staggerChildren: gap, delayChildren: delay } } });
 export const viewOnce = { once: true, margin: "-70px" };
 
@@ -30,4 +29,3 @@ export function DotGrid({ className = "", cols = 3, rows = 4 }) {
   );
 }
 
-export const headingClass = "mt-5 text-[32px] font-bold leading-[1.08] tracking-[-0.025em] text-[#0B0D12] [text-wrap:balance] sm:text-[42px]";

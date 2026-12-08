@@ -1,90 +1,57 @@
-"use client";
-
-import { useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
-import { Facebook, Instagram, Linkedin, X, Youtube } from "@thesvg/react";
-import { AnimatePresence, motion } from "framer-motion";
 
-const MotionLink = motion.create(Link);
-const MotionAnchor = motion.create("a");
-const isExternal = href => href.startsWith("http");
+const isExternal = href => /^(https?:|mailto:)/.test(href);
+const ring = "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#F43F5E]/70 focus-visible:ring-offset-2 focus-visible:ring-offset-[#09090D]";
 
-// Full-colour official brand marks (thesvg.org "default" variant) and the glow each button takes on hover.
-const BRANDS = {
-  Facebook: [Facebook, "#1877F2"],
-  Instagram: [Instagram, "#E1306C"],
-  LinkedIn: [Linkedin, "#0A66C2"],
-  YouTube: [Youtube, "#FF0000"],
-  X: [X, "#FFFFFF"]
-};
-
-const spring = { type: "spring", stiffness: 420, damping: 22 };
-
-// Footer text link: slides right and draws an underline on hover, presses in and flashes red when clicked.
+// Footer text link: a small crimson dot fades in beside it and the text turns white on hover or keyboard focus.
 export function FooterLink({ href, children }) {
-  const Tag = isExternal(href) ? MotionAnchor : MotionLink;
+  const Tag = isExternal(href) ? "a" : Link;
   return (
-    <Tag
-      href={href}
-      whileHover={{ x: 4 }}
-      whileTap={{ scale: 0.95, x: 6, color: "#FF5C85" }}
-      transition={spring}
-      className="group/link relative inline-block text-white/60 transition-colors duration-200 hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand/50"
-    >
+    <Tag href={href} className={`group inline-flex items-center gap-1.5 rounded-sm transition-colors hover:text-white focus-visible:text-white ${ring}`}>
+      <span aria-hidden className="h-1 w-1 rounded-full bg-[#F43F5E] opacity-0 transition-opacity group-hover:opacity-100 group-focus-visible:opacity-100" />
       {children}
-      <span aria-hidden className="absolute -bottom-0.5 left-0 h-px w-full origin-left scale-x-0 bg-gradient-to-r from-brand to-[#FF5C85] transition-transform duration-300 group-hover/link:scale-x-100" />
     </Tag>
   );
 }
 
-// The footer logo: a white-lettered copy of the logo, straight on the black footer.
+// The real OrmiTech logo (the white-lettered copy used on dark backgrounds), linking home.
 export function FooterBrand() {
   return (
-    <MotionLink href="/" aria-label="OrmiTech IT home" whileHover={{ y: -2, scale: 1.04 }} whileTap={{ scale: 0.94, rotate: -2 }} transition={spring} className="relative inline-flex rounded-xl focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-brand/50">
-      <Image src="/images/ormitech-logo-dark.webp" alt="OrmiTech IT" width={480} height={135} className="h-14 w-auto object-contain drop-shadow-[0_8px_24px_rgba(242,13,69,.35)]" />
-    </MotionLink>
+    <Link href="/" aria-label="OrmiTech IT home" className={`inline-flex w-fit rounded-xl ${ring}`}>
+      <Image src="/images/ormitech-logo-dark.webp" alt="OrmiTech IT" width={480} height={135} className="h-14 w-auto object-contain" />
+    </Link>
   );
 }
 
-// One social button. Hover lifts it and fills it with the brand colour; a click sends out a ring.
-function Social({ name, href }) {
-  const [Brand, glow] = BRANDS[name];
-  const [burst, setBurst] = useState(0);
+const iconProps = { "aria-hidden": true, focusable: "false", viewBox: "0 0 24 24" };
+const stroke = { fill: "none", stroke: "currentColor", strokeWidth: 2, strokeLinecap: "round", strokeLinejoin: "round", className: "h-4 w-4" };
+const fill = "h-4 w-4 fill-current";
 
-  return (
-    <li className="relative">
-      <MotionAnchor
-        href={href}
-        target="_blank"
-        rel="noopener noreferrer me"
-        aria-label={`OrmiTech on ${name}`}
-        onClick={() => setBurst(value => value + 1)}
-        whileHover={{ y: -6, rotate: -6, scale: 1.08 }}
-        whileTap={{ scale: 0.88, rotate: 0 }}
-        transition={spring}
-        style={{ "--glow": glow }}
-        className="group/social relative flex h-12 w-12 items-center justify-center rounded-2xl bg-white/[.06] ring-1 ring-white/15 backdrop-blur transition-[background-color,box-shadow] duration-300 hover:bg-[color-mix(in_srgb,var(--glow)_22%,transparent)] hover:shadow-[0_0_0_1px_var(--glow),0_16px_32px_-10px_var(--glow)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand/60"
-      >
-        <span className="flex h-8 w-8 items-center justify-center rounded-xl bg-white shadow-[0_6px_14px_-8px_rgba(0,0,0,.8)]">
-          <Brand aria-hidden variant="default" className="h-[22px] w-[22px]" />
-        </span>
-        <AnimatePresence>
-          {burst > 0 && <motion.span key={burst} aria-hidden className="pointer-events-none absolute inset-0 rounded-2xl ring-2" style={{ "--tw-ring-color": glow }} initial={{ scale: 1, opacity: 0.9 }} animate={{ scale: 1.9, opacity: 0 }} exit={{ opacity: 0 }} transition={{ duration: 0.6, ease: "easeOut" }} />}
-        </AnimatePresence>
-        <span aria-hidden className="pointer-events-none absolute -top-10 left-1/2 -translate-x-1/2 translate-y-1.5 whitespace-nowrap rounded-lg bg-white px-2.5 py-1 text-[11px] font-semibold text-[#0B0D12] opacity-0 shadow-lg transition-[opacity,transform] duration-200 group-hover/social:translate-y-0 group-hover/social:opacity-100">
-          {name}
-        </span>
-      </MotionAnchor>
-    </li>
-  );
-}
+const ICONS = {
+  Facebook: <svg {...iconProps} className={fill}><path d="M13.5 9H16V6h-2.5C11.57 6 10 7.57 10 9.5V11H8v3h2v7h3v-7h2.3l.7-3H13v-1.5c0-.28.22-.5.5-.5z" /></svg>,
+  Instagram: <svg {...iconProps} {...stroke}><rect x="2" y="2" width="20" height="20" rx="5" ry="5" /><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z" /><line x1="17.5" y1="6.5" x2="17.51" y2="6.5" /></svg>,
+  LinkedIn: <svg {...iconProps} className={fill}><path d="M6.94 8.5H4V19h2.94V8.5zM5.47 4a1.72 1.72 0 1 0 0 3.44 1.72 1.72 0 0 0 0-3.44zM20 12.82c0-2.96-1.58-4.34-3.68-4.34-1.7 0-2.46.94-2.88 1.6V8.5H10.5c.04.88 0 10.5 0 10.5h2.94v-5.86c0-.31.02-.63.11-.85.25-.63.82-1.28 1.78-1.28 1.25 0 1.75.96 1.75 2.36V19H20v-6.18z" /></svg>,
+  YouTube: <svg {...iconProps} className={fill}><path d="M21.58 7.19a2.75 2.75 0 0 0-1.94-1.95C17.93 4.78 12 4.78 12 4.78s-5.93 0-7.64.46a2.75 2.75 0 0 0-1.94 1.95A28.7 28.7 0 0 0 2 12a28.7 28.7 0 0 0 .42 4.81 2.75 2.75 0 0 0 1.94 1.95c1.71.46 7.64.46 7.64.46s5.93 0 7.64-.46a2.75 2.75 0 0 0 1.94-1.95A28.7 28.7 0 0 0 22 12a28.7 28.7 0 0 0-.42-4.81zM10 15V9l5.2 3L10 15z" /></svg>,
+  X: <svg {...iconProps} className="h-3.5 w-3.5 fill-current"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z" /></svg>
+};
 
+// Social tiles: lift on hover and fill with the crimson glow.
 export function FooterSocials({ profiles }) {
   return (
-    <ul className="flex items-center gap-3.5">
+    <ul className="flex flex-wrap items-center gap-2.5">
       {profiles.map(([name, href]) => (
-        <Social key={name} name={name} href={href} />
+        <li key={name}>
+          <a
+            href={href}
+            target="_blank"
+            rel="noopener noreferrer me"
+            aria-label={`OrmiTech on ${name}`}
+            className={`flex h-9 w-9 items-center justify-center rounded-[10px] border border-white/10 bg-gradient-to-b from-white/[.06] to-white/[.02] text-[#E4E4E7] shadow-[inset_0_1px_0_rgba(255,255,255,.08),0_4px_12px_-4px_rgba(0,0,0,.5)] transition duration-200 hover:-translate-y-0.5 hover:border-[#E11D48]/65 hover:from-[#E11D48]/25 hover:to-[#9E1F38]/15 hover:text-white hover:shadow-[inset_0_1px_0_rgba(255,255,255,.14),0_8px_20px_-6px_rgba(225,29,72,.45)] focus-visible:-translate-y-0.5 focus-visible:border-[#E11D48]/65 focus-visible:text-white motion-reduce:transition-none motion-reduce:hover:translate-y-0 ${ring}`}
+          >
+            {ICONS[name]}
+          </a>
+        </li>
       ))}
     </ul>
   );
