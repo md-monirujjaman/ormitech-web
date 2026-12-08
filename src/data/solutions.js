@@ -3,9 +3,6 @@
 // here names prices, plan limits, customers, statistics, integrations or competitors. Keyword targeting comes
 // from OrmiTech_Raw_Keywords_1.xlsx (SEO sheets); each page owns a different primary keyword to avoid cannibalization.
 
-const coreEntity =
-  "OrmiTech is an AI-powered customer communication platform. It brings Facebook, Instagram, WhatsApp and website chat into one shared inbox, answers routine questions with AI, and hands conversations to your team when a person is needed.";
-
 export const solutionPages = [
   {
     slug: "whatsapp-ai-chatbot",
@@ -335,20 +332,8 @@ export const relatedLabels = {
   "/pricing": { title: "Pricing", text: "Compare plans and start free." }
 };
 
-export { coreEntity };
-
-// Direct-answer blocks (AEO/GEO) for the homepage and Product pages. Facts match copy already on the site.
+// Direct-answer blocks (AEO/GEO) for the Product pages. Facts match copy already on the site.
 export const answerBlocks = {
-  home: {
-    heading: "What is OrmiTech?",
-    definition: coreEntity,
-    facts: [
-      ["What it does", "Unifies customer conversations, answers routine questions with AI, automates routing and follow-ups, and tracks leads and orders"],
-      ["Who it is for", "Businesses that talk to customers on social media, messaging apps and website chat, such as online shops, service businesses, education, real estate and healthcare teams"],
-      ["Channels", "Facebook, Instagram, WhatsApp and website chat"],
-      ["How people stay in control", "Human handover at any point, with context, and rules your team approves"]
-    ]
-  },
   product: {
     heading: "What does the OrmiTech platform include?",
     definition:
