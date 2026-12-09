@@ -3,14 +3,35 @@
 import { useEffect, useRef, useState } from "react";
 import Image from "next/image";
 import { AnimatePresence, MotionConfig, motion, useInView, useReducedMotion } from "framer-motion";
-import { Camera, Check, CheckCheck, Moon, PackageCheck, Send, Star, Truck } from "lucide-react";
+import { Camera, Check, CheckCheck, ChevronLeft, Moon, PackageCheck, Phone as PhoneIcon, Send, Star, Truck, Video, X } from "lucide-react";
+import { Messenger } from "@thesvg/react";
+import ChannelLogo from "@/components/common/ChannelLogo";
+import { markPath, markViewBox } from "@/data/ormitechMark";
 import { interTight } from "@/styles/fonts";
 
 // "Finally, every conversation runs itself": five jobs the AI does, played as a customer journey. The stage list on the left drives what the
 // phone and the workspace on the right show. It is an illustration of the product, not live data.
 
-const channels = ["Instagram DM", "WhatsApp", "Messenger", "Web Chat"];
-const STAGE_MS = 4200;
+// Each channel gets its own phone skin, so the chat looks like the app the customer really uses.
+const channels = [
+  { id: "Messenger", label: "Messenger", short: "Messenger" },
+  { id: "Instagram", label: "Instagram", short: "Instagram DM" },
+  { id: "WhatsApp", label: "WhatsApp", short: "WhatsApp" },
+  { id: "Website", label: "Website", short: "Website chat" }
+];
+
+function ChannelIcon({ id, className = "h-4 w-4" }) {
+  if (id === "Messenger") return <Messenger aria-hidden variant="default" className={className} />;
+  return <ChannelLogo name={id} className={className} />;
+}
+
+const skins = {
+  Messenger: { wall: "bg-white", head: "bg-white border-b border-slate-100", title: "text-[#0B0D12]", sub: "text-slate-400", out: "bg-gradient-to-b from-[#0A8BFF] to-[#0066E6] text-white rounded-2xl", outTime: "text-white/70", inn: "bg-[#F0F0F0] text-slate-800 rounded-2xl", input: "border-slate-200 bg-[#F0F2F5] text-slate-400", send: "bg-transparent text-[#0084FF]", tick: false },
+  Instagram: { wall: "bg-white", head: "bg-white border-b border-slate-100", title: "text-[#0B0D12]", sub: "text-slate-400", out: "bg-gradient-to-br from-[#7F3FF0] via-[#C13584] to-[#F77737] text-white rounded-3xl", outTime: "text-white/70", inn: "bg-[#EFEFEF] text-slate-800 rounded-3xl", input: "border-slate-300 bg-white text-slate-400", send: "bg-transparent text-[#0095F6]", tick: false },
+  WhatsApp: { wall: "bg-[#ECE5DD] [background-image:radial-gradient(rgba(0,0,0,.05)_1px,transparent_1px)] [background-size:14px_14px]", head: "bg-[#075E54]", title: "text-white", sub: "text-white/70", out: "bg-[#D9FDD3] text-slate-800 rounded-lg rounded-tr-none", outTime: "text-slate-500", inn: "bg-white text-slate-800 rounded-lg rounded-tl-none", input: "border-transparent bg-white text-slate-400", send: "bg-[#00A884] text-white", tick: true },
+  Website: { wall: "bg-slate-50", head: "bg-gradient-to-r from-[#F20D45] to-[#C1093A]", title: "text-white", sub: "text-white/75", out: "bg-brand text-white rounded-2xl rounded-br-md", outTime: "text-white/70", inn: "bg-white text-slate-800 rounded-2xl rounded-bl-md border border-slate-200", input: "border-slate-200 bg-white text-slate-400", send: "bg-brand text-white", tick: false }
+};
+const STAGE_MS = 5600;
 
 const stages = [
   {
@@ -68,57 +89,101 @@ const stages = [
 const chips = ["1. Vision Scan", "2. SKU Match", "3. Order Sync", "4. Courier"];
 const ease = [0.22, 1, 0.36, 1];
 
-function Bubble({ side, children, time }) {
-  const mine = side !== "in";
+function Bubble({ mine, skin, children, time }) {
   return (
-    <motion.div initial={{ opacity: 0, y: 10, scale: 0.96 }} animate={{ opacity: 1, y: 0, scale: 1 }} transition={{ duration: 0.4, ease }} className={`flex ${mine ? "justify-end" : "justify-start"}`}>
-      <div className={`max-w-[88%] rounded-2xl px-3 py-2 text-[12px] leading-snug shadow-sm ${mine ? "rounded-br-md bg-brand text-white" : "rounded-bl-md bg-slate-100 text-slate-800"}`}>
+    <motion.div initial={{ opacity: 0, y: 14, scale: 0.92 }} animate={{ opacity: 1, y: 0, scale: 1 }} transition={{ type: "spring", stiffness: 380, damping: 28 }} className={`flex ${mine ? "justify-end" : "justify-start"}`}>
+      <div className={`max-w-[86%] px-3 py-2 text-[12px] leading-snug shadow-sm ${mine ? skin.out : skin.inn}`}>
         {children}
-        <span className={`mt-1 flex items-center gap-1 text-[9.5px] ${mine ? "justify-end text-white/70" : "text-slate-400"}`}>{time}{mine && <CheckCheck aria-hidden className="h-3 w-3" />}</span>
+        <span className={`mt-1 flex items-center gap-1 text-[9.5px] ${mine ? `justify-end ${skin.outTime}` : "text-slate-400"}`}>{time}{mine && skin.tick && <CheckCheck aria-hidden className="h-3 w-3 text-[#53BDEB]" />}</span>
       </div>
     </motion.div>
   );
 }
 
-function Phone({ stage, channel }) {
+function Typing({ skin }) {
   return (
-    <div className="w-[232px] shrink-0 rounded-[30px] border-[7px] border-[#0B0D12] bg-white shadow-[0_30px_60px_-24px_rgba(15,23,42,.55)]">
-      <div className="flex items-center gap-2 border-b border-slate-100 px-3 py-2.5">
-        <span aria-hidden className="flex h-7 w-7 items-center justify-center rounded-full bg-gradient-to-br from-[#F20D45] to-[#FF8FA8] text-[10px] font-bold text-white">SJ</span>
-        <div className="min-w-0 flex-1 leading-tight">
-          <p className="truncate text-[11.5px] font-bold text-[#0B0D12]">Sarah Johnson</p>
-          <p className="truncate text-[9.5px] text-slate-400">● {channel}</p>
-        </div>
-        <span className="rounded-full bg-brand/10 px-1.5 py-0.5 text-[8.5px] font-bold text-brand">AI ON</span>
+    <motion.div initial={{ opacity: 0, y: 8 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, transition: { duration: 0.12 } }} className="flex justify-start">
+      <div className={`flex gap-1 px-3 py-2.5 ${skin.inn}`}>
+        {[0, 1, 2].map(dot => <span key={dot} className="h-1.5 w-1.5 rounded-full bg-slate-400 motion-safe:animate-typing" style={{ animationDelay: `${dot * 0.16}s` }} />)}
       </div>
-      <div className="flex h-[236px] flex-col justify-end gap-2 overflow-hidden px-2.5 py-3">
-        <AnimatePresence mode="popLayout">
-          {stage.phone.map(([side, text, time], index) => (
-            <motion.div key={`${stage.title}-${index}`} transition={{ delay: index * 0.7 }} initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }}>
-              <Bubble side={side} time={time}>
-                {side === "photo" && (
-                  <span className="mb-1.5 block overflow-hidden rounded-lg">
-                    <Image src="/images/product-suit-blue.jpg" alt="" width={160} height={120} className="h-[84px] w-full object-cover" />
-                  </span>
-                )}
-                {text}
-              </Bubble>
-            </motion.div>
-          ))}
-        </AnimatePresence>
-        <div aria-hidden className="flex gap-1 pl-1">
-          {[0, 1, 2].map(dot => <span key={dot} className="h-1.5 w-1.5 rounded-full bg-slate-300 motion-safe:animate-typing" style={{ animationDelay: `${dot * 0.15}s` }} />)}
-        </div>
+    </motion.div>
+  );
+}
+
+function PhoneHeader({ channel, skin }) {
+  const light = channel.id === "Messenger" || channel.id === "Instagram";
+  return (
+    <div className={`flex items-center gap-2 px-2.5 py-2.5 ${skin.head}`}>
+      <ChevronLeft aria-hidden className={`h-4 w-4 shrink-0 ${light ? "text-[#0084FF]" : "text-white"}`} />
+      {channel.id === "Website" ? (
+        <span aria-hidden className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-white text-brand">
+          <svg viewBox={markViewBox} className="h-[18px] w-[18px]"><path d={markPath} fill="currentColor" /></svg>
+        </span>
+      ) : (
+        <span aria-hidden className="relative">
+          <span className="flex h-8 w-8 items-center justify-center rounded-full bg-gradient-to-br from-[#F20D45] to-[#FF8FA8] text-[10px] font-bold text-white">{channel.id === "Instagram" ? "OT" : "OT"}</span>
+          <span className="absolute -bottom-0.5 -right-0.5 flex h-3.5 w-3.5 items-center justify-center rounded-full bg-white p-px"><ChannelIcon id={channel.id} className="h-3 w-3" /></span>
+        </span>
+      )}
+      <div className="min-w-0 flex-1 leading-tight">
+        <p className={`truncate text-[11.5px] font-bold ${skin.title}`}>{channel.id === "Website" ? "OrmiTech Assistant" : "Your Store"}</p>
+        <p className={`truncate text-[9.5px] ${skin.sub}`}>{channel.id === "WhatsApp" ? "online" : channel.id === "Website" ? "● Replies instantly" : channel.id === "Instagram" ? "Active now" : "Typically replies instantly"}</p>
       </div>
-      <div className="m-2.5 mt-0 flex items-center gap-2 rounded-full border border-slate-200 px-3 py-1.5 text-[10.5px] text-slate-400">
-        <span className="flex-1">Reply to Sarah…</span>
-        <span aria-hidden className="flex h-5 w-5 items-center justify-center rounded-full bg-brand text-white"><Send className="h-2.5 w-2.5" /></span>
+      {channel.id === "WhatsApp" && <><Video aria-hidden className="h-3.5 w-3.5 text-white" /><PhoneIcon aria-hidden className="h-3.5 w-3.5 text-white" /></>}
+      {channel.id === "Messenger" && <><PhoneIcon aria-hidden className="h-3.5 w-3.5 text-[#0084FF]" /><Video aria-hidden className="h-3.5 w-3.5 text-[#0084FF]" /></>}
+      {channel.id === "Website" && <X aria-hidden className="h-3.5 w-3.5 text-white/80" />}
+      {channel.id === "Instagram" && <><PhoneIcon aria-hidden className="h-3.5 w-3.5 text-slate-700" /><Video aria-hidden className="h-3.5 w-3.5 text-slate-700" /></>}
+    </div>
+  );
+}
+
+function Phone({ stage, stageKey, channel, still }) {
+  const skin = skins[channel.id];
+  const [shown, setShown] = useState(still ? stage.phone.length : 0);
+  const [typing, setTyping] = useState(false);
+
+  // Plays the stage like a real chat: each message lands in turn, and the AI "types" for a moment before it answers.
+  useEffect(() => {
+    if (still) { setShown(stage.phone.length); setTyping(false); return undefined; }
+    setShown(0);
+    setTyping(false);
+    const timers = [];
+    let t = 350;
+    stage.phone.forEach(([side], i) => {
+      if (side === "ai") { timers.push(setTimeout(() => setTyping(true), t)); t += 1100; }
+      timers.push(setTimeout(() => { setTyping(false); setShown(i + 1); }, t));
+      t += 800;
+    });
+    return () => timers.forEach(clearTimeout);
+  }, [stageKey, channel.id, still, stage.phone]);
+
+  return (
+    <div className="w-[236px] shrink-0 overflow-hidden rounded-[32px] border-[7px] border-[#0B0D12] bg-white shadow-[0_30px_60px_-24px_rgba(15,23,42,.55)]">
+      <div aria-hidden className="mx-auto -mb-0 h-3 w-16 rounded-b-xl bg-[#0B0D12]" />
+      <PhoneHeader channel={channel} skin={skin} />
+      <div className={`flex h-[246px] flex-col justify-end gap-2 overflow-hidden px-2.5 py-3 ${skin.wall}`}>
+        {stage.phone.slice(0, shown).map(([side, text, time], index) => (
+          <Bubble key={`${stageKey}-${channel.id}-${index}`} mine={side === "in"} skin={skin} time={time}>
+            {side === "photo" && (
+              <span className="mb-1.5 block overflow-hidden rounded-lg">
+                <Image src="/images/product-suit-blue.jpg" alt="" width={160} height={120} className="h-[84px] w-full object-cover" />
+              </span>
+            )}
+            {text}
+          </Bubble>
+        ))}
+        <AnimatePresence>{typing && <Typing key="typing" skin={skin} />}</AnimatePresence>
+      </div>
+      <div className={`flex items-center gap-2 border-t border-slate-100 p-2 ${channel.id === "WhatsApp" ? "bg-[#F0F2F5]" : "bg-white"}`}>
+        <span className={`flex flex-1 items-center rounded-full border px-3 py-1.5 text-[10.5px] ${skin.input}`}>{channel.id === "WhatsApp" ? "Message" : channel.id === "Instagram" ? "Message…" : channel.id === "Website" ? "Type your message…" : "Aa"}</span>
+        <span aria-hidden className={`flex h-6 w-6 items-center justify-center rounded-full ${skin.send}`}><Send className="h-3 w-3" /></span>
       </div>
     </div>
   );
 }
 
 function Workspace({ stage, index, channel }) {
+  const channelName = channel.short;
   return (
     <div className="min-w-0 flex-1 overflow-hidden rounded-2xl border border-white/10 bg-[#0B0D12] shadow-[0_40px_80px_-40px_rgba(15,23,42,.6)]">
       <div className="flex items-center gap-2 border-b border-white/10 px-3.5 py-2.5 text-[11px] text-white/70">
@@ -133,13 +198,13 @@ function Workspace({ stage, index, channel }) {
           <p className="flex items-center justify-between text-[10px] font-bold text-[#0B0D12]">Live Inbox <span className="rounded-full bg-brand/10 px-1.5 text-[8.5px] text-brand">3 active</span></p>
           <div className="mt-2 rounded-lg border border-brand/20 bg-brand/5 p-2">
             <p className="text-[10px] font-bold text-[#0B0D12]">Sarah Johnson</p>
-            <p className="text-[9px] text-slate-400">{channel} · Blazer SKU</p>
+            <p className="text-[9px] text-slate-400">{channelName} · Blazer SKU</p>
           </div>
           {["Rahim · New lead", "Mitu · Order query"].map(name => <p key={name} className="mt-2 truncate px-2 text-[9.5px] text-slate-400">{name}</p>)}
         </div>
         <div className="col-span-2 p-3 sm:col-span-1">
           <div className="flex items-center justify-between gap-2">
-            <p className="text-[11.5px] font-bold text-[#0B0D12]">Sarah Johnson <span className="ml-1 font-normal text-slate-400">{channel} · Verified Buyer</span></p>
+            <p className="text-[11.5px] font-bold text-[#0B0D12]">Sarah Johnson <span className="ml-1 font-normal text-slate-400">{channelName} · Verified Buyer</span></p>
             <span className="rounded-full bg-emerald-50 px-2 py-0.5 text-[9.5px] font-semibold text-emerald-700">5.0 ★ Rated</span>
           </div>
           <div className="mt-2.5 grid grid-cols-2 gap-1.5 sm:grid-cols-4">
@@ -186,7 +251,8 @@ export default function AutopilotShowcase() {
   const inView = useInView(ref, { margin: "-15% 0px" });
   const still = useReducedMotion();
   const [index, setIndex] = useState(0);
-  const [channel, setChannel] = useState(channels[0]);
+  const [channelId, setChannelId] = useState("Messenger");
+  const channel = channels.find(item => item.id === channelId);
   const [paused, setPaused] = useState(false);
   const stage = stages[index];
 
@@ -212,8 +278,10 @@ export default function AutopilotShowcase() {
             <p className="mx-auto mt-4 max-w-xl text-[15px] leading-7 text-slate-500 sm:text-base">Watch a real customer inquiry travel from smartphone to your OrmiTech AI workspace — matched, replied, ordered, and tracked automatically.</p>
             <div className="mt-6 flex flex-wrap items-center justify-center gap-2.5">
               <div role="tablist" aria-label="Channel" className="inline-flex flex-wrap justify-center gap-1 rounded-full border border-slate-200 bg-white p-1 shadow-sm">
-                {channels.map(name => (
-                  <button key={name} role="tab" aria-selected={channel === name} onClick={() => setChannel(name)} className={`rounded-full px-3.5 py-1.5 text-[12px] font-semibold transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand/50 ${channel === name ? "bg-[#0B0D12] text-white" : "text-slate-500 hover:text-[#0B0D12]"}`}>{name}</button>
+                {channels.map(item => (
+                  <button key={item.id} role="tab" aria-selected={channelId === item.id} onClick={() => setChannelId(item.id)} className={`inline-flex items-center gap-2 rounded-full px-3.5 py-1.5 text-[12px] font-semibold transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand/50 ${channelId === item.id ? "bg-[#0B0D12] text-white" : "text-slate-500 hover:text-[#0B0D12]"}`}>
+                    <ChannelIcon id={item.id} className="h-4 w-4" />{item.label}
+                  </button>
                 ))}
               </div>
               <button type="button" onClick={() => setPaused(value => !value)} aria-pressed={paused} className="inline-flex items-center gap-2 rounded-full border border-slate-200 bg-white px-3.5 py-2 text-[12px] font-semibold text-slate-600 shadow-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand/50">
@@ -250,7 +318,7 @@ export default function AutopilotShowcase() {
             </div>
 
             <div aria-live="polite" className="flex flex-col items-center gap-4 sm:flex-row sm:items-center">
-              <div className="sm:-mr-14 sm:mt-14 relative z-10 sm:self-end"><Phone stage={stage} channel={channel} /></div>
+              <div className="sm:-mr-6 sm:mt-14 relative z-10 sm:self-end"><Phone stage={stage} stageKey={index} channel={channel} still={still} /></div>
               <Workspace stage={stage} index={index} channel={channel} />
             </div>
           </div>
