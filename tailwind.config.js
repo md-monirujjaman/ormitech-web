@@ -55,6 +55,10 @@ module.exports = {
         },
         dash: {
           to: { strokeDashoffset: "-32" }
+        },
+        marquee: {
+          from: { transform: "translateX(0)" },
+          to: { transform: "translateX(-100%)" }
         }
       },
       animation: {
@@ -65,7 +69,8 @@ module.exports = {
         shine: "shine 3.2s ease-in-out infinite",
         flow: "flow 2.4s linear infinite",
         "flow-x": "flow-x 2.4s linear infinite",
-        dash: "dash 1.4s linear infinite"
+        dash: "dash 1.4s linear infinite",
+        marquee: "marquee 40s linear infinite"
       }
     }
   },

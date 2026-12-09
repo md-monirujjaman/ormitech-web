@@ -2,7 +2,7 @@
 
 import { useEffect, useRef, useState } from "react";
 import dynamic from "next/dynamic";
-import DashboardMock from "@/components/sections/DashboardMock";
+import ProtectedImage from "@/components/common/ProtectedImage";
 import ChannelLogo from "@/components/common/ChannelLogo";
 const LaserFlow = dynamic(() => import("@/components/ui/LaserFlow"), { ssr: false });
 import { interTight } from "@/styles/fonts";
@@ -95,7 +95,7 @@ export default function DashboardShowcase() {
 
         <div className="mx-auto mt-10 w-full max-w-[1180px] sm:mt-14 lg:mt-16">
           <div ref={cardRef} className="relative w-full min-w-0 overflow-hidden rounded-2xl border border-black/[.08] bg-white shadow-[0_40px_90px_-40px_rgba(15,23,42,.35)] sm:rounded-3xl">
-            <DashboardMock />
+            <ProtectedImage src="/images/dashboard-inbox-v3.webp" alt="The OrmiTech inbox: conversations from every channel, the customer's orders and contact details in one screen" width={1600} height={766} sizes="(min-width: 1180px) 1180px, 100vw" priority />
           </div>
         </div>
       </div>
