@@ -1,4 +1,5 @@
 import { trustedLogos } from "@/data/trustedLogos";
+import { getSiteLogos } from "@/lib/siteLogos";
 import { interTight } from "@/styles/fonts";
 
 // Invented logo marks, one drawing per id, 48x48, no names. They are placeholders for real customer logos.
@@ -30,6 +31,7 @@ const marks = {
 };
 
 function Mark({ logo }) {
+  if (logo.url) return <img src={logo.url} alt="" loading="lazy" draggable="false" className="h-12 w-auto max-w-[9rem] shrink-0 select-none object-contain [-webkit-user-drag:none]" />;
   return (
     <svg viewBox="0 0 48 48" role="img" aria-label="" className="h-12 w-12 shrink-0 select-none [-webkit-user-drag:none]" draggable="false">
       <g className="pointer-events-none">{marks[logo.id]}</g>
@@ -43,7 +45,7 @@ function Row({ logos, reverse, duration }) {
     <div className="flex overflow-hidden py-2 [mask-image:linear-gradient(to_right,transparent,#000_8%,#000_92%,transparent)]">
       {[0, 1].map(copy => (
         <ul key={copy} aria-hidden="true" className={`flex shrink-0 items-center gap-14 pr-14 motion-safe:animate-marquee motion-reduce:animate-none ${reverse ? "[animation-direction:reverse]" : ""}`} style={{ animationDuration: duration }}>
-          {[...logos, ...logos].map((logo, i) => <li key={`${copy}-${i}`}><Mark logo={logo} /></li>)}
+          {Array.from({ length: Math.max(2, Math.ceil(10 / Math.max(1, logos.length))) }, () => logos).flat().map((logo, i) => <li key={`${copy}-${i}`}><Mark logo={logo} /></li>)}
         </ul>
       ))}
     </div>
@@ -51,14 +53,17 @@ function Row({ logos, reverse, duration }) {
 }
 
 // Two rows of customer logo marks drifting right to left. Not selectable, not draggable. Each mark is in one row only.
-export default function TrustedBy() {
-  const half = Math.ceil(trustedLogos.length / 2);
+export default async function TrustedBy() {
+  const uploaded = await getSiteLogos();
+  const list = uploaded.length > 0 ? uploaded : trustedLogos;
+  // A few uploaded logos fit one row; many are split over two.
+  const half = uploaded.length > 0 && uploaded.length < 6 ? list.length : Math.ceil(list.length / 2);
   return (
     <section aria-labelledby="trusted-title" className={`${interTight.className} select-none border-y border-slate-200 bg-white py-14 text-[#0B0D12]`}>
       <h2 id="trusted-title" className="px-6 text-center text-[11px] font-semibold uppercase tracking-[.2em] text-slate-500">Trusted by businesses across Bangladesh</h2>
       <div className="mt-8 flex flex-col gap-5">
-        <Row logos={trustedLogos.slice(0, half)} duration="46s" />
-        <Row logos={trustedLogos.slice(half)} reverse duration="54s" />
+        <Row logos={list.slice(0, half)} duration="46s" />
+        {half < list.length && <Row logos={list.slice(half)} reverse duration="54s" />}
       </div>
     </section>
   );
