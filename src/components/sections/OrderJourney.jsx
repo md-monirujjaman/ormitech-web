@@ -12,26 +12,24 @@ import { interTight } from "@/styles/fonts";
 // "Assalamualaikum" to the review as the page scrolls, while the checklist on the right follows it. It is an illustration of the product,
 // not live data; "Nokshi" is an invented shop.
 
-const phases = ["Greets and listens", "Shows the products", "Finds the item from a photo", "Takes the order", "Sends the receipt", "Asks for a rating", "Tracks the courier", "Closes with the review"];
+const phases = ["Recognises the post you shared", "Shows the products", "Answers every question", "Takes the order", "Sends the receipt", "Asks for a rating", "Tracks the courier", "Closes with the review"];
 
 // t: c = customer, b = business, time = time divider. p = index into `phases` the message belongs to.
 const script = [
   { t: "time", text: "11:42 PM", p: 0 },
-  { t: "c", text: "Assalamualaikum", p: 0 },
-  { t: "b", text: "Wa alaikum assalam, ma'am 😊\nWelcome to Nokshi.\nWhat are you looking for today?", p: 0 },
-  { t: "c", text: "Sarees", p: 1 },
-  { t: "b", text: "Of course, ma'am. Here are the sarees from our new collection 👇", p: 1 },
+  { t: "photo", text: "Assalamualaikum, I saw this on your post. Is it available?", p: 0 },
+  { t: "b", text: "Wa alaikum assalam, ma'am 😊\nYes, these three are from our Bengali Saree collection 👇", p: 0 },
   { t: "carousel", p: 1 },
   { t: "b", text: "Which one do you like, ma'am?", p: 1 },
-  { t: "photo", text: "is this yours? looking for this one", p: 2 },
-  { t: "card", product: 1, p: 2 },
-  { t: "b", text: "Yes ma'am, this is our Nakshi Kantha Saree ✨\n💰 Price: ৳3,200\n🧵 Hand-stitched, pure cotton base\nWhich colour would you like?", replies: ["Indigo", "Maroon", "Mustard"], p: 2 },
-  { t: "c", text: "is it soft enough for summer?", p: 3 },
-  { t: "b", text: "Yes ma'am, the cotton base is light and breathable, made for Bangladesh summers 🌿\n✅ Indigo is in stock right now.\nShall I book one for you?", p: 3 },
-  { t: "c", text: "yes indigo please. when will i get it?", p: 3 },
-  { t: "b", text: "Sure, ma'am. I'm holding one Indigo Nakshi Kantha for you.\n🚚 It's night now, so we'll hand it over to the courier tomorrow morning. Inside Dhaka it usually arrives within 24 hours.\nTo confirm your order, please send your name, phone number and full address.", p: 3 },
+  { t: "c", text: "the black one with the red work", p: 1 },
+  { t: "card", product: 2, p: 2 },
+  { t: "b", text: "Great choice ma'am, this is our Kalo Nakshi Saree ✨\n💰 Price: ৳3,200\n🧵 Soft cotton with hand-worked red motifs\nWould you like it with a blouse piece?", replies: ["With blouse", "Without"], p: 2 },
+  { t: "c", text: "with blouse. is the cotton soft enough for summer?", p: 3 },
+  { t: "b", text: "Yes ma'am, the cotton base is light and breathable, made for Bangladesh summers 🌿\n✅ It is in stock right now.\nShall I book one for you?", p: 3 },
+  { t: "c", text: "yes please. when will i get it?", p: 3 },
+  { t: "b", text: "Sure, ma'am. I'm holding one Kalo Nakshi Saree with blouse for you.\n🚚 It's night now, so we'll hand it over to the courier tomorrow morning. Inside Dhaka it usually arrives within 24 hours.\nTo confirm your order, please send your name, phone number and full address.", p: 3 },
   { t: "voice", p: 3 },
-  { t: "card", product: 1, p: 4 },
+  { t: "card", product: 2, p: 4 },
   { t: "b", text: "✅ Your order #48192 is confirmed, ma'am.\n💰 Total: ৳3,270 (including delivery)\n🚚 It goes to the courier tomorrow morning.\n📦 I'll let you know as soon as it's handed over.", p: 4 },
   { t: "receipt", p: 4 },
   { t: "b", text: "Thank you, ma'am 🙏", p: 4 },
@@ -47,29 +45,17 @@ const script = [
   { t: "b", text: "So happy to hear that, ma'am 🎉\nThank you so much for the review. Hope to see you again soon!", p: 7 }
 ];
 
+// The three sarees from the shop's own post; the pictures are crops of that post (public/images/chat).
 const products = [
-  { name: "Jamdani Cotton Saree", price: "৳2,450", code: "NK-JM12", cloth: { base: "#B3082F", border: "#F2C14E", motif: "#F7E1A1" } },
-  { name: "Nakshi Kantha Saree", price: "৳3,200", code: "NK-KN07", cloth: { base: "#27408B", border: "#E8B04B", motif: "#F6E7C1" } }
+  { name: "Lal Jamdani Saree", price: "৳2,450", code: "NK-JM12", image: "/images/chat/saree-red.webp" },
+  { name: "Shada-Lal Saree", price: "৳2,850", code: "NK-SL09", image: "/images/chat/saree-cream.webp" },
+  { name: "Kalo Nakshi Saree", price: "৳3,200", code: "NK-KN07", image: "/images/chat/saree-black.webp" }
 ];
-
-// A draped saree drawn in SVG: wavy fabric, a woven border and a row of nakshi-style motifs, tinted per product.
-function Cloth({ cloth, className = "h-full" }) {
-  return (
-    <svg viewBox="0 0 90 70" aria-hidden className={className}>
-      <path d="M6 8c14-6 24 6 38 0s26-6 40 0v50c-14-6-26-6-40 0S20 64 6 58z" fill={cloth.base} />
-      <path d="M6 44c14-6 24 6 38 0s26-6 40 0v14c-14-6-26-6-40 0S20 64 6 58z" fill={cloth.border} />
-      <path d="M6 48c14-6 24 6 38 0s26-6 40 0" fill="none" stroke={cloth.base} strokeWidth="1.6" strokeDasharray="3 3" />
-      {[18, 36, 54, 72].map(x => <g key={x} transform={`translate(${x} 26)`}><path d="M0-7 5 0 0 7-5 0z" fill={cloth.motif} /><circle r="1.6" fill={cloth.base} /></g>)}
-      {[27, 45, 63].map(x => <circle key={x} cx={x} cy="18" r="1.8" fill={cloth.motif} fillOpacity=".8" />)}
-      <path d="M6 8c14-6 24 6 38 0s26-6 40 0" fill="none" stroke="#fff" strokeOpacity=".35" strokeWidth="1.6" />
-    </svg>
-  );
-}
 
 function ProductCard({ product, compact }) {
   return (
     <div className={`${compact ? "w-[132px] shrink-0" : "w-[196px]"} overflow-hidden rounded-2xl border border-slate-200 bg-white text-slate-800 shadow-sm`}>
-      <div className={`flex items-center justify-center bg-gradient-to-b from-slate-50 to-slate-100 ${compact ? "h-[74px] p-2" : "h-[92px] p-2.5"}`}><Cloth cloth={product.cloth} /></div>
+      <img src={product.image} alt={product.name} loading="lazy" draggable="false" className={`w-full object-cover ${compact ? "h-[74px]" : "h-[100px]"}`} />
       <div className="px-2.5 pb-2.5 pt-2">
         <p className="text-[11px] font-bold leading-snug">{product.name}</p>
         <p className="mt-0.5 text-[10px] text-slate-500">{product.price} · Code: {product.code}</p>
@@ -89,8 +75,8 @@ function Receipt() {
       <p className="text-[9px] font-bold uppercase tracking-[.2em] text-slate-400">Receipt</p>
       <dl className="mt-2 space-y-1 text-[10px]">{rows.map(([k, v]) => <div key={k} className="flex justify-between gap-2"><dt className="text-slate-500">{k}</dt><dd className="font-semibold">{v}</dd></div>)}</dl>
       <div className="mt-2 border-t border-dashed border-slate-200 pt-2 text-[10px]">
-        <p className="font-semibold leading-snug">Nakshi Kantha Saree</p>
-        <p className="text-slate-500">Code: NK-KN07 · Indigo · Qty 1</p>
+        <p className="font-semibold leading-snug">Kalo Nakshi Saree</p>
+        <p className="text-slate-500">Code: NK-KN07 · With blouse · Qty 1</p>
         <div className="mt-1.5 flex justify-between"><span className="text-slate-500">Subtotal</span><span>৳3,200</span></div>
         <div className="flex justify-between"><span className="text-slate-500">Shipping</span><span>৳70</span></div>
         <div className="mt-1 flex justify-between border-t border-slate-200 pt-1 text-[11px] font-bold"><span>Total</span><span>৳3,270</span></div>
@@ -119,8 +105,8 @@ function Bubble({ item }) {
   if (item.t === "rating") return <Rating />;
   if (item.t === "photo") {
     return (
-      <div className="ml-auto max-w-[78%]">
-        <div className="flex h-[88px] items-center justify-center rounded-2xl rounded-br-md bg-gradient-to-b from-sky-100 to-sky-200 p-2"><Cloth cloth={products[1].cloth} /></div>
+      <div className="ml-auto max-w-[84%]">
+        <img src="/images/chat/post-banner.webp" alt="A saree post from the shop's page" loading="lazy" draggable="false" className="w-full rounded-2xl rounded-br-md object-cover" />
         <p className="mt-1 rounded-2xl rounded-br-md bg-gradient-to-b from-[#0A8BFF] to-[#0066E6] px-3 py-1.5 text-[11.5px] leading-snug text-white">{item.text}</p>
       </div>
     );
