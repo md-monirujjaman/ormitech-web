@@ -2,7 +2,7 @@ import Navbar from "@/components/common/Navbar";
 import Footer from "@/components/common/Footer";
 import Hero from "@/components/sections/Hero";
 import DashboardShowcase from "@/components/sections/DashboardShowcase";
-import AutopilotShowcase from "@/components/sections/AutopilotShowcase";
+import OrderJourney from "@/components/sections/OrderJourney";
 import TrustedBy from "@/components/sections/TrustedBy";
 import Solutions from "@/components/sections/Solutions";
 import Steps from "@/components/sections/Steps";
@@ -18,4 +18,4 @@ const homeTitle = "OrmiTech | AI Customer Communication Platform";
 const homeDescription = "OrmiTech brings Facebook, Instagram, WhatsApp and website chat into one shared inbox, answers routine questions with AI and hands over to your team when it matters.";
 export const metadata = buildMetadata({ title: homeTitle, description: homeDescription, path: "/", absoluteTitle: true, ogTitle: "OrmiTech: Every conversation. One powerful workspace." });
 
-export default async function Home(){const reach=await getWidgetReach();return <><JsonLd nodes={[webPageSchema({ path: "/", name: homeTitle, description: homeDescription })]}/><Navbar/><main className="overflow-x-clip"><Hero/><DashboardShowcase/><TrustedBy/><AutopilotShowcase/><Solutions/><section className="border-b border-black/10 py-7"><div className="container-x flex flex-wrap justify-center gap-x-10 gap-y-3 text-xs font-semibold uppercase tracking-[.18em] text-black/30"><span>Facebook</span><span>Instagram</span><span>WhatsApp</span><span>Website Chat</span><span>AI Automation</span><span>Human Teams</span></div></section><Steps/><ArchitectureFlow/><GlobalConnections initialReach={reach?.people ?? null}/><HomeFaq/><FinalCta/></main><Footer/></>}
+export default async function Home(){const reach=await getWidgetReach();return <><JsonLd nodes={[webPageSchema({ path: "/", name: homeTitle, description: homeDescription })]}/><Navbar/><main className="overflow-x-clip"><Hero/><DashboardShowcase/><TrustedBy/><OrderJourney/><Solutions/><section className="border-b border-black/10 py-7"><div className="container-x flex flex-wrap justify-center gap-x-10 gap-y-3 text-xs font-semibold uppercase tracking-[.18em] text-black/30"><span>Facebook</span><span>Instagram</span><span>WhatsApp</span><span>Website Chat</span><span>AI Automation</span><span>Human Teams</span></div></section><Steps/><ArchitectureFlow/><GlobalConnections initialReach={reach?.people ?? null}/><HomeFaq/><FinalCta/></main><Footer/></>}
