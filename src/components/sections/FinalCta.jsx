@@ -2,7 +2,7 @@
 
 import { useRef } from "react";
 import Link from "next/link";
-import { MotionConfig, motion, useInView } from "framer-motion";
+import { MotionConfig, motion, useInView, useReducedMotion, useScroll, useTransform } from "framer-motion";
 import { ArrowRight, Check, MessageCircleMore, Sparkles } from "lucide-react";
 import ChannelLogo from "@/components/common/ChannelLogo";
 import { ease } from "@/components/ui/Reveal";
@@ -30,18 +30,27 @@ export default function FinalCta() {
   // The looping ring and floating logos only run while the panel is on screen.
   const panelRef = useRef(null);
   const live = useInView(panelRef, { margin: "120px" });
+  // The panel starts narrower and grows to nearly the full page width as it scrolls into view, and shrinks back when scrolled up.
+  // Plain functions, not range arrays, because framer's native view timeline mis-measures here.
+  const sectionRef = useRef(null);
+  const reduced = useReducedMotion();
+  const { scrollYProgress } = useScroll({ target: sectionRef, offset: ["start end", "center center"] });
+  const ramp = (p, from, to) => from + (to - from) * Math.min(1, Math.max(0, p));
+  const panelWidth = useTransform(scrollYProgress, p => `${ramp(p, 80, 100)}%`);
+  const panelRadius = useTransform(scrollYProgress, p => `${ramp(p, 44, 32)}px`);
 
   return (
     <MotionConfig reducedMotion="user">
-      <section aria-labelledby="final-cta-title" className={`${interTight.className} relative overflow-hidden bg-gradient-to-b from-white to-[#FFF5F7] py-16 sm:py-20 lg:py-24`}>
-        <div className="container-x">
+      <section ref={sectionRef} aria-labelledby="final-cta-title" className={`${interTight.className} relative overflow-hidden bg-gradient-to-b from-white to-[#FFF5F7] py-16 sm:py-20 lg:py-24`}>
+        <div className="px-3 md:px-6">
           <motion.div
             ref={panelRef}
+            style={reduced ? undefined : { width: panelWidth, borderRadius: panelRadius }}
             initial={{ opacity: 0, y: 28, scale: 0.98 }}
             whileInView={{ opacity: 1, y: 0, scale: 1 }}
             viewport={{ once: true, margin: "-80px" }}
             transition={{ duration: 0.7, ease }}
-            className="relative isolate overflow-hidden rounded-[28px] bg-gradient-to-br from-brand via-[#E00B3F] to-[#B3082F] px-6 py-14 text-center shadow-[0_50px_100px_-40px_rgba(242,13,69,.6)] sm:rounded-[36px] sm:px-12 sm:py-20 lg:py-24"
+            className="relative isolate mx-auto overflow-hidden rounded-[28px] bg-gradient-to-br from-brand via-[#E00B3F] to-[#B3082F] px-6 py-14 text-center shadow-[0_50px_100px_-40px_rgba(242,13,69,.6)] sm:rounded-[36px] sm:px-12 sm:py-20 lg:py-24"
           >
             {/* Soft light, rings and a dot grid, all in the brand red so the panel reads as one piece. */}
             <div aria-hidden className="pointer-events-none absolute -left-24 -top-32 h-80 w-80 rounded-full bg-white/15 blur-3xl" />
