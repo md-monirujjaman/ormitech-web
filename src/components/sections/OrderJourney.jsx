@@ -186,8 +186,8 @@ function Phone({ visible, typing }) {
   );
 }
 
-const glow = "radial-gradient(60% 55% at 82% 0%,rgba(242,13,69,.30),transparent 70%)";
-const dark = "linear-gradient(135deg,#0E1016 0%,#150B12 60%,#1F0A14 100%)";
+const glow = "radial-gradient(60% 55% at 82% 0%,rgba(255,120,150,.28),transparent 70%)";
+const dark = "linear-gradient(135deg,#4A0A1C 0%,#8E0C2E 38%,#C70A3A 62%,#2A0A15 100%)";
 const hexPattern = "url(\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='56' height='98' viewBox='0 0 56 98'%3E%3Cg fill='none' stroke='%23ffffff' stroke-opacity='.09' stroke-width='1.2'%3E%3Cpath d='M28 66L0 50V16L28 0l28 16v34zM28 100L0 84V50l28-16 28 16v34z'/%3E%3C/g%3E%3C/svg%3E\")";
 
 export default function OrderJourney() {
@@ -213,8 +213,6 @@ export default function OrderJourney() {
   // Plain functions, not range arrays: with arrays framer hands the work to the browser's native view timeline, which measures a pinned
   // (sticky) section wrongly and fades things at the wrong scroll position.
   const ramp = (p, a, b, from, to) => from + (to - from) * Math.min(1, Math.max(0, (p - a) / (b - a)));
-  const cardInset = useTransform(scrollYProgress, p => `${ramp(p, 0, 0.16, wide ? 11 : 5, wide ? 1.5 : 0.75)}vw`);
-  const cardRadius = useTransform(scrollYProgress, p => `${ramp(p, 0, 0.16, 44, 28)}px`);
   const phoneY = useTransform(scrollYProgress, p => `${ramp(p, 0, 0.14, 58, 0)}vh`);
   const phoneLeft = useTransform(scrollYProgress, p => `${ramp(p, 0.14, 0.26, 50, wide ? 29 : 50)}%`);
   const introOpacity = useTransform(scrollYProgress, p => ramp(p, 0.08, 0.18, 1, 0));
@@ -264,7 +262,7 @@ export default function OrderJourney() {
             );
           })}
         </ol>
-        <a href={authLinks.register} className="mt-7 inline-flex items-center gap-2 rounded-full bg-white px-6 py-3 text-sm font-semibold text-[#0E1016] shadow-[0_18px_40px_-14px_rgba(0,0,0,.45)] transition hover:-translate-y-0.5">Start free <CheckCheck aria-hidden className="h-4 w-4" /></a>
+        <a href={authLinks.register} className="mt-7 inline-flex items-center gap-2 rounded-full bg-white px-6 py-3 text-sm font-semibold text-[#8E0C2E] shadow-[0_18px_40px_-14px_rgba(0,0,0,.45)] transition hover:-translate-y-0.5">Start free <CheckCheck aria-hidden className="h-4 w-4" /></a>
       </motion.div>
       </div>
     </>
@@ -273,7 +271,7 @@ export default function OrderJourney() {
   if (reduced) {
     return (
       <section aria-label="An order from hello to review" className={`${interTight.className} px-3 py-10 md:px-6`}>
-        <div className="relative mx-auto h-[860px] max-w-[1400px] overflow-hidden rounded-[2rem] bg-gradient-to-br from-[#0E1016] to-[#1F0A14]" style={{ backgroundImage: `${hexPattern}, ${glow}, ${dark}` }}>{body}</div>
+        <div className="relative mx-auto h-[860px] max-w-[1400px] overflow-hidden rounded-[2rem] bg-gradient-to-br from-[#4A0A1C] to-[#C70A3A]" style={{ backgroundImage: `${hexPattern}, ${glow}, ${dark}` }}>{body}</div>
       </section>
     );
   }
@@ -281,8 +279,7 @@ export default function OrderJourney() {
   return (
     <section ref={ref} aria-label="An order from hello to review" className={`${interTight.className} relative h-[640vh]`}>
       <div className="sticky top-0 h-screen pb-3 pt-20 md:pb-6 md:pt-24">
-        {/* The card starts inset and grows to full width as it pins, and shrinks back when scrolled up. */}
-        <motion.div className="relative h-full overflow-hidden shadow-[0_40px_120px_-40px_rgba(242,13,69,.45)] ring-1 ring-white/10" style={{ marginLeft: cardInset, marginRight: cardInset, borderRadius: cardRadius, backgroundImage: `${hexPattern}, ${glow}, ${dark}` }}>{body}</motion.div>
+        <div className="relative mx-3 h-full overflow-hidden rounded-[2rem] shadow-[0_40px_120px_-40px_rgba(242,13,69,.55)] ring-1 ring-white/10 md:mx-6 md:rounded-[2.5rem]" style={{ backgroundImage: `${hexPattern}, ${glow}, ${dark}` }}>{body}</div>
       </div>
     </section>
   );
