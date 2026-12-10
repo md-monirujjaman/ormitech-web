@@ -194,7 +194,9 @@ export default function OrderJourney() {
   const reduced = useReducedMotion();
   const ref = useRef(null);
   const { scrollYProgress } = useScroll({ target: ref, offset: ["start start", "end end"] });
-  const [slot, setSlot] = useState(reduced ? script.length : 0);
+  const [visible, setVisible] = useState(reduced ? script.length : 0);
+  const [typing, setTyping] = useState(false);
+  const [started, setStarted] = useState(false);
   const [wide, setWide] = useState(true);
 
   useEffect(() => {
@@ -205,10 +207,35 @@ export default function OrderJourney() {
     return () => query.removeEventListener("change", sync);
   }, []);
 
+  // Scrolling only drives the card and phone moving into place. Once the phone has settled the chat plays by itself on a timer, and starts
+  // over if the visitor scrolls back up above the section.
   useMotionValueEvent(scrollYProgress, "change", p => {
-    const next = Math.min(1, Math.max(0, (p - 0.24) / 0.7)) * script.length;
-    setSlot(prev => (Math.abs(prev - next) < 0.02 ? prev : next));
+    setStarted(prev => (prev ? p >= 0.14 : p >= 0.27));
   });
+
+  useEffect(() => {
+    if (reduced) return undefined;
+    if (!started) {
+      setVisible(0);
+      setTyping(false);
+      return undefined;
+    }
+    let timer;
+    const step = i => {
+      if (i >= script.length) return;
+      const item = script[i];
+      const theirs = item.t === "b" || item.t === "carousel" || item.t === "card" || item.t === "receipt" || item.t === "rating";
+      const wait = theirs ? 800 + Math.min(1300, (item.text ? item.text.length : 40) * 11) : item.t === "time" ? 450 : 1000;
+      setTyping(theirs);
+      timer = setTimeout(() => {
+        setTyping(false);
+        setVisible(i + 1);
+        timer = setTimeout(() => step(i + 1), 350);
+      }, wait);
+    };
+    timer = setTimeout(() => step(0), 600);
+    return () => clearTimeout(timer);
+  }, [started, reduced]);
 
   // Plain functions, not range arrays: with arrays framer hands the work to the browser's native view timeline, which measures a pinned
   // (sticky) section wrongly and fades things at the wrong scroll position.
@@ -219,10 +246,6 @@ export default function OrderJourney() {
   const sideOpacity = useTransform(scrollYProgress, p => ramp(p, 0.2, 0.29, 0, 1));
   const sideX = useTransform(scrollYProgress, p => ramp(p, 0.2, 0.29, 48, 0));
 
-  const visible = reduced ? script.length : Math.floor(slot);
-  const next = script[visible];
-  // The business "types" for a moment before each of its messages.
-  const typing = !reduced && visible > 0 && visible < script.length && next && next.t !== "c" && next.t !== "photo" && next.t !== "voice" && next.t !== "time" && slot - visible > 0.3;
   const phase = script[Math.max(0, visible - 1)].p;
   const done = visible >= script.length;
 
@@ -241,7 +264,7 @@ export default function OrderJourney() {
       </motion.div>
 
       <motion.div style={reduced ? { left: "50%" } : { left: phoneLeft }} className="absolute inset-y-0 z-20 flex w-0 items-center justify-center">
-        <motion.div style={reduced ? undefined : { y: phoneY }}><Phone visible={visible} typing={typing} /></motion.div>
+        <motion.div style={reduced ? undefined : { y: phoneY }}><Phone visible={reduced ? script.length : visible} typing={typing} /></motion.div>
       </motion.div>
 
       {/* Phones are narrow: below lg the checklist collapses to one caption above the phone. */}
@@ -277,7 +300,7 @@ export default function OrderJourney() {
   }
 
   return (
-    <section ref={ref} aria-label="An order from hello to review" className={`${interTight.className} relative h-[640vh]`}>
+    <section ref={ref} aria-label="An order from hello to review" className={`${interTight.className} relative h-[330vh]`}>
       <div className="sticky top-0 h-screen pb-3 pt-20 md:pb-6 md:pt-24">
         <div className="relative mx-3 h-full overflow-hidden rounded-[2rem] shadow-[0_40px_120px_-40px_rgba(242,13,69,.55)] ring-1 ring-white/10 md:mx-6 md:rounded-[2.5rem]" style={{ backgroundImage: `${hexPattern}, ${glow}, ${dark}` }}>{body}</div>
       </div>
