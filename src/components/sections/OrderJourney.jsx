@@ -10,7 +10,7 @@ import { interTight } from "@/styles/fonts";
 
 // "The all-new AI that runs every order is here": a pinned red card. A phone rises into view, slides left, and then the chat plays from
 // "Assalamualaikum" to the review as the page scrolls, while the checklist on the right follows it. It is an illustration of the product,
-// not live data; "Aura Glow" is an invented shop.
+// not live data; "Nokshi" is an invented shop.
 
 const phases = ["Greets and listens", "Shows the products", "Finds the item from a photo", "Takes the order", "Sends the receipt", "Asks for a rating", "Tracks the courier", "Closes with the review"];
 
@@ -18,21 +18,21 @@ const phases = ["Greets and listens", "Shows the products", "Finds the item from
 const script = [
   { t: "time", text: "11:42 PM", p: 0 },
   { t: "c", text: "Assalamualaikum", p: 0 },
-  { t: "b", text: "Wa alaikum assalam, ma'am 😊\nWelcome to Aura Glow.\nWhat are you looking for today?", p: 0 },
-  { t: "c", text: "Serums", p: 1 },
-  { t: "b", text: "Of course, ma'am. Here are the serums from our skincare collection 👇", p: 1 },
+  { t: "b", text: "Wa alaikum assalam, ma'am 😊\nWelcome to Nokshi.\nWhat are you looking for today?", p: 0 },
+  { t: "c", text: "Sarees", p: 1 },
+  { t: "b", text: "Of course, ma'am. Here are the sarees from our new collection 👇", p: 1 },
   { t: "carousel", p: 1 },
   { t: "b", text: "Which one do you like, ma'am?", p: 1 },
   { t: "photo", text: "is this yours? looking for this one", p: 2 },
   { t: "card", product: 1, p: 2 },
-  { t: "b", text: "Yes ma'am, this is our Hydrating Hyaluronic Serum ✨\n💰 Price: ৳1,450\n📦 Volume: 30 ml (Daily AM/PM)\nWhich pack size would you like?", replies: ["30 ml", "50 ml", "Combo"], p: 2 },
-  { t: "c", text: "is it good for dry skin?", p: 3 },
-  { t: "b", text: "Yes ma'am, Hydrating Hyaluronic Serum (30 ml) is specially formulated for dry & dehydrated skin to lock in moisture 💧\n✅ In stock right now.\nShall I book a 30 ml bottle for you?", p: 3 },
-  { t: "c", text: "yes 30 ml please. when will i get it?", p: 3 },
-  { t: "b", text: "Sure, ma'am. I'm holding a 30 ml bottle for you.\n🚚 It's night now, so we'll hand it over to the courier tomorrow morning. Inside Dhaka it usually arrives within 24 hours.\nTo confirm your order, please send your name, phone number and full address.", p: 3 },
+  { t: "b", text: "Yes ma'am, this is our Nakshi Kantha Saree ✨\n💰 Price: ৳3,200\n🧵 Hand-stitched, pure cotton base\nWhich colour would you like?", replies: ["Indigo", "Maroon", "Mustard"], p: 2 },
+  { t: "c", text: "is it soft enough for summer?", p: 3 },
+  { t: "b", text: "Yes ma'am, the cotton base is light and breathable, made for Bangladesh summers 🌿\n✅ Indigo is in stock right now.\nShall I book one for you?", p: 3 },
+  { t: "c", text: "yes indigo please. when will i get it?", p: 3 },
+  { t: "b", text: "Sure, ma'am. I'm holding one Indigo Nakshi Kantha for you.\n🚚 It's night now, so we'll hand it over to the courier tomorrow morning. Inside Dhaka it usually arrives within 24 hours.\nTo confirm your order, please send your name, phone number and full address.", p: 3 },
   { t: "voice", p: 3 },
   { t: "card", product: 1, p: 4 },
-  { t: "b", text: "✅ Your order #48192 is confirmed, ma'am.\n💰 Total: ৳1,520 (including delivery)\n🚚 It goes to the courier tomorrow morning.\n📦 I'll let you know as soon as it's handed over.", p: 4 },
+  { t: "b", text: "✅ Your order #48192 is confirmed, ma'am.\n💰 Total: ৳3,270 (including delivery)\n🚚 It goes to the courier tomorrow morning.\n📦 I'll let you know as soon as it's handed over.", p: 4 },
   { t: "receipt", p: 4 },
   { t: "b", text: "Thank you, ma'am 🙏", p: 4 },
   { t: "rating", p: 5 },
@@ -40,30 +40,28 @@ const script = [
   { t: "time", text: "Tomorrow 10:15 AM", p: 6 },
   { t: "b", text: "Your order #48192 has been handed to the courier (Pathao).", button: "Track order", p: 6 },
   { t: "time", text: "Sat 1:40 PM", p: 6 },
-  { t: "b", text: "Your parcel (order #48192) will be delivered today. The rider will call you. Please keep ৳1,520 ready.", button: "Track order", p: 6 },
+  { t: "b", text: "Your parcel (order #48192) will be delivered today. The rider will call you. Please keep ৳3,270 ready.", button: "Track order", p: 6 },
   { t: "time", text: "Sat 4:25 PM", p: 7 },
   { t: "b", text: "Your order #48192 has been delivered, thank you! 🙏 How was our service? We'd be glad if you left a review on our page using the link below.", button: "Leave a review", p: 7 },
-  { t: "c", text: "my skin feels so soft 😍 just left a review", p: 7 },
+  { t: "c", text: "the saree looks so beautiful 😍 just left a review", p: 7 },
   { t: "b", text: "So happy to hear that, ma'am 🎉\nThank you so much for the review. Hope to see you again soon!", p: 7 }
 ];
 
 const products = [
-  { name: "Vitamin C Brightening Serum", price: "৳1,250", code: "AG-VC10", tone: ["#FFB347", "#F2780C"] },
-  { name: "Hydrating Hyaluronic Serum", price: "৳1,450", code: "AG-HA24", tone: ["#7FD4F5", "#2B8FD6"] }
+  { name: "Jamdani Cotton Saree", price: "৳2,450", code: "NK-JM12", cloth: { base: "#B3082F", border: "#F2C14E", motif: "#F7E1A1" } },
+  { name: "Nakshi Kantha Saree", price: "৳3,200", code: "NK-KN07", cloth: { base: "#27408B", border: "#E8B04B", motif: "#F6E7C1" } }
 ];
 
-// A dropper bottle drawn in SVG, tinted per product.
-function Bottle({ tone, className = "h-full" }) {
-  const id = `bt-${tone[0].slice(1)}`;
+// A draped saree drawn in SVG: wavy fabric, a woven border and a row of nakshi-style motifs, tinted per product.
+function Cloth({ cloth, className = "h-full" }) {
   return (
-    <svg viewBox="0 0 60 90" aria-hidden className={className}>
-      <defs><linearGradient id={id} x1="0" y1="0" x2="1" y2="1"><stop offset="0" stopColor={tone[0]} /><stop offset="1" stopColor={tone[1]} /></linearGradient></defs>
-      <rect x="24" y="2" width="12" height="16" rx="4" fill="#1F2937" />
-      <rect x="27" y="16" width="6" height="12" fill="#CBD5E1" />
-      <rect x="12" y="28" width="36" height="58" rx="10" fill={`url(#${id})`} />
-      <rect x="17" y="38" width="26" height="30" rx="4" fill="#fff" fillOpacity=".92" />
-      <path d="M22 48h16M22 54h12M22 60h8" stroke="#94A3B8" strokeWidth="2" strokeLinecap="round" />
-      <path d="M17 32c0 8-1 40 0 50" stroke="#fff" strokeOpacity=".5" strokeWidth="3" strokeLinecap="round" fill="none" />
+    <svg viewBox="0 0 90 70" aria-hidden className={className}>
+      <path d="M6 8c14-6 24 6 38 0s26-6 40 0v50c-14-6-26-6-40 0S20 64 6 58z" fill={cloth.base} />
+      <path d="M6 44c14-6 24 6 38 0s26-6 40 0v14c-14-6-26-6-40 0S20 64 6 58z" fill={cloth.border} />
+      <path d="M6 48c14-6 24 6 38 0s26-6 40 0" fill="none" stroke={cloth.base} strokeWidth="1.6" strokeDasharray="3 3" />
+      {[18, 36, 54, 72].map(x => <g key={x} transform={`translate(${x} 26)`}><path d="M0-7 5 0 0 7-5 0z" fill={cloth.motif} /><circle r="1.6" fill={cloth.base} /></g>)}
+      {[27, 45, 63].map(x => <circle key={x} cx={x} cy="18" r="1.8" fill={cloth.motif} fillOpacity=".8" />)}
+      <path d="M6 8c14-6 24 6 38 0s26-6 40 0" fill="none" stroke="#fff" strokeOpacity=".35" strokeWidth="1.6" />
     </svg>
   );
 }
@@ -71,7 +69,7 @@ function Bottle({ tone, className = "h-full" }) {
 function ProductCard({ product, compact }) {
   return (
     <div className={`${compact ? "w-[132px] shrink-0" : "w-[196px]"} overflow-hidden rounded-2xl border border-slate-200 bg-white text-slate-800 shadow-sm`}>
-      <div className={`flex items-center justify-center bg-gradient-to-b from-slate-50 to-slate-100 ${compact ? "h-[74px] p-2" : "h-[92px] p-2.5"}`}><Bottle tone={product.tone} /></div>
+      <div className={`flex items-center justify-center bg-gradient-to-b from-slate-50 to-slate-100 ${compact ? "h-[74px] p-2" : "h-[92px] p-2.5"}`}><Cloth cloth={product.cloth} /></div>
       <div className="px-2.5 pb-2.5 pt-2">
         <p className="text-[11px] font-bold leading-snug">{product.name}</p>
         <p className="mt-0.5 text-[10px] text-slate-500">{product.price} · Code: {product.code}</p>
@@ -91,11 +89,11 @@ function Receipt() {
       <p className="text-[9px] font-bold uppercase tracking-[.2em] text-slate-400">Receipt</p>
       <dl className="mt-2 space-y-1 text-[10px]">{rows.map(([k, v]) => <div key={k} className="flex justify-between gap-2"><dt className="text-slate-500">{k}</dt><dd className="font-semibold">{v}</dd></div>)}</dl>
       <div className="mt-2 border-t border-dashed border-slate-200 pt-2 text-[10px]">
-        <p className="font-semibold leading-snug">Hydrating Hyaluronic Serum</p>
-        <p className="text-slate-500">Code: AG-HA24 · 30 ml · Qty 1</p>
-        <div className="mt-1.5 flex justify-between"><span className="text-slate-500">Subtotal</span><span>৳1,450</span></div>
+        <p className="font-semibold leading-snug">Nakshi Kantha Saree</p>
+        <p className="text-slate-500">Code: NK-KN07 · Indigo · Qty 1</p>
+        <div className="mt-1.5 flex justify-between"><span className="text-slate-500">Subtotal</span><span>৳3,200</span></div>
         <div className="flex justify-between"><span className="text-slate-500">Shipping</span><span>৳70</span></div>
-        <div className="mt-1 flex justify-between border-t border-slate-200 pt-1 text-[11px] font-bold"><span>Total</span><span>৳1,520</span></div>
+        <div className="mt-1 flex justify-between border-t border-slate-200 pt-1 text-[11px] font-bold"><span>Total</span><span>৳3,270</span></div>
       </div>
     </div>
   );
@@ -122,7 +120,7 @@ function Bubble({ item }) {
   if (item.t === "photo") {
     return (
       <div className="ml-auto max-w-[78%]">
-        <div className="flex h-[88px] items-center justify-center rounded-2xl rounded-br-md bg-gradient-to-b from-sky-100 to-sky-200 p-2"><Bottle tone={products[1].tone} /></div>
+        <div className="flex h-[88px] items-center justify-center rounded-2xl rounded-br-md bg-gradient-to-b from-sky-100 to-sky-200 p-2"><Cloth cloth={products[1].cloth} /></div>
         <p className="mt-1 rounded-2xl rounded-br-md bg-gradient-to-b from-[#0A8BFF] to-[#0066E6] px-3 py-1.5 text-[11.5px] leading-snug text-white">{item.text}</p>
       </div>
     );
@@ -162,8 +160,8 @@ function Phone({ visible, typing }) {
         <div className="flex items-center justify-between px-6 pb-1 pt-2.5 text-[10px] font-semibold text-slate-800"><span>11:42</span><span className="opacity-0">.</span></div>
         <div className="flex items-center gap-2 border-b border-slate-100 px-3 pb-2 pt-1">
           <ChevronLeft aria-hidden className="h-4 w-4 text-[#0084FF]" />
-          <span className="grid h-8 w-8 place-items-center rounded-full bg-gradient-to-br from-[#E8B4A0] to-[#B5651D] text-[10px] font-extrabold text-white">AG</span>
-          <span className="min-w-0 flex-1 leading-tight"><b className="block truncate text-[12px] text-[#0B0D12]">Aura Glow</b><span className="flex items-center gap-1 text-[9.5px] text-slate-400"><i className="h-1.5 w-1.5 rounded-full bg-emerald-500" />Active now</span></span>
+          <span className="grid h-8 w-8 place-items-center rounded-full bg-gradient-to-br from-[#B3082F] to-[#27408B] text-[10px] font-extrabold text-white">NK</span>
+          <span className="min-w-0 flex-1 leading-tight"><b className="block truncate text-[12px] text-[#0B0D12]">Nokshi</b><span className="flex items-center gap-1 text-[9.5px] text-slate-400"><i className="h-1.5 w-1.5 rounded-full bg-emerald-500" />Active now</span></span>
           <PhoneIcon aria-hidden className="h-3.5 w-3.5 text-[#0084FF]" /><Video aria-hidden className="h-3.5 w-3.5 text-[#0084FF]" />
         </div>
         <div className="flex min-h-0 flex-1 flex-col justify-end gap-1.5 overflow-hidden px-2.5 pb-2 pt-2">
