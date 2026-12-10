@@ -6,7 +6,6 @@ import { MotionConfig, motion, useInView, useReducedMotion, useScroll, useTransf
 import { ArrowRight, Check, MessageCircleMore, Sparkles } from "lucide-react";
 import ChannelLogo from "@/components/common/ChannelLogo";
 import { ease } from "@/components/ui/Reveal";
-import { markPath, markViewBox } from "@/data/ormitechMark";
 import { interTight } from "@/styles/fonts";
 
 const points = ["Every channel, one inbox", "AI answers 24/7", "Hand over to your team anytime"];
@@ -17,14 +16,6 @@ const floaters = [
   { name: "WhatsApp", className: "bottom-[16%] left-[10%]", delay: 1.4, drift: -9 },
   { name: "Website", className: "bottom-[20%] right-[9%]", delay: 0.4, drift: 11 }
 ];
-
-function Mark({ className = "" }) {
-  return (
-    <svg aria-hidden viewBox={markViewBox} className={className}>
-      <path d={markPath} fill="currentColor" />
-    </svg>
-  );
-}
 
 export default function FinalCta() {
   // The looping ring and floating logos only run while the panel is on screen.
@@ -54,7 +45,8 @@ export default function FinalCta() {
           >
             {/* Soft light, rings and a dot grid, all in the brand red so the panel reads as one piece. */}
             <div aria-hidden className="pointer-events-none absolute -left-24 -top-32 h-80 w-80 rounded-full bg-white/15 blur-3xl" />
-            <div aria-hidden className="pointer-events-none absolute -bottom-40 -right-20 h-96 w-96 rounded-full bg-[#FF6A8C]/40 blur-3xl" />
+            <div aria-hidden className="pointer-events-none absolute -bottom-32 -left-32 h-80 w-80 rounded-full bg-[#16080E]/45 blur-3xl" />
+            <div aria-hidden className="pointer-events-none absolute -bottom-40 -right-20 h-96 w-96 rounded-full bg-[#16080E]/60 blur-3xl" />
             <motion.div aria-hidden animate={live ? { rotate: 360 } : undefined} transition={{ duration: 80, repeat: Infinity, ease: "linear" }} className="pointer-events-none absolute left-1/2 top-1/2 -z-10 h-[620px] w-[620px] -translate-x-1/2 -translate-y-1/2 rounded-full border border-white/10 sm:h-[820px] sm:w-[820px]">
               <span className="absolute -top-1.5 left-1/2 h-3 w-3 rounded-full bg-white/70 shadow-[0_0_18px_6px_rgba(255,255,255,.35)]" />
             </motion.div>
@@ -78,18 +70,8 @@ export default function FinalCta() {
                 initial={{ opacity: 0, y: 10 }}
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true }}
-                transition={{ duration: 0.5, delay: 0.15, ease }}
-                className="mx-auto flex h-16 w-16 items-center justify-center rounded-2xl bg-white text-brand shadow-[0_24px_44px_-18px_rgba(80,0,20,.6)] ring-8 ring-white/15"
-              >
-                <Mark className="h-9 w-9" />
-              </motion.span>
-
-              <motion.span
-                initial={{ opacity: 0, y: 10 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true }}
                 transition={{ duration: 0.5, delay: 0.22, ease }}
-                className="mt-6 inline-flex items-center gap-2 rounded-full border border-white/30 bg-white/10 px-3.5 py-1.5 text-[11px] font-bold uppercase tracking-[.16em] text-white backdrop-blur"
+                className="inline-flex items-center gap-2 rounded-full border border-white/30 bg-white/10 px-3.5 py-1.5 text-[11px] font-bold uppercase tracking-[.16em] text-white backdrop-blur"
               >
                 <Sparkles className="h-3.5 w-3.5" />
                 Ready when you are
