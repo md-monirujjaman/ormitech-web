@@ -15,14 +15,6 @@ const drawings = {
       <text x="32" y="58" textAnchor="middle" fontSize="6.5" fontWeight="800" letterSpacing="1.2" fill="#12294A" fontFamily={font}>NOGOR</text>
     </>
   ),
-  mohua: (
-    <>
-      <defs><radialGradient id="tl-mohua" cx=".3" cy=".25" r="1"><stop offset="0" stopColor="#E0357F" /><stop offset="1" stopColor="#8E1450" /></radialGradient></defs>
-      <rect width="64" height="64" fill="#FFF1F6" />
-      {[0, 72, 144, 216, 288].map(angle => <ellipse key={angle} cx="32" cy="20" rx="6.5" ry="11" fill="url(#tl-mohua)" fillOpacity=".95" transform={`rotate(${angle} 32 32)`} />)}
-      <circle cx="32" cy="32" r="5" fill="#F9C74F" />
-    </>
-  ),
   safar: (
     <>
       <rect width="64" height="64" fill="#EAF4FB" />
@@ -59,13 +51,6 @@ const drawings = {
       <text x="32" y="58" textAnchor="middle" fontSize="6" fontWeight="800" letterSpacing="1.2" fill="#1E3A8A" fontFamily={font}>BOI GHOR</text>
     </>
   ),
-  shobuj: (
-    <>
-      <defs><linearGradient id="tl-shobuj" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stopColor="#E8F9D2" /><stop offset="1" stopColor="#BFEA94" /></linearGradient></defs>
-      <rect width="64" height="64" fill="url(#tl-shobuj)" />
-      <path d="M16 48C14 28 28 14 50 14c1 22-11 36-34 34z" fill="#3F8F2A" /><path d="M18 46C27 36 36 28 46 19" stroke="#E8F9D2" strokeWidth="2" fill="none" strokeLinecap="round" />
-    </>
-  ),
   tbt: (
     <>
       <defs><linearGradient id="tl-tbt" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stopColor="#38BDF8" /><stop offset="1" stopColor="#6366F1" /></linearGradient></defs>
@@ -96,18 +81,56 @@ const drawings = {
       <text x="32" y="56" textAnchor="middle" fontSize="5.6" fontWeight="800" letterSpacing="1.2" fill="#0F766E" fontFamily={font}>BE YOU</text>
     </>
   ),
-  glow: (
-    <>
-      <rect width="64" height="64" fill="#fff" />
-      <g stroke="#F59E0B" strokeWidth="2.4" strokeLinecap="round">{[0, 45, 90, 135, 180, 225, 270, 315].map(angle => <path key={angle} d="M32 11v5" transform={`rotate(${angle} 32 32)`} />)}</g>
-      <circle cx="32" cy="32" r="11" fill="#F59E0B" /><circle cx="32" cy="32" r="5" fill="#fff" />
-    </>
-  ),
   cobic: (
     <>
       <rect width="64" height="64" fill="#fff" />
       <circle cx="32" cy="32" r="22" fill="none" stroke="#A3A3A3" strokeWidth="1.4" />
       <text x="32" y="38" textAnchor="middle" fontSize="17" fontWeight="400" fill="#262626" fontFamily={font}>cbic</text>
+    </>
+  ),
+  dhaka: (
+    <>
+      <rect width="64" height="64" fill="#fff" />
+      <path d="M14 20h36M14 32h36M14 44h36" stroke="#1E293B" strokeWidth="3" strokeLinecap="round" /><path d="M24 14v36M40 14v36" stroke="#E11D48" strokeWidth="3" strokeLinecap="round" />
+    </>
+  ),
+  pixel: (
+    <>
+      <rect width="64" height="64" fill="#0F172A" />
+      {[[16, 16], [32, 16], [16, 32], [32, 32], [48, 32], [32, 48]].map(([x, y]) => <rect key={`${x}-${y}`} x={x - 6} y={y - 6} width="12" height="12" rx="2" fill={x === 32 && y === 32 ? "#38BDF8" : "#fff"} />)}
+    </>
+  ),
+  kitchen: (
+    <>
+      <rect width="64" height="64" fill="#FFF7ED" />
+      <path d="M18 30h28v6a14 14 0 0 1-28 0z" fill="#EA580C" /><path d="M14 30h36" stroke="#9A3412" strokeWidth="3" strokeLinecap="round" /><path d="M46 33h5a4 4 0 0 1 0 8h-6" fill="none" stroke="#EA580C" strokeWidth="2.6" />
+      <path d="M26 24c0-3 3-3 3-6M34 24c0-3 3-3 3-6" stroke="#9A3412" strokeWidth="2" fill="none" strokeLinecap="round" />
+    </>
+  ),
+  nirob: (
+    <>
+      <defs><linearGradient id="tl-nirob" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stopColor="#6366F1" /><stop offset="1" stopColor="#312E81" /></linearGradient></defs>
+      <rect width="64" height="64" fill="#fff" />
+      <path d="M16 48V18l32 30V18" fill="none" stroke="url(#tl-nirob)" strokeWidth="6" strokeLinecap="round" strokeLinejoin="round" />
+    </>
+  ),
+  rangon: (
+    <>
+      <rect width="64" height="64" fill="#fff" />
+      <g fillOpacity=".9"><circle cx="25" cy="27" r="13" fill="#EF4444" /><circle cx="39" cy="27" r="13" fill="#3B82F6" /><circle cx="32" cy="39" r="13" fill="#FACC15" /></g>
+    </>
+  ),
+  sheba: (
+    <>
+      <rect width="64" height="64" fill="#ECFEFF" />
+      <path d="M26 16h12v10h10v12H38v10H26V38H16V26h10z" fill="#0891B2" /><circle cx="32" cy="32" r="5" fill="#fff" />
+    </>
+  ),
+  bazaar: (
+    <>
+      <rect width="64" height="64" fill="#fff" />
+      <path d="M12 26h40l-4-10H16z" fill="#DC2626" /><path d="M12 26c0 5 6 5 6.7 0 .7 5 6.6 5 6.6 0 .7 5 6.6 5 6.6 0 .7 5 6.7 5 6.7 0H52" fill="#fff" stroke="#DC2626" strokeWidth="2" />
+      <rect x="16" y="30" width="32" height="18" fill="#FEE2E2" /><rect x="28" y="36" width="8" height="12" fill="#DC2626" />
     </>
   )
 };
@@ -135,8 +158,9 @@ function Row({ logos, reverse, duration }) {
 
 // Two rows of customer logos drifting right to left. Not selectable, not draggable.
 export default function TrustedBy() {
+  // Each logo appears once: the second row is the other half of the list, not a repeat of the first.
   const first = trustedLogos.slice(0, Math.ceil(trustedLogos.length / 2));
-  const second = trustedLogos.slice(Math.ceil(trustedLogos.length / 2)).concat(first.slice(0, 2));
+  const second = trustedLogos.slice(Math.ceil(trustedLogos.length / 2));
   return (
     <section aria-labelledby="trusted-title" className={`${interTight.className} select-none border-y border-slate-200 bg-white py-14 text-[#0B0D12]`}>
       <h2 id="trusted-title" className="px-6 text-center text-[11px] font-semibold uppercase tracking-[.2em] text-slate-500">Trusted by businesses across Bangladesh</h2>

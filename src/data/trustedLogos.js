@@ -2,17 +2,21 @@
 // under its `id`. Replace them with real customer logos (files under public/images/clients) before this goes live, or remove the band.
 export const trustedLogos = [
   { id: "nogor", name: "Nogor Mart" },
-  { id: "mohua", name: "Mohua" },
   { id: "safar", name: "Safar Hub" },
   { id: "loop", name: "Link Loop" },
   { id: "peak", name: "Green Peak" },
   { id: "zeba", name: "Zeba" },
   { id: "boi", name: "Boi Ghor" },
-  { id: "shobuj", name: "Shobuj" },
   { id: "tbt", name: "TBT" },
   { id: "priyo", name: "Priyo Store" },
   { id: "flex", name: "Flex" },
   { id: "marvel", name: "Marvel Be" },
-  { id: "glow", name: "Glow" },
-  { id: "cobic", name: "Cobic" }
+  { id: "cobic", name: "Cobic" },
+  { id: "dhaka", name: "Dhaka Threads" },
+  { id: "pixel", name: "Urban Pixel" },
+  { id: "kitchen", name: "Kitchen Tales" },
+  { id: "nirob", name: "Nirob Tech" },
+  { id: "rangon", name: "Rangon" },
+  { id: "sheba", name: "Sheba Care" },
+  { id: "bazaar", name: "Bazaar BD" }
 ];
