@@ -169,7 +169,7 @@ function Phone({ visible, typing }) {
         <div className="flex min-h-0 flex-1 flex-col justify-end gap-1.5 overflow-hidden px-2.5 pb-2 pt-2">
           <AnimatePresence initial={false}>
             {shown.slice(-9).map((item, i, arr) => (
-              <motion.div key={visible - arr.length + i} initial={{ opacity: 0, y: 14, scale: 0.97 }} animate={{ opacity: 1, y: 0, scale: 1 }} transition={{ duration: 0.5, ease: "easeOut" }}>
+              <motion.div key={visible - arr.length + i} initial={{ opacity: 0, y: 14, scale: 0.97 }} animate={{ opacity: 1, y: 0, scale: 1 }} transition={{ duration: 0.3, ease: "easeOut" }}>
                 <Bubble item={item} />
               </motion.div>
             ))}
@@ -225,12 +225,12 @@ export default function OrderJourney() {
       if (i >= script.length) return;
       const item = script[i];
       const theirs = item.t === "b" || item.t === "carousel" || item.t === "card" || item.t === "receipt" || item.t === "rating";
-      const wait = theirs ? 1300 + Math.min(1700, (item.text ? item.text.length : 40) * 20) : item.t === "time" ? 800 : 1600;
+      const wait = theirs ? 600 + Math.min(900, (item.text ? item.text.length : 40) * 7) : item.t === "time" ? 250 : 650;
       setTyping(theirs);
       timer = setTimeout(() => {
         setTyping(false);
         setVisible(i + 1);
-        timer = setTimeout(() => step(i + 1), 900);
+        timer = setTimeout(() => step(i + 1), 200);
       }, wait);
     };
     timer = setTimeout(() => step(0), 600);
