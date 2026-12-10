@@ -18,18 +18,18 @@ const phases = ["Recognises the post you shared", "Shows the products", "Answers
 const script = [
   { t: "time", text: "11:42 PM", p: 0 },
   { t: "photo", text: "Assalamualaikum, I saw this on your post. Is it available?", p: 0 },
-  { t: "b", text: "Wa alaikum assalam, ma'am 😊\nYes, these three are from our Bengali Saree collection 👇", p: 0 },
+  { t: "b", text: "Wa alaikum assalam, ma'am 😊\nYes, these are from our Bengali Saree collection 👇", p: 0 },
   { t: "carousel", p: 1 },
   { t: "b", text: "Which one do you like, ma'am?", p: 1 },
   { t: "c", text: "the black one with the red work", p: 1 },
-  { t: "card", product: 2, p: 2 },
+  { t: "card", product: 1, p: 2 },
   { t: "b", text: "Great choice ma'am, this is our Kalo Nakshi Saree ✨\n💰 Price: ৳3,200\n🧵 Soft cotton with hand-worked red motifs\nWould you like it with a blouse piece?", replies: ["With blouse", "Without"], p: 2 },
   { t: "c", text: "with blouse. is the cotton soft enough for summer?", p: 3 },
   { t: "b", text: "Yes ma'am, the cotton base is light and breathable, made for Bangladesh summers 🌿\n✅ It is in stock right now.\nShall I book one for you?", p: 3 },
   { t: "c", text: "yes please. when will i get it?", p: 3 },
   { t: "b", text: "Sure, ma'am. I'm holding one Kalo Nakshi Saree with blouse for you.\n🚚 It's night now, so we'll hand it over to the courier tomorrow morning. Inside Dhaka it usually arrives within 24 hours.\nTo confirm your order, please send your name, phone number and full address.", p: 3 },
   { t: "voice", p: 3 },
-  { t: "card", product: 2, p: 4 },
+  { t: "card", product: 1, p: 4 },
   { t: "b", text: "✅ Your order #48192 is confirmed, ma'am.\n💰 Total: ৳3,270 (including delivery)\n🚚 It goes to the courier tomorrow morning.\n📦 I'll let you know as soon as it's handed over.", p: 4 },
   { t: "receipt", p: 4 },
   { t: "b", text: "Thank you, ma'am 🙏", p: 4 },
@@ -48,14 +48,13 @@ const script = [
 // The three sarees from the shop's own post; the pictures are crops of that post (public/images/chat).
 const products = [
   { name: "Lal Jamdani Saree", price: "৳2,450", code: "NK-JM12", image: "/images/chat/saree-red.webp" },
-  { name: "Shada-Lal Saree", price: "৳2,850", code: "NK-SL09", image: "/images/chat/saree-cream.webp" },
   { name: "Kalo Nakshi Saree", price: "৳3,200", code: "NK-KN07", image: "/images/chat/saree-black.webp" }
 ];
 
 function ProductCard({ product, compact }) {
   return (
-    <div className={`${compact ? "w-[132px] shrink-0" : "w-[196px]"} overflow-hidden rounded-2xl border border-slate-200 bg-white text-slate-800 shadow-sm`}>
-      <img src={product.image} alt={product.name} loading="lazy" draggable="false" className={`w-full object-cover ${compact ? "h-[74px]" : "h-[100px]"}`} />
+    <div className={`${compact ? "w-[116px] shrink-0" : "w-[150px]"} overflow-hidden rounded-2xl border border-slate-200 bg-white text-slate-800 shadow-sm`}>
+      <img src={product.image} alt={product.name} loading="lazy" draggable="false" className={`w-full object-cover ${compact ? "h-[58px]" : "h-[72px]"}`} />
       <div className="px-2.5 pb-2.5 pt-2">
         <p className="text-[11px] font-bold leading-snug">{product.name}</p>
         <p className="mt-0.5 text-[10px] text-slate-500">{product.price} · Code: {product.code}</p>
