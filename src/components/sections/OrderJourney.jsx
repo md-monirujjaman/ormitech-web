@@ -169,7 +169,7 @@ function Phone({ visible, typing }) {
         <div className="flex min-h-0 flex-1 flex-col justify-end gap-1.5 overflow-hidden px-2.5 pb-2 pt-2">
           <AnimatePresence initial={false}>
             {shown.slice(-9).map((item, i, arr) => (
-              <motion.div key={visible - arr.length + i} layout="position" initial={{ opacity: 0, y: 14, scale: 0.97 }} animate={{ opacity: 1, y: 0, scale: 1 }} transition={{ duration: 0.32, ease: "easeOut" }}>
+              <motion.div key={visible - arr.length + i} initial={{ opacity: 0, y: 14, scale: 0.97 }} animate={{ opacity: 1, y: 0, scale: 1 }} transition={{ duration: 0.5, ease: "easeOut" }}>
                 <Bubble item={item} />
               </motion.div>
             ))}
@@ -210,7 +210,7 @@ export default function OrderJourney() {
   // Scrolling only drives the card and phone moving into place. Once the phone has settled the chat plays by itself on a timer, and starts
   // over if the visitor scrolls back up above the section.
   useMotionValueEvent(scrollYProgress, "change", p => {
-    setStarted(prev => (prev ? p >= 0.14 : p >= 0.27));
+    setStarted(prev => (prev ? p >= 0.3 : p >= 0.52));
   });
 
   useEffect(() => {
@@ -225,12 +225,12 @@ export default function OrderJourney() {
       if (i >= script.length) return;
       const item = script[i];
       const theirs = item.t === "b" || item.t === "carousel" || item.t === "card" || item.t === "receipt" || item.t === "rating";
-      const wait = theirs ? 800 + Math.min(1300, (item.text ? item.text.length : 40) * 11) : item.t === "time" ? 450 : 1000;
+      const wait = theirs ? 1300 + Math.min(1700, (item.text ? item.text.length : 40) * 20) : item.t === "time" ? 800 : 1600;
       setTyping(theirs);
       timer = setTimeout(() => {
         setTyping(false);
         setVisible(i + 1);
-        timer = setTimeout(() => step(i + 1), 350);
+        timer = setTimeout(() => step(i + 1), 900);
       }, wait);
     };
     timer = setTimeout(() => step(0), 600);
@@ -240,11 +240,11 @@ export default function OrderJourney() {
   // Plain functions, not range arrays: with arrays framer hands the work to the browser's native view timeline, which measures a pinned
   // (sticky) section wrongly and fades things at the wrong scroll position.
   const ramp = (p, a, b, from, to) => from + (to - from) * Math.min(1, Math.max(0, (p - a) / (b - a)));
-  const phoneY = useTransform(scrollYProgress, p => `${ramp(p, 0, 0.14, 58, 0)}vh`);
-  const phoneLeft = useTransform(scrollYProgress, p => `${ramp(p, 0.14, 0.26, 50, wide ? 29 : 50)}%`);
-  const introOpacity = useTransform(scrollYProgress, p => ramp(p, 0.08, 0.18, 1, 0));
-  const sideOpacity = useTransform(scrollYProgress, p => ramp(p, 0.2, 0.29, 0, 1));
-  const sideX = useTransform(scrollYProgress, p => ramp(p, 0.2, 0.29, 48, 0));
+  const phoneY = useTransform(scrollYProgress, p => `${ramp(p, 0, 0.3, 58, 0)}vh`);
+  const phoneLeft = useTransform(scrollYProgress, p => `${ramp(p, 0.3, 0.5, 50, wide ? 29 : 50)}%`);
+  const introOpacity = useTransform(scrollYProgress, p => ramp(p, 0.2, 0.38, 1, 0));
+  const sideOpacity = useTransform(scrollYProgress, p => ramp(p, 0.4, 0.55, 0, 1));
+  const sideX = useTransform(scrollYProgress, p => ramp(p, 0.4, 0.55, 48, 0));
 
   const phase = script[Math.max(0, visible - 1)].p;
   const done = visible >= script.length;
@@ -300,7 +300,7 @@ export default function OrderJourney() {
   }
 
   return (
-    <section ref={ref} aria-label="An order from hello to review" className={`${interTight.className} relative h-[330vh]`}>
+    <section ref={ref} aria-label="An order from hello to review" className={`${interTight.className} relative h-[250vh] [overflow-anchor:none]`}>
       <div className="sticky top-0 h-screen pb-3 pt-20 md:pb-6 md:pt-24">
         <div className="relative mx-3 h-full overflow-hidden rounded-[2rem] shadow-[0_40px_120px_-40px_rgba(242,13,69,.55)] ring-1 ring-white/10 md:mx-6 md:rounded-[2.5rem]" style={{ backgroundImage: `${hexPattern}, ${glow}, ${dark}` }}>{body}</div>
       </div>
