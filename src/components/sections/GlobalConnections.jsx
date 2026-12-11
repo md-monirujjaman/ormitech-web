@@ -161,8 +161,8 @@ function ExtraLink({ city }) {
 
   return (
     <motion.g initial={{ opacity: 0 }} animate={{ opacity: [0, 1, 1, 0] }} transition={{ duration: life, times: [0, 0.06, 0.74, 1], ease: "linear" }}>
-      <motion.path d={path} fill="none" stroke="#F20D45" strokeWidth="9" strokeLinecap="round" opacity=".12" initial={{ pathLength: 0 }} animate={{ pathLength: 1 }} transition={draw} />
-      <motion.path ref={lineRef} d={path} fill="none" stroke="#F20D45" strokeWidth="2" strokeLinecap="round" opacity=".85" initial={{ pathLength: 0 }} animate={{ pathLength: 1 }} transition={draw} />
+      <motion.path d={path} fill="none" stroke="#8B5CFF" strokeWidth="9" strokeLinecap="round" opacity=".12" initial={{ pathLength: 0 }} animate={{ pathLength: 1 }} transition={draw} />
+      <motion.path ref={lineRef} d={path} fill="none" stroke="#8B5CFF" strokeWidth="2" strokeLinecap="round" opacity=".85" initial={{ pathLength: 0 }} animate={{ pathLength: 1 }} transition={draw} />
       <g ref={sparkRef} style={{ opacity: 0 }}>
         <circle r="9" fill="#F20D45" opacity=".22" />
         <circle r="3.4" fill="#fff" stroke="#F20D45" strokeWidth="1.5" />
@@ -225,9 +225,9 @@ function Network({ live }) {
     <svg aria-hidden viewBox={`0 0 ${MAP_W} ${MAP_H}`} className="absolute inset-0 h-full w-full" preserveAspectRatio="none">
       <defs>
         <linearGradient id="gc-arc" x1="0" x2="1">
-          <stop offset="0" stopColor="#F20D45" stopOpacity=".15" />
-          <stop offset=".5" stopColor="#F20D45" stopOpacity=".85" />
-          <stop offset="1" stopColor="#FFB020" stopOpacity=".6" />
+          <stop offset="0" stopColor="#3B82FF" stopOpacity=".5" />
+          <stop offset=".5" stopColor="#8B5CFF" stopOpacity=".95" />
+          <stop offset="1" stopColor="#E040FB" stopOpacity=".85" />
         </linearGradient>
         <radialGradient id="gc-glow">
           <stop offset="0" stopColor="#F20D45" stopOpacity=".32" />
@@ -240,7 +240,7 @@ function Network({ live }) {
         const begin = `${2.4 + index * 0.35}s`;
         return (
           <g key={`${from}-${to}`}>
-            <motion.path d={path} fill="none" stroke="#F20D45" strokeWidth="8" strokeLinecap="round" initial={{ pathLength: 0, opacity: 0 }} whileInView={{ pathLength: 1, opacity: 0.1 }} viewport={{ once: true, margin: "-60px" }} transition={{ duration: 1.8, delay: 0.7 + index * 0.18, ease: glide }} />
+            <motion.path d={path} fill="none" stroke="#8B5CFF" strokeWidth="8" strokeLinecap="round" initial={{ pathLength: 0, opacity: 0 }} whileInView={{ pathLength: 1, opacity: 0.1 }} viewport={{ once: true, margin: "-60px" }} transition={{ duration: 1.8, delay: 0.7 + index * 0.18, ease: glide }} />
             <motion.path
               d={path}
               fill="none"
@@ -318,11 +318,11 @@ export default function GlobalConnections({ initialReach = null }) {
             className="relative mx-auto mt-6 w-full max-w-[1180px] md:mt-3"
           >
             <div ref={mapRef} className="relative isolate" style={{ aspectRatio: `${MAP_W} / ${MAP_H}` }}>
-              <Image src="/images/world-connections-red.png" alt="World map with customer conversations connecting New York, London, Dubai, Dhaka, Singapore and Sydney" width={MAP_W} height={MAP_H} priority={false} sizes="(min-width: 1280px) 1180px, 100vw" className="absolute inset-0 h-full w-full select-none object-contain" />
+              <Image src="/images/world-connections-neon.png" alt="World map with customer conversations connecting New York, London, Dubai, Dhaka, Singapore and Sydney" width={MAP_W} height={MAP_H} priority={false} sizes="(min-width: 1280px) 1180px, 100vw" className="absolute inset-0 h-full w-full select-none object-contain" />
               {live && (
                 // The same picture again, lit up and fading in and out over itself: the golden city lights twinkle. Left out on phones, where a full-picture blend is the costly part.
-                <motion.div aria-hidden initial={{ opacity: 0 }} animate={{ opacity: [0, 0.5, 0] }} transition={{ duration: 6, repeat: Infinity, ease: "easeInOut", delay: 1.6 }} className="pointer-events-none absolute inset-0 hidden mix-blend-screen sm:block" style={{ filter: "brightness(1.5) saturate(1.5)" }}>
-                  <Image src="/images/world-connections-red.png" alt="" width={MAP_W} height={MAP_H} sizes="1180px" className="h-full w-full object-contain" />
+                <motion.div aria-hidden initial={{ opacity: 0 }} animate={{ opacity: [0, 0.5, 0] }} transition={{ duration: 6, repeat: Infinity, ease: "easeInOut", delay: 1.6 }} className="pointer-events-none absolute inset-0 hidden mix-blend-screen sm:block" style={{ filter: "brightness(1.25) saturate(1.2)" }}>
+                  <Image src="/images/world-connections-neon.png" alt="" width={MAP_W} height={MAP_H} sizes="1180px" className="h-full w-full object-contain" />
                 </motion.div>
               )}
               <Network live={live} />
