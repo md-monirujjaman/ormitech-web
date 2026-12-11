@@ -59,6 +59,24 @@ module.exports = {
         marquee: {
           from: { transform: "translateX(0)" },
           to: { transform: "translateX(-100%)" }
+        },
+        "marquee-r": {
+          from: { transform: "translateX(-50%)" },
+          to: { transform: "translateX(0)" }
+        },
+        spark: {
+          "0%": { transform: "translate(0,0) scale(1)", opacity: "0" },
+          "15%": { opacity: "1" },
+          "100%": { transform: "translate(var(--sx), var(--sy)) scale(.3)", opacity: "0" }
+        },
+        streak: {
+          "0%": { transform: "translateX(-6px)", opacity: "0" },
+          "20%": { opacity: "1" },
+          "100%": { transform: "translateX(46px)", opacity: "0" }
+        },
+        beam: {
+          "0%, 100%": { opacity: ".55" },
+          "50%": { opacity: "1" }
         }
       },
       animation: {
@@ -70,7 +88,9 @@ module.exports = {
         flow: "flow 2.4s linear infinite",
         "flow-x": "flow-x 2.4s linear infinite",
         dash: "dash 1.4s linear infinite",
-        marquee: "marquee 40s linear infinite"
+        marquee: "marquee 40s linear infinite",
+        "marquee-r": "marquee-r 36s linear infinite",
+        beam: "beam 3s ease-in-out infinite"
       }
     }
   },

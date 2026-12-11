@@ -115,10 +115,10 @@ function ReachCounter({ initial }) {
 
   return (
     <div ref={ref} className="text-center">
-      <p className="text-[56px] font-extrabold leading-none tracking-[-0.04em] text-[#0B0D12] tabular-nums sm:text-[80px]" aria-label={`${formatCount(target)} people reached so far across every channel`}>
+      <p className="text-[56px] font-extrabold leading-none tracking-[-0.04em] text-white tabular-nums sm:text-[80px]" aria-label={`${formatCount(target)} people reached so far across every channel`}>
         <span aria-hidden>{formatCount(seen ? (shown ?? target) : 0)}</span>
       </p>
-      <p className="mt-3 text-[13px] font-medium tracking-[.02em] text-slate-500 sm:text-sm">People reached so far · across every channel</p>
+      <p className="mt-3 text-[13px] font-medium tracking-[.02em] text-white/50 sm:text-sm">People reached so far · across every channel</p>
     </div>
   );
 }
@@ -161,8 +161,8 @@ function ExtraLink({ city }) {
 
   return (
     <motion.g initial={{ opacity: 0 }} animate={{ opacity: [0, 1, 1, 0] }} transition={{ duration: life, times: [0, 0.06, 0.74, 1], ease: "linear" }}>
-      <motion.path d={path} fill="none" stroke="#F20D45" strokeWidth="9" strokeLinecap="round" opacity=".12" initial={{ pathLength: 0 }} animate={{ pathLength: 1 }} transition={draw} />
-      <motion.path ref={lineRef} d={path} fill="none" stroke="#F20D45" strokeWidth="2" strokeLinecap="round" opacity=".85" initial={{ pathLength: 0 }} animate={{ pathLength: 1 }} transition={draw} />
+      <motion.path d={path} fill="none" stroke="#8B5CFF" strokeWidth="9" strokeLinecap="round" opacity=".12" initial={{ pathLength: 0 }} animate={{ pathLength: 1 }} transition={draw} />
+      <motion.path ref={lineRef} d={path} fill="none" stroke="#8B5CFF" strokeWidth="2" strokeLinecap="round" opacity=".85" initial={{ pathLength: 0 }} animate={{ pathLength: 1 }} transition={draw} />
       <g ref={sparkRef} style={{ opacity: 0 }}>
         <circle r="9" fill="#F20D45" opacity=".22" />
         <circle r="3.4" fill="#fff" stroke="#F20D45" strokeWidth="1.5" />
@@ -225,9 +225,9 @@ function Network({ live }) {
     <svg aria-hidden viewBox={`0 0 ${MAP_W} ${MAP_H}`} className="absolute inset-0 h-full w-full" preserveAspectRatio="none">
       <defs>
         <linearGradient id="gc-arc" x1="0" x2="1">
-          <stop offset="0" stopColor="#F20D45" stopOpacity=".15" />
-          <stop offset=".5" stopColor="#F20D45" stopOpacity=".85" />
-          <stop offset="1" stopColor="#FFB020" stopOpacity=".6" />
+          <stop offset="0" stopColor="#3B82FF" stopOpacity=".5" />
+          <stop offset=".5" stopColor="#8B5CFF" stopOpacity=".95" />
+          <stop offset="1" stopColor="#E040FB" stopOpacity=".85" />
         </linearGradient>
         <radialGradient id="gc-glow">
           <stop offset="0" stopColor="#F20D45" stopOpacity=".32" />
@@ -240,7 +240,7 @@ function Network({ live }) {
         const begin = `${2.4 + index * 0.35}s`;
         return (
           <g key={`${from}-${to}`}>
-            <motion.path d={path} fill="none" stroke="#F20D45" strokeWidth="8" strokeLinecap="round" initial={{ pathLength: 0, opacity: 0 }} whileInView={{ pathLength: 1, opacity: 0.1 }} viewport={{ once: true, margin: "-60px" }} transition={{ duration: 1.8, delay: 0.7 + index * 0.18, ease: glide }} />
+            <motion.path d={path} fill="none" stroke="#8B5CFF" strokeWidth="8" strokeLinecap="round" initial={{ pathLength: 0, opacity: 0 }} whileInView={{ pathLength: 1, opacity: 0.1 }} viewport={{ once: true, margin: "-60px" }} transition={{ duration: 1.8, delay: 0.7 + index * 0.18, ease: glide }} />
             <motion.path
               d={path}
               fill="none"
@@ -291,20 +291,21 @@ export default function GlobalConnections({ initialReach = null }) {
 
   return (
     <MotionConfig reducedMotion="user">
-      <section id="global-connections" aria-labelledby="home-global-title" className={`${interTight.className} relative overflow-hidden border-y border-slate-100 bg-white py-16 sm:py-20 lg:py-24`}>
+      <section id="global-connections" aria-labelledby="home-global-title" className={`${interTight.className} relative overflow-hidden border-y border-white/10 bg-[#05060A] py-16 sm:py-20 lg:py-24`}>
+        <div aria-hidden className="pointer-events-none absolute -top-40 left-1/2 h-[420px] w-[900px] max-w-full -translate-x-1/2 rounded-full bg-[radial-gradient(closest-side,rgba(242,13,69,.22),transparent)]" />
         <div className="container-x relative">
           <motion.div initial={{ opacity: 0, y: 18 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true, margin: "-60px" }} transition={{ duration: 0.6, ease }} className="mx-auto max-w-4xl text-center">
-            <Pill>Global customer connections</Pill>
-            <h2 id="home-global-title" className="mt-6 text-[36px] font-extrabold leading-[1.04] tracking-[-0.035em] text-[#0B0D12] [text-wrap:balance] sm:text-[56px] lg:text-[64px]">
+            <Pill dark>Global customer connections</Pill>
+            <h2 id="home-global-title" className="mt-6 text-[36px] font-extrabold leading-[1.04] tracking-[-0.035em] text-white [text-wrap:balance] sm:text-[56px] lg:text-[64px]">
               Every conversation, connected.
               <span className="mt-1 block bg-gradient-to-r from-brand to-[#C1093A] bg-clip-text text-transparent">Every customer, closer.</span>
             </h2>
-            <p className="mx-auto mt-5 max-w-2xl text-[15.5px] leading-7 text-slate-600 sm:text-[17px] sm:leading-8">
+            <p className="mx-auto mt-5 max-w-2xl text-[15.5px] leading-7 text-white/65 sm:text-[17px] sm:leading-8">
               Bring every channel your customers use into one shared inbox. Let AI handle routine questions and your team step in when it matters.
             </p>
           </motion.div>
 
-          <div className="mt-10 hidden items-center justify-between text-[11px] font-semibold uppercase tracking-[.2em] text-slate-500 md:flex">
+          <div className="mt-10 hidden items-center justify-between text-[11px] font-semibold uppercase tracking-[.2em] text-white/50 md:flex">
             <span className="border-l-2 border-brand pl-3">One connected platform</span>
             <span className="border-l-2 border-brand pl-3">Always on, across time zones</span>
           </div>
@@ -317,11 +318,11 @@ export default function GlobalConnections({ initialReach = null }) {
             className="relative mx-auto mt-6 w-full max-w-[1180px] md:mt-3"
           >
             <div ref={mapRef} className="relative isolate" style={{ aspectRatio: `${MAP_W} / ${MAP_H}` }}>
-              <Image src="/images/world-connections.jpg" alt="World map with customer conversations connecting New York, London, Dubai, Dhaka, Singapore and Sydney" width={MAP_W} height={MAP_H} priority={false} sizes="(min-width: 1280px) 1180px, 100vw" className="absolute inset-0 h-full w-full select-none object-contain" />
+              <Image src="/images/world-connections-neon.png" alt="World map with customer conversations connecting New York, London, Dubai, Dhaka, Singapore and Sydney" width={MAP_W} height={MAP_H} priority={false} sizes="(min-width: 1280px) 1180px, 100vw" className="absolute inset-0 h-full w-full select-none object-contain" />
               {live && (
                 // The same picture again, lit up and fading in and out over itself: the golden city lights twinkle. Left out on phones, where a full-picture blend is the costly part.
-                <motion.div aria-hidden initial={{ opacity: 0 }} animate={{ opacity: [0, 0.5, 0] }} transition={{ duration: 6, repeat: Infinity, ease: "easeInOut", delay: 1.6 }} className="pointer-events-none absolute inset-0 hidden mix-blend-screen sm:block" style={{ filter: "brightness(1.5) saturate(1.5)" }}>
-                  <Image src="/images/world-connections.jpg" alt="" width={MAP_W} height={MAP_H} sizes="1180px" className="h-full w-full object-contain" />
+                <motion.div aria-hidden initial={{ opacity: 0 }} animate={{ opacity: [0, 0.5, 0] }} transition={{ duration: 6, repeat: Infinity, ease: "easeInOut", delay: 1.6 }} className="pointer-events-none absolute inset-0 hidden mix-blend-screen sm:block" style={{ filter: "brightness(1.25) saturate(1.2)" }}>
+                  <Image src="/images/world-connections-neon.png" alt="" width={MAP_W} height={MAP_H} sizes="1180px" className="h-full w-full object-contain" />
                 </motion.div>
               )}
               <Network live={live} />
@@ -330,7 +331,7 @@ export default function GlobalConnections({ initialReach = null }) {
 
           <motion.div initial={{ opacity: 0, y: 18 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true, margin: "-40px" }} transition={{ duration: 0.7, delay: 0.2, ease }} className="mt-8 sm:mt-10">
             <ReachCounter initial={initialReach} />
-            <div className="mx-auto mt-8 flex max-w-3xl items-center gap-4 text-[10.5px] font-semibold uppercase tracking-[.2em] text-slate-400 sm:text-xs">
+            <div className="mx-auto mt-8 flex max-w-3xl items-center gap-4 text-[10.5px] font-semibold uppercase tracking-[.2em] text-white/40 sm:text-xs">
               <span aria-hidden className="h-px flex-1 bg-gradient-to-r from-transparent to-brand/30" />
               <span className="text-center">Powering customer communication, around the clock</span>
               <span aria-hidden className="h-px flex-1 bg-gradient-to-l from-transparent to-brand/30" />
