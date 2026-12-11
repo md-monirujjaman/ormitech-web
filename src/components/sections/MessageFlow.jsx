@@ -57,13 +57,23 @@ function IncomingTrack({ run, items = incoming, seconds = 36 }) {
   );
 }
 
+// Little sparks thrown off where the messages meet the beam. Fixed values so server and browser agree.
+const sparks = Array.from({ length: 16 }, (_, i) => {
+  const a = (i / 16) * Math.PI * 2 + (i % 3) * 0.2;
+  const d = 46 + ((i * 29) % 34);
+  return { sx: `${Math.round(Math.cos(a) * d)}px`, sy: `${Math.round(Math.sin(a) * d)}px`, delay: ((i * 7) % 16) / 10, dur: 1.8 + ((i * 5) % 9) / 10 };
+});
+
 function Beam({ run, still }) {
   return (
     <div aria-hidden className="relative flex items-center justify-center lg:h-full lg:w-28">
       {/* vertical beam on desktop, short horizontal glow on phones */}
-      <span className="absolute left-1/2 top-1/2 hidden h-[130%] w-px -translate-x-1/2 -translate-y-1/2 bg-gradient-to-b from-transparent via-brand to-transparent lg:block motion-safe:animate-beam" />
+      <span className="absolute left-1/2 top-1/2 hidden h-[130%] w-[2px] -translate-x-1/2 -translate-y-1/2 bg-gradient-to-b from-transparent via-brand2 to-transparent shadow-[0_0_18px_3px_rgba(242,13,69,.6)] lg:block motion-safe:animate-beam" />
       <span className="absolute left-1/2 top-1/2 hidden h-[130%] w-10 -translate-x-1/2 -translate-y-1/2 bg-[radial-gradient(closest-side,rgba(242,13,69,.38),transparent)] blur-md lg:block" />
       <span className="absolute left-0 right-0 top-1/2 h-px bg-gradient-to-r from-transparent via-brand to-transparent lg:hidden" />
+      {!still && run && sparks.map((sp, i) => (
+        <span key={i} className="absolute left-1/2 top-1/2 h-1 w-1 rounded-full bg-[#FF9BB3] shadow-[0_0_8px_2px_rgba(255,43,99,.8)]" style={{ "--sx": sp.sx, "--sy": sp.sy, animation: `spark ${sp.dur}s ease-out ${sp.delay}s infinite` }} />
+      ))}
       <div className="relative my-3 lg:my-0">
         {!still && run && <span className="absolute inset-0 rounded-2xl bg-brand/40 motion-safe:animate-ping [animation-duration:2.6s]" />}
         <span className="relative flex h-16 w-16 items-center justify-center rounded-2xl bg-gradient-to-br from-brand to-[#C1093A] text-white shadow-[0_0_0_6px_rgba(242,13,69,.14),0_22px_50px_-12px_rgba(242,13,69,.8)] ring-1 ring-white/20">

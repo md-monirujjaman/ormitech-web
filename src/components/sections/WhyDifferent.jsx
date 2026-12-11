@@ -130,7 +130,7 @@ function Point({ point, index, active, onActive }) {
         aria-current={on ? "true" : undefined}
         className="group flex w-full gap-4 text-left sm:gap-6"
       >
-        <span className={`shrink-0 font-serif text-[44px] font-light leading-none transition-colors duration-500 sm:text-[60px] ${on ? "text-brand" : "text-slate-300"}`}>{point.n}</span>
+        <span className={`shrink-0 font-serif text-[44px] font-light leading-none transition-colors duration-500 sm:text-[60px] ${on ? "text-brand [text-shadow:0_0_28px_rgba(242,13,69,.45)]" : "text-slate-300"}`}>{point.n}</span>
         <span className="min-w-0 pt-1">
           <span className={`block text-[22px] font-bold leading-tight tracking-[-0.02em] transition-colors duration-500 sm:text-[26px] ${on ? "text-[#0B0D12]" : "text-slate-400 group-hover:text-slate-600"}`}>{point.title}</span>
           <span className={`mt-2 block max-w-md text-[15px] leading-7 transition-colors duration-500 ${on ? "text-slate-600" : "text-slate-400"}`}>{point.text}</span>
@@ -170,7 +170,7 @@ export default function WhyDifferent() {
             </ol>
 
             <div className="relative hidden lg:block">
-              <div className="sticky top-[calc(50vh-190px)]">
+              <div className="sticky top-[calc(50vh-190px)]"><div aria-hidden className="pointer-events-none absolute -inset-10 rounded-full bg-[radial-gradient(closest-side,rgba(242,13,69,.28),transparent)] blur-2xl motion-safe:animate-beam" />
                 <AnimatePresence mode="wait">
                   <motion.div key={active} initial={{ opacity: 0, y: 18, scale: 0.98 }} animate={{ opacity: 1, y: 0, scale: 1 }} exit={{ opacity: 0, y: -12 }} transition={{ duration: 0.35, ease }}>
                     <Active />

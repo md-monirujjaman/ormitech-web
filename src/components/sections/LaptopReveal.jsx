@@ -40,28 +40,29 @@ function Streaks() {
   );
 }
 
-function Laptop({ lid, screen }) {
-  return (
-    <div className="relative mx-auto w-full" style={{ perspective: 1500, maxWidth: "min(860px, 92vw, 56vh)" }}>
-      {/* Lid: hinged at its bottom edge, swings up from lying flat to standing open. */}
-      <motion.div style={{ rotateX: lid, transformOrigin: "50% 100%", transformStyle: "preserve-3d" }} className="relative mx-[7%] rounded-t-[18px] border border-white/15 bg-[#05060A] p-[2.2%] pb-[1.6%] shadow-[0_0_0_1px_rgba(0,0,0,.6),0_-30px_80px_-30px_rgba(242,13,69,.55)] sm:rounded-t-[26px]">
-        <div className="relative aspect-[16/10] overflow-hidden rounded-[8px] bg-[#0B0D12] sm:rounded-[12px]">
-          <motion.div style={{ opacity: screen }} className="absolute inset-0">
-            <Image src="/images/ormitech-dashboard.webp" alt="The OrmiTech inbox: conversations from every channel in one workspace" width={1483} height={1061} sizes="(min-width: 900px) 760px, 90vw" className="h-full w-full select-none object-cover object-top" draggable={false} onContextMenu={event => event.preventDefault()} />
-          </motion.div>
-          <span aria-hidden className="pointer-events-none absolute inset-0 bg-gradient-to-br from-white/[.10] via-transparent to-transparent" />
-        </div>
-        <span aria-hidden className="absolute left-1/2 top-[.7%] h-[.9%] w-[.9%] min-w-[3px] -translate-x-1/2 rounded-full bg-white/20" />
-      </motion.div>
+// A real 3D laptop: the keyboard deck lies flat, the lid is hinged on its back edge and swings open.
+// Both pictures are tinted from green to the brand red with a hue rotation.
+const tint = { filter: "hue-rotate(205deg) saturate(1.25) brightness(1.05)" };
 
-      {/* Base: a flat deck seen at an angle, with a hinge strip and a trackpad. */}
-      <div className="relative">
-        <div className="relative h-[10px] rounded-b-[10px] bg-gradient-to-b from-[#2A2E38] to-[#12141A] sm:h-[14px]">
-          <span aria-hidden className="absolute left-1/2 top-0 h-[5px] w-[16%] -translate-x-1/2 rounded-b-full bg-black/50 sm:h-[6px]" />
-        </div>
-        <div style={{ transform: "perspective(900px) rotateX(58deg)", transformOrigin: "50% 0" }} className="relative -mt-px h-[min(16vw,120px)] w-full rounded-b-[26px] bg-gradient-to-b from-[#1B1E27] via-[#12141B] to-[#0A0B10] shadow-[0_40px_80px_-20px_rgba(242,13,69,.45)] ring-1 ring-white/10">
-          <div aria-hidden className="absolute inset-x-[6%] top-[10%] h-[48%] rounded-md bg-[repeating-linear-gradient(90deg,rgba(255,255,255,.07)_0_6%,transparent_6%_8%)] opacity-70 [mask-image:linear-gradient(#000,#000)]" />
-          <div aria-hidden className="absolute left-1/2 top-[64%] h-[28%] w-[30%] -translate-x-1/2 rounded-md border border-white/10 bg-white/[.03]" />
+function Laptop({ lid, screen, tilt = -20 }) {
+  return (
+    <div className="relative mx-auto w-full" style={{ maxWidth: "min(860px, 92vw, 50vh)", perspective: 1800, perspectiveOrigin: "50% 20%" }}>
+      <div className="relative w-full" style={{ transformStyle: "preserve-3d", transform: `rotateX(${tilt}deg)`, transformOrigin: "50% 100%", paddingBottom: "40%" }}>
+        {/* Lid */}
+        <motion.div style={{ rotateX: lid, transformOrigin: "50% 100%", transformStyle: "preserve-3d" }} className="absolute inset-x-0 top-0 aspect-[1552/978]">
+          <div className="absolute inset-0 [backface-visibility:hidden]">
+            <Image src="/images/laptop/screen.png" alt="" aria-hidden width={1552} height={978} sizes="(min-width: 900px) 760px, 92vw" priority={false} draggable={false} className="pointer-events-none absolute inset-0 h-full w-full select-none" style={tint} />
+            <motion.div style={{ opacity: screen }} className="absolute inset-[4.6%_1.9%_4.4%_1.9%] overflow-hidden rounded-[3px] bg-[#0B0D12]">
+              <Image src="/images/ormitech-dashboard.webp" alt="The OrmiTech inbox: conversations from every channel in one workspace" width={1483} height={1061} sizes="(min-width: 900px) 760px, 90vw" draggable={false} onContextMenu={event => event.preventDefault()} className="h-full w-full select-none object-cover object-top" />
+              <span aria-hidden className="pointer-events-none absolute inset-0 bg-gradient-to-br from-white/[.10] via-transparent to-transparent" />
+            </motion.div>
+          </div>
+          {/* Back of the lid, seen while it is closed */}
+          <div aria-hidden className="absolute inset-0 rounded-[3%] bg-gradient-to-br from-[#2A0A14] via-[#14060B] to-[#05060A] ring-1 ring-white/10 [backface-visibility:hidden] [transform:rotateY(180deg)]" />
+        </motion.div>
+        {/* Keyboard deck */}
+        <div className="absolute inset-x-0 top-full aspect-[1448/1086]" style={{ transformOrigin: "50% 0", transform: "rotateX(90deg)" }}>
+          <Image src="/images/laptop/keyboard.webp" alt="" aria-hidden width={1448} height={1086} sizes="(min-width: 900px) 760px, 92vw" draggable={false} className="pointer-events-none h-full w-full select-none rounded-[3%]" style={{ ...tint, boxShadow: "0 0 80px rgba(242,13,69,.45)" }} />
         </div>
       </div>
     </div>
@@ -74,7 +75,7 @@ export default function LaptopReveal() {
   const { scrollYProgress } = useScroll({ target: ref, offset: ["start start", "end end"] });
   const p = useSpring(scrollYProgress, { stiffness: 140, damping: 28, mass: 0.4 });
 
-  const lid = useTransform(p, [0.04, 0.5], [86, 4]);
+  const lid = useTransform(p, [0.04, 0.55], [-90, 8]);
   const screen = useTransform(p, [0.28, 0.55], [0, 1]);
   const lift = useTransform(p, [0, 0.5], [90, 0]);
   const bigOpacity = useTransform(p, [0, 0.18, 0.7, 1], [0, 1, 1, 0.55]);
@@ -91,7 +92,7 @@ export default function LaptopReveal() {
       <section id="laptop-reveal" aria-labelledby="laptop-title" className={`${interTight.className} relative overflow-hidden bg-[#0B0D12] py-16 text-white sm:py-24`}>
         <div className="container-x relative text-center">
           <h2 id="laptop-title" className="text-[40px] font-bold leading-[1.05] tracking-[-0.03em] sm:text-[64px]">Your whole workspace, <span className="text-brand2">one screen.</span></h2>
-          <div className="mt-12"><Laptop lid={4} screen={1} /></div>
+          <div className="mt-12"><Laptop lid={8} screen={1} /></div>
           <div className="mt-10 flex flex-wrap justify-center gap-2.5">
             {chips.map(({ Icon, label }) => (
               <span key={label} className="inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/[.06] px-4 py-2 text-[13.5px] font-semibold"><Icon size={15} className="text-brand2" aria-hidden />{label}</span>
@@ -116,12 +117,12 @@ export default function LaptopReveal() {
           <span className="block bg-gradient-to-b from-brand2 to-brand/40 bg-clip-text text-transparent">Every customer.</span>
         </motion.h2>
 
-        <motion.div style={{ y: lift }} className="relative z-10 mt-[22vh] w-full px-4 sm:mt-[24vh]">
+        <motion.div style={{ y: lift }} className="relative z-10 mt-[10vh] w-full px-4 sm:mt-[15vh]">
           <Laptop lid={lid} screen={screen} />
         </motion.div>
 
-        <motion.div style={{ opacity: tail, y: tailY }} className="relative z-10 mt-2 flex w-full flex-col items-center gap-3 px-4 sm:mt-4">
-          <div className="flex flex-wrap justify-center gap-2 sm:gap-2.5">
+        <motion.div style={{ opacity: tail, y: tailY }} className="absolute inset-x-0 bottom-4 z-10 flex w-full flex-col items-center gap-3 px-4 sm:bottom-6">
+          <div className="hidden flex-wrap justify-center gap-2 sm:flex sm:gap-2.5">
             {chips.map(({ Icon, label }) => (
               <span key={label} className="inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/[.07] px-3.5 py-1.5 text-[12.5px] font-semibold backdrop-blur sm:px-4 sm:py-2 sm:text-[13.5px]"><Icon size={14} className="text-brand2" aria-hidden />{label}</span>
             ))}
