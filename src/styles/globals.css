@@ -38,3 +38,23 @@ img { max-width: 100%; }
 .red-glow {
   background: radial-gradient(circle, rgba(242,13,69,.22), transparent 65%);
 }
+
+/* Keyframes used by the home sections through inline animation names. */
+@keyframes conf {
+  0% { transform: translate(0, 0) rotate(0deg) scale(.6); opacity: 1; }
+  70% { opacity: 1; }
+  100% { transform: translate(var(--cx), var(--cy)) rotate(var(--cr)) scale(1); opacity: 0; }
+}
+@keyframes shred {
+  0% { transform: translateY(-50%) scaleX(.2); opacity: .9; }
+  100% { transform: translateY(-50%) scaleX(1) translateX(30px); opacity: 0; }
+}
+@keyframes beat {
+  0%, 100% { transform: scale(1); }
+  30% { transform: scale(1.1); }
+}
+@keyframes streak {
+  0% { transform: translateX(-6px); opacity: 0; }
+  20% { opacity: 1; }
+  100% { transform: translateX(46px); opacity: 0; }
+}

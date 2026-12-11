@@ -1,9 +1,9 @@
 "use client";
 
-import { useRef } from "react";
+import { useEffect, useRef } from "react";
 import Link from "next/link";
 import Image from "next/image";
-import { motion, useReducedMotion, useScroll, useSpring, useTransform } from "framer-motion";
+import { motion, useInView, useReducedMotion, useScroll, useSpring, useTransform } from "framer-motion";
 import { ArrowRight, Bot, Inbox, Target } from "lucide-react";
 import { markPath, markViewBox } from "@/data/ormitechMark";
 import { interTight } from "@/styles/fonts";
@@ -14,31 +14,81 @@ const chips = [
   { Icon: Target, label: "Leads and orders" }
 ];
 
-// Thin light streaks that rush outward from behind the laptop. Fixed angles, so server and browser render the same markup.
-const streaks = Array.from({ length: 52 }, (_, i) => ({
-  angle: (i * 360) / 52 + ((i * 37) % 7),
-  inner: 16 + ((i * 53) % 24),
-  length: 14 + ((i * 29) % 28),
-  delay: ((i * 17) % 20) / 10,
-  duration: 2.2 + ((i * 13) % 14) / 10
-}));
+// A tunnel of light streaks rushing out of the middle of the screen, drawn on a canvas.
+// `power` is a motion value (0 to 1) that follows the scroll; the loop only runs while the section is on screen.
+function Warp({ power, active }) {
+  const canvas = useRef(null);
+  const live = useRef(active);
+  live.current = active;
 
-function Streaks() {
-  return (
-    <svg aria-hidden viewBox="-100 -100 200 200" preserveAspectRatio="xMidYMid slice" className="absolute inset-0 h-full w-full">
-      <defs>
-        <linearGradient id="laptop-streak" x1="0" x2="1" y1="0" y2="0">
-          <stop offset="0" stopColor="#FF6B8E" stopOpacity="0" />
-          <stop offset="1" stopColor="#FFB3C4" stopOpacity=".95" />
-        </linearGradient>
-      </defs>
-      {streaks.map((s, i) => (
-        <g key={i} transform={`rotate(${s.angle})`}>
-          <line x1={s.inner} x2={s.inner + s.length} y1="0" y2="0" stroke="url(#laptop-streak)" strokeWidth=".6" strokeLinecap="round" style={{ animation: `streak ${s.duration}s linear ${s.delay}s infinite` }} />
-        </g>
-      ))}
-    </svg>
-  );
+  useEffect(() => {
+    const el = canvas.current;
+    if (!el) return undefined;
+    const ctx = el.getContext("2d");
+    const count = 110;
+    const rays = Array.from({ length: count }, (_, i) => ({
+      a: ((i * 137.508) % 360) * (Math.PI / 180),
+      r: ((i * 61) % 100) / 100,
+      v: 0.35 + ((i * 29) % 70) / 100,
+      w: 0.6 + ((i * 17) % 10) / 10,
+      hue: i % 5 === 0 ? "255,200,214" : "255,107,142"
+    }));
+    let w = 0;
+    let h = 0;
+    let raf = 0;
+    let last = 0;
+
+    const size = () => {
+      const dpr = Math.min(window.devicePixelRatio || 1, 1.25);
+      w = el.clientWidth;
+      h = el.clientHeight;
+      el.width = Math.round(w * dpr);
+      el.height = Math.round(h * dpr);
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    };
+    size();
+    const ro = new ResizeObserver(size);
+    ro.observe(el);
+
+    const frame = now => {
+      raf = requestAnimationFrame(frame);
+      if (!live.current) { last = now; return; }
+      const dt = Math.min(0.05, (now - (last || now)) / 1000);
+      last = now;
+      const power01 = power.get();
+      const cx = w / 2;
+      const cy = h * 0.6;
+      const reach = Math.hypot(w, h) * 0.6;
+      ctx.clearRect(0, 0, w, h);
+      ctx.lineCap = "round";
+      for (const ray of rays) {
+        ray.r += ray.v * dt * (0.12 + ray.r * 1.5) * (0.35 + power01 * 1.4);
+        if (ray.r > 1) { ray.r = 0.02 + (ray.a % 0.2) * 0.1; }
+        const r1 = ray.r * reach;
+        const r0 = Math.max(0, r1 - (8 + ray.r * 150) * (0.4 + power01));
+        const cos = Math.cos(ray.a);
+        const sin = Math.sin(ray.a);
+        const alpha = Math.min(1, ray.r * 2.2) * (1 - ray.r * 0.35) * (0.25 + power01 * 0.75);
+        const lw = ray.w * (0.5 + ray.r * 1.6);
+        const mid = r0 + (r1 - r0) * 0.55;
+        ctx.lineWidth = lw;
+        ctx.strokeStyle = `rgba(${ray.hue},${(alpha * 0.3).toFixed(3)})`;
+        ctx.beginPath();
+        ctx.moveTo(cx + cos * r0, cy + sin * r0);
+        ctx.lineTo(cx + cos * mid, cy + sin * mid);
+        ctx.stroke();
+        ctx.strokeStyle = `rgba(${ray.hue},${alpha.toFixed(3)})`;
+        ctx.beginPath();
+        ctx.moveTo(cx + cos * mid, cy + sin * mid);
+        ctx.lineTo(cx + cos * r1, cy + sin * r1);
+        ctx.stroke();
+      }
+    };
+    raf = requestAnimationFrame(frame);
+    return () => { cancelAnimationFrame(raf); ro.disconnect(); };
+  }, [power]);
+
+  return <canvas ref={canvas} aria-hidden className="absolute inset-0 h-full w-full" />;
 }
 
 // Both pictures are tinted from green to the brand red with a hue rotation.
@@ -52,7 +102,7 @@ function Laptop({ lid, screen }) {
       <motion.div style={{ rotateX: lid, transformOrigin: "50% 100%", transformStyle: "preserve-3d" }} className="relative mx-auto aspect-[1552/978] w-[98.5%]">
         {/* Front of the lid: the screen */}
         <div className="absolute inset-0 [backface-visibility:hidden]">
-          <Image src="/images/laptop/screen.png" alt="" aria-hidden width={1552} height={978} sizes="(min-width: 900px) 760px, 80vw" draggable={false} className="pointer-events-none absolute inset-0 h-full w-full select-none" style={tint} />
+          <Image src="/images/laptop/screen.webp" alt="" aria-hidden width={1552} height={978} sizes="(min-width: 900px) 760px, 80vw" draggable={false} className="pointer-events-none absolute inset-0 h-full w-full select-none" style={tint} />
           <motion.div style={{ opacity: screen }} className="absolute inset-[4.6%_1.9%_4.4%_1.9%] overflow-hidden rounded-[3px] bg-[#0B0D12]">
             <Image src="/images/ormitech-dashboard.webp" alt="The OrmiTech inbox: conversations from every channel in one workspace" width={1483} height={1061} sizes="(min-width: 900px) 760px, 80vw" draggable={false} onContextMenu={event => event.preventDefault()} className="h-full w-full select-none object-cover object-top" />
             <span aria-hidden className="pointer-events-none absolute inset-0 bg-gradient-to-br from-white/[.10] via-transparent to-transparent" />
@@ -90,8 +140,9 @@ export default function LaptopReveal() {
   const wordOpacity = useTransform(p, [0, 0.2, 1], [0, 1, 1]);
   const wordScale = useTransform(p, [0, 0.5], [0.92, 1]);
   const wordY = useTransform(p, [0, 0.5], [40, 0]);
-  const streakOpacity = useTransform(p, [0, 0.25, 0.7, 1], [0, 0.95, 0.95, 0.5]);
-  const streakScale = useTransform(p, [0, 1], [0.7, 1.6]);
+  const streakOpacity = useTransform(p, [0, 0.2, 0.8, 1], [0, 1, 1, 0.4]);
+  const power = useTransform(p, [0, 0.5, 1], [0.15, 1, 0.6]);
+  const inView = useInView(ref, { margin: "100px" });
   const tail = useTransform(p, [0.4, 0.58], [0, 1]);
   const tailY = useTransform(p, [0.4, 0.58], [24, 0]);
 
@@ -119,8 +170,13 @@ export default function LaptopReveal() {
       <div className="sticky top-0 h-screen overflow-hidden">
         <div aria-hidden className="absolute inset-0 bg-[radial-gradient(ellipse_at_50%_60%,rgba(242,13,69,.42),rgba(120,6,32,.25)_35%,transparent_70%)]" />
         <div aria-hidden className="absolute inset-0 bg-[linear-gradient(115deg,transparent_30%,rgba(242,13,69,.22)_50%,transparent_70%)]" />
-        <motion.div aria-hidden style={{ opacity: streakOpacity, scale: streakScale }} className="absolute inset-0 [transform-origin:50%_62%]">
-          <Streaks />
+        {/* Light cube lines at the top corners, like a faint blueprint, tinted to the brand colour. */}
+        <div aria-hidden className="pointer-events-none absolute inset-x-0 top-0 h-[42%] opacity-[.22] [filter:hue-rotate(300deg)_saturate(3)_brightness(1.3)] [mask-image:linear-gradient(#000,transparent)]">
+          <Image src="/images/laptop/cubes.webp" alt="" width={990} height={346} sizes="50vw" draggable={false} className="absolute left-0 top-0 h-full w-1/2 select-none object-cover object-left-top" />
+          <Image src="/images/laptop/cubes.webp" alt="" width={990} height={346} sizes="50vw" draggable={false} className="absolute right-0 top-0 h-full w-1/2 -scale-x-100 select-none object-cover object-left-top" />
+        </div>
+        <motion.div aria-hidden style={{ opacity: streakOpacity }} className="absolute inset-0">
+          <Warp power={power} active={inView} />
         </motion.div>
 
         <motion.h2 id="laptop-title" style={{ opacity: wordOpacity, scale: wordScale, y: wordY }} className="pointer-events-none absolute inset-x-0 top-[calc(76px+3%)] z-[1] px-5 text-center text-[clamp(36px,8.5vw,118px)] font-bold leading-[.95] tracking-[-0.04em]">
