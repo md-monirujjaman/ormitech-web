@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { memo, useEffect, useRef, useState } from "react";
 import { AnimatePresence, motion, useMotionValueEvent, useReducedMotion, useScroll, useTransform } from "framer-motion";
 import { Check, CheckCheck, ChevronLeft, Mic, Phone as PhoneIcon, Play, Star, Video } from "lucide-react";
 import { Messenger } from "@thesvg/react";
@@ -136,7 +136,7 @@ function Typing() {
   );
 }
 
-function Phone({ visible, typing }) {
+const Phone = memo(function Phone({ visible, typing }) {
   const shown = script.slice(0, visible);
   return (
     <div className="relative aspect-[9/18.6] h-[min(660px,76vh)] rounded-[2.8rem] bg-[#0B0D12] p-[9px] shadow-[0_40px_90px_-20px_rgba(0,0,0,.55)] ring-1 ring-white/20">
@@ -167,7 +167,7 @@ function Phone({ visible, typing }) {
       </div>
     </div>
   );
-}
+});
 
 const glow = "radial-gradient(60% 55% at 82% 0%,rgba(255,120,150,.28),transparent 70%)";
 const dark = "linear-gradient(135deg,#4A0A1C 0%,#8E0C2E 38%,#C70A3A 62%,#2A0A15 100%)";
@@ -224,7 +224,8 @@ export default function OrderJourney() {
   // (sticky) section wrongly and fades things at the wrong scroll position.
   const ramp = (p, a, b, from, to) => from + (to - from) * Math.min(1, Math.max(0, (p - a) / (b - a)));
   const phoneY = useTransform(scrollYProgress, p => `${ramp(p, 0, 0.3, 58, 0)}vh`);
-  const phoneLeft = useTransform(scrollYProgress, p => `${ramp(p, 0.3, 0.5, 50, wide ? 29 : 50)}%`);
+  // Moves with a transform (percent of the card width from the centre), not `left`, so scrolling never forces a layout.
+  const phoneShift = useTransform(scrollYProgress, p => `${ramp(p, 0.3, 0.5, 0, wide ? -21 : 0)}%`);
   const introOpacity = useTransform(scrollYProgress, p => ramp(p, 0.2, 0.38, 1, 0));
   const sideOpacity = useTransform(scrollYProgress, p => ramp(p, 0.4, 0.55, 0, 1));
   const sideX = useTransform(scrollYProgress, p => ramp(p, 0.4, 0.55, 48, 0));
@@ -238,7 +239,7 @@ export default function OrderJourney() {
         <h2 className="mx-auto max-w-[18ch] text-[clamp(1.9rem,4.6vw,3.6rem)] font-semibold leading-[1.05] tracking-[-.03em]">The all-new AI that runs every order is here</h2>
         <div className="mt-5 flex flex-wrap items-center justify-center gap-2">
           {[["Messenger", "Messenger"], ["Instagram", "Instagram"], ["WhatsApp", "WhatsApp"], ["Website", "Website chat"]].map(([id, label]) => (
-            <span key={id} className="inline-flex items-center gap-1.5 rounded-full border border-white/40 bg-white/10 px-3.5 py-1.5 text-xs font-semibold backdrop-blur">
+            <span key={id} className="inline-flex items-center gap-1.5 rounded-full border border-white/40 bg-white/10 px-3.5 py-1.5 text-xs font-semibold">
               {id === "Messenger" ? <Messenger aria-hidden variant="default" className="h-3.5 w-3.5" /> : <ChannelLogo name={id} className="h-3.5 w-3.5" />}
               {label}
             </span>
@@ -246,8 +247,8 @@ export default function OrderJourney() {
         </div>
       </motion.div>
 
-      <motion.div style={reduced ? { left: "50%" } : { left: phoneLeft }} className="absolute inset-y-0 z-20 flex w-0 items-center justify-center">
-        <motion.div style={reduced ? undefined : { y: phoneY }}><Phone visible={reduced ? script.length : visible} typing={typing} /></motion.div>
+      <motion.div style={reduced ? undefined : { x: phoneShift, willChange: "transform" }} className="absolute inset-0 z-20 flex items-center justify-center">
+        <motion.div style={reduced ? undefined : { y: phoneY, willChange: "transform" }} className="transform-gpu"><Phone visible={reduced ? script.length : visible} typing={typing} /></motion.div>
       </motion.div>
 
       {/* Phones are narrow: below lg the checklist collapses to one caption above the phone. */}

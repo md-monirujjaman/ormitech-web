@@ -318,11 +318,11 @@ export default function GlobalConnections({ initialReach = null }) {
             className="relative mx-auto mt-6 w-full max-w-[1180px] md:mt-3"
           >
             <div ref={mapRef} className="relative isolate" style={{ aspectRatio: `${MAP_W} / ${MAP_H}` }}>
-              <Image src="/images/world-connections.jpg" alt="World map with customer conversations connecting New York, London, Dubai, Dhaka, Singapore and Sydney" width={MAP_W} height={MAP_H} priority={false} sizes="(min-width: 1280px) 1180px, 100vw" className="absolute inset-0 h-full w-full select-none object-contain" />
+              <Image src="/images/world-connections-dark.png" alt="World map with customer conversations connecting New York, London, Dubai, Dhaka, Singapore and Sydney" width={MAP_W} height={MAP_H} priority={false} sizes="(min-width: 1280px) 1180px, 100vw" className="absolute inset-0 h-full w-full select-none object-contain" />
               {live && (
                 // The same picture again, lit up and fading in and out over itself: the golden city lights twinkle. Left out on phones, where a full-picture blend is the costly part.
                 <motion.div aria-hidden initial={{ opacity: 0 }} animate={{ opacity: [0, 0.5, 0] }} transition={{ duration: 6, repeat: Infinity, ease: "easeInOut", delay: 1.6 }} className="pointer-events-none absolute inset-0 hidden mix-blend-screen sm:block" style={{ filter: "brightness(1.5) saturate(1.5)" }}>
-                  <Image src="/images/world-connections.jpg" alt="" width={MAP_W} height={MAP_H} sizes="1180px" className="h-full w-full object-contain" />
+                  <Image src="/images/world-connections-dark.png" alt="" width={MAP_W} height={MAP_H} sizes="1180px" className="h-full w-full object-contain" />
                 </motion.div>
               )}
               <Network live={live} />
