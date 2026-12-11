@@ -43,7 +43,7 @@ export default function Hero() {
 
   return (
     <MotionConfig reducedMotion="user">
-      <section ref={ref} className="relative mt-20 flex items-center justify-center overflow-hidden bg-[#05060A] pb-14 pt-10 sm:min-h-[clamp(600px,calc(100svh-5rem),900px)] sm:py-16">
+      <section ref={ref} className="relative flex items-center justify-center overflow-hidden bg-[#05060A] pb-14 pt-[7.5rem] sm:min-h-[clamp(680px,100svh,980px)] sm:pb-16 sm:pt-[9rem]">
         <div aria-hidden className="absolute inset-0 opacity-70 [background-image:radial-gradient(rgba(255,255,255,.14)_1px,transparent_1.2px)] [background-size:22px_22px] [mask-image:radial-gradient(ellipse_at_center,#000_30%,transparent_80%)]" />
         <div aria-hidden className="absolute left-1/2 top-[40%] h-[85%] w-[1100px] max-w-[130%] -translate-x-1/2 -translate-y-1/2 rounded-full bg-[radial-gradient(closest-side,rgba(242,13,69,.22),transparent)] blur-2xl" />
         <div aria-hidden className="red-glow absolute left-1/2 top-[60%] h-[520px] w-[520px] -translate-x-1/2 opacity-70 motion-safe:animate-beam" />

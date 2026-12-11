@@ -104,7 +104,7 @@ function Laptop({ lid, screen }) {
         <div className="absolute inset-0 [backface-visibility:hidden]">
           <Image src="/images/laptop/screen.webp" alt="" aria-hidden width={1552} height={978} sizes="(min-width: 900px) 760px, 80vw" draggable={false} className="pointer-events-none absolute inset-0 h-full w-full select-none" style={tint} />
           <motion.div style={{ opacity: screen }} className="absolute inset-[4.6%_1.9%_4.4%_1.9%] overflow-hidden rounded-[3px] bg-[#0B0D12]">
-            <Image src="/images/dashboard-inbox-v3.webp" alt="The OrmiTech inbox: conversations from every channel, orders and contact details in one screen" width={1600} height={766} sizes="(min-width: 900px) 760px, 80vw" draggable={false} onContextMenu={event => event.preventDefault()} className="h-full w-full select-none object-cover object-left-top" />
+            <Image src="/images/dashboard-inbox-v3.webp" alt="The OrmiTech inbox: conversations from every channel, orders and contact details in one screen" width={1600} height={766} sizes="(min-width: 900px) 760px, 80vw" draggable={false} onContextMenu={event => event.preventDefault()} className="h-full w-full select-none object-contain object-center" />
             <span aria-hidden className="pointer-events-none absolute inset-0 bg-gradient-to-br from-white/[.10] via-transparent to-transparent" />
           </motion.div>
         </div>
@@ -172,8 +172,8 @@ export default function LaptopReveal() {
         <div aria-hidden className="absolute inset-0 bg-[linear-gradient(115deg,transparent_30%,rgba(242,13,69,.22)_50%,transparent_70%)]" />
         {/* Light cube lines at the top corners, like a faint blueprint, tinted to the brand colour. */}
         <div aria-hidden className="pointer-events-none absolute inset-x-0 top-0 h-[42%] opacity-[.22] [filter:hue-rotate(300deg)_saturate(3)_brightness(1.3)] [mask-image:linear-gradient(#000,transparent)]">
-          <Image src="/images/laptop/cubes.webp" alt="" width={990} height={346} sizes="50vw" draggable={false} className="absolute left-0 top-0 h-full w-1/2 select-none object-cover object-left-top" />
-          <Image src="/images/laptop/cubes.webp" alt="" width={990} height={346} sizes="50vw" draggable={false} className="absolute right-0 top-0 h-full w-1/2 -scale-x-100 select-none object-cover object-left-top" />
+          <Image src="/images/laptop/cubes.webp" alt="" width={990} height={346} sizes="50vw" draggable={false} className="absolute left-0 top-0 h-full w-1/2 select-none object-contain object-center" />
+          <Image src="/images/laptop/cubes.webp" alt="" width={990} height={346} sizes="50vw" draggable={false} className="absolute right-0 top-0 h-full w-1/2 -scale-x-100 select-none object-contain object-center" />
         </div>
         <motion.div aria-hidden style={{ opacity: streakOpacity }} className="absolute inset-0">
           <Warp power={power} active={inView} />

@@ -134,7 +134,7 @@ export default function Navbar({ dark = false }) {
   };
 
   return (
-    <header onMouseEnter={() => dark && setPillHover(true)} onMouseLeave={() => setPillHover(false)} className={`${interTight.className} fixed inset-x-0 z-50 mx-auto backdrop-blur-xl ${dark ? `transition-[top,width,border-radius,background-color,box-shadow] duration-700 ease-[cubic-bezier(.22,1,.36,1)] ${`top-4 rounded-full border border-white/10 bg-[#0A0B10]/75 shadow-[0_20px_60px_-24px_rgba(242,13,69,.5)] max-lg:w-[94%] ${compact ? "lg:w-[460px]" : "lg:w-[min(98%,1320px)]"}`}` : "top-0 border-b border-slate-200/70 bg-white/90"}`}>
+    <header onMouseEnter={() => dark && setPillHover(true)} onMouseLeave={() => setPillHover(false)} className={`${interTight.className} fixed inset-x-0 z-50 mx-auto backdrop-blur-xl ${dark ? `transition-[top,width,border-radius,background-color,box-shadow] duration-700 ease-[cubic-bezier(.22,1,.36,1)] ${`top-4 rounded-full border border-white/10 bg-[#0A0B10]/75 shadow-[0_20px_60px_-24px_rgba(242,13,69,.5)] max-lg:w-[94%] ${compact ? "lg:w-[640px]" : "lg:w-[min(98%,1320px)]"}`}` : "top-0 border-b border-slate-200/70 bg-white/90"}`}>
       <div className={`${dark ? "px-4 sm:px-6" : "container-x"} flex ${dark ? "h-[68px]" : "h-20"} transition-[height] duration-700 items-center justify-between gap-6`}>
         <Link href="/" aria-label="OrmiTech home" className="shrink-0 rounded-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand/40">
           {dark ? <Image src="/images/ormitech-wordmark.png" alt="OrmiTech" width={148} height={27} className={`w-auto object-contain transition-[height] duration-700 h-6`} priority /> : <Image src="/images/ormitech-logo.webp" alt="OrmiTech IT" width={150} height={75} className="h-11 w-auto object-contain" priority />}
@@ -189,7 +189,7 @@ export default function Navbar({ dark = false }) {
         </nav>
 
         <div className="hidden items-center gap-3 lg:flex">
-          <a href={authLinks.login} className={`group/login relative ${compact ? "hidden" : "inline-flex"} h-11 items-center gap-2 rounded-[10px] border px-5 text-[14px] font-semibold ${dark ? "border-white/15 bg-white/[.06] text-white" : "border-slate-200 bg-white text-slate-700"} shadow-[0_8px_18px_-14px_rgba(13,27,61,.4)] transition-[transform,border-color,color,background-color,box-shadow] duration-300 hover:-translate-y-0.5 hover:border-brand/40 ${dark ? "hover:bg-brand/15 hover:text-white" : "hover:bg-[#FFF5F7] hover:text-brandInk"} hover:shadow-[0_14px_26px_-14px_rgba(242,13,69,.35)] focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-brand/20 active:translate-y-0`}>
+          <a href={authLinks.login} className={`group/login relative inline-flex h-11 items-center gap-2 rounded-[10px] border px-5 text-[14px] font-semibold ${dark ? "border-white/15 bg-white/[.06] text-white" : "border-slate-200 bg-white text-slate-700"} shadow-[0_8px_18px_-14px_rgba(13,27,61,.4)] transition-[transform,border-color,color,background-color,box-shadow] duration-300 hover:-translate-y-0.5 hover:border-brand/40 ${dark ? "hover:bg-brand/15 hover:text-white" : "hover:bg-[#FFF5F7] hover:text-brandInk"} hover:shadow-[0_14px_26px_-14px_rgba(242,13,69,.35)] focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-brand/20 active:translate-y-0`}>
             <LogIn aria-hidden className="h-4 w-4 transition-transform duration-300 group-hover/login:translate-x-0.5" />
             Log in
           </a>
