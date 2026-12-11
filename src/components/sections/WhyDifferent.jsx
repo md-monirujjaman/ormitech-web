@@ -3,7 +3,7 @@
 import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { AnimatePresence, MotionConfig, motion, useInView } from "framer-motion";
-import { ArrowRight, Check, Sparkles } from "lucide-react";
+import { ArrowRight, BellRing, Bot, Check, Clock, Languages, MessageCircle, ShoppingBag, Sparkles, UserRoundCheck } from "lucide-react";
 import ChannelLogo from "@/components/common/ChannelLogo";
 import { ease } from "@/components/ui/Reveal";
 import { interTight } from "@/styles/fonts";
@@ -105,6 +105,33 @@ function PipelineVisual() {
   );
 }
 
+// Each picture sits on a glowing stage with small floating badges around it.
+function Stage({ children, floats = [] }) {
+  return (
+    <div className="relative isolate overflow-hidden rounded-[34px] border border-white bg-gradient-to-br from-[#FFF1F4] via-white to-[#FFE3EA] p-5 shadow-[0_1px_2px_rgba(13,27,61,.05),0_50px_90px_-50px_rgba(242,13,69,.55)] ring-1 ring-brand/10 sm:p-9 lg:min-h-[470px] lg:p-10">
+      <div aria-hidden className="absolute -right-16 -top-16 -z-10 h-64 w-64 rounded-full bg-[radial-gradient(closest-side,rgba(242,13,69,.28),transparent)] blur-xl motion-safe:animate-beam" />
+      <div aria-hidden className="absolute -bottom-20 -left-16 -z-10 h-64 w-64 rounded-full bg-[radial-gradient(closest-side,rgba(255,107,142,.3),transparent)] blur-xl" />
+      <div aria-hidden className="absolute inset-0 -z-10 opacity-60 [background-image:radial-gradient(rgba(242,13,69,.16)_1px,transparent_1px)] [background-size:22px_22px] [mask-image:radial-gradient(ellipse_at_center,#000_30%,transparent_80%)]" />
+      <div className="flex h-full items-center lg:min-h-[390px]">
+        <div className="w-full lg:scale-[1.06]">{children}</div>
+      </div>
+      {floats.map(({ Icon, label, className }, i) => (
+        <span key={label} style={{ animationDelay: `${i * 0.9}s` }} className={`absolute hidden items-center gap-2 rounded-full bg-white px-3.5 py-2 text-[12px] font-bold text-[#0B0D12] shadow-[0_18px_34px_-14px_rgba(242,13,69,.5)] ring-1 ring-brand/15 motion-safe:animate-float sm:inline-flex ${className}`}>
+          <span className="flex h-6 w-6 items-center justify-center rounded-full bg-brand text-white"><Icon size={13} aria-hidden /></span>
+          {label}
+        </span>
+      ))}
+    </div>
+  );
+}
+
+const stageFloats = [
+  [{ Icon: BellRing, label: "New message", className: "right-5 top-5" }, { Icon: MessageCircle, label: "4 channels, 1 inbox", className: "bottom-6 left-5" }],
+  [{ Icon: Languages, label: "Bangla or English", className: "right-5 top-5" }, { Icon: Clock, label: "Always on", className: "bottom-6 left-5" }],
+  [{ Icon: UserRoundCheck, label: "Your team takes over", className: "right-5 top-5" }, { Icon: Bot, label: "AI steps back", className: "bottom-6 left-5" }],
+  [{ Icon: ShoppingBag, label: "Order ready", className: "right-5 top-5" }, { Icon: Sparkles, label: "Lead saved", className: "bottom-6 left-5" }]
+];
+
 const points = [
   { n: "01", title: "One inbox, every channel", text: "Facebook, Instagram, WhatsApp and website chat land in one shared workspace. No more switching between apps to find a message.", Visual: InboxVisual },
   { n: "02", title: "AI that knows your business", text: "It answers from your own catalogue and rules, in Bangla, English or both, and keeps the recent conversation in mind.", Visual: AiVisual },
@@ -130,14 +157,14 @@ function Point({ point, index, active, onActive }) {
         aria-current={on ? "true" : undefined}
         className="group flex w-full gap-4 text-left sm:gap-6"
       >
-        <span className={`shrink-0 font-serif text-[44px] font-light leading-none transition-colors duration-500 sm:text-[60px] ${on ? "text-brand [text-shadow:0_0_28px_rgba(242,13,69,.45)]" : "text-slate-300"}`}>{point.n}</span>
+        <span className={`w-[64px] shrink-0 font-serif text-[54px] font-light leading-none transition-colors duration-500 sm:w-[110px] sm:text-[96px] ${on ? "text-brand [text-shadow:0_0_28px_rgba(242,13,69,.45)]" : "text-slate-300"}`}>{point.n}</span>
         <span className="min-w-0 pt-1">
           <span className={`block text-[22px] font-bold leading-tight tracking-[-0.02em] transition-colors duration-500 sm:text-[26px] ${on ? "text-[#0B0D12]" : "text-slate-400 group-hover:text-slate-600"}`}>{point.title}</span>
           <span className={`mt-2 block max-w-md text-[15px] leading-7 transition-colors duration-500 ${on ? "text-slate-600" : "text-slate-400"}`}>{point.text}</span>
         </span>
       </button>
       {/* On phones and tablets the picture sits under its own point. */}
-      <div className="mt-5 lg:hidden"><Visual /></div>
+      <div className="mt-5 lg:hidden"><Stage floats={stageFloats[index]}><Visual /></Stage></div>
     </li>
   );
 }
@@ -173,7 +200,7 @@ export default function WhyDifferent() {
               <div className="sticky top-[calc(50vh-190px)]"><div aria-hidden className="pointer-events-none absolute -inset-10 rounded-full bg-[radial-gradient(closest-side,rgba(242,13,69,.28),transparent)] blur-2xl motion-safe:animate-beam" />
                 <AnimatePresence mode="wait">
                   <motion.div key={active} initial={{ opacity: 0, y: 18, scale: 0.98 }} animate={{ opacity: 1, y: 0, scale: 1 }} exit={{ opacity: 0, y: -12 }} transition={{ duration: 0.35, ease }}>
-                    <Active />
+                    <Stage floats={stageFloats[active]}><Active /></Stage>
                   </motion.div>
                 </AnimatePresence>
               </div>
