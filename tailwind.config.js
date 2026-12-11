@@ -64,6 +64,11 @@ module.exports = {
           from: { transform: "translateX(-50%)" },
           to: { transform: "translateX(0)" }
         },
+        streak: {
+          "0%": { transform: "translateX(-6px)", opacity: "0" },
+          "20%": { opacity: "1" },
+          "100%": { transform: "translateX(46px)", opacity: "0" }
+        },
         beam: {
           "0%, 100%": { opacity: ".55" },
           "50%": { opacity: "1" }
