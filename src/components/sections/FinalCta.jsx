@@ -32,7 +32,7 @@ export default function FinalCta() {
 
   return (
     <MotionConfig reducedMotion="user">
-      <section ref={sectionRef} aria-labelledby="final-cta-title" className={`${interTight.className} relative overflow-hidden bg-gradient-to-b from-white to-[#FFF5F7] py-16 sm:py-20 lg:py-24`}>
+      <section ref={sectionRef} aria-labelledby="final-cta-title" className={`${interTight.className} relative overflow-hidden bg-[#05060A] py-16 sm:py-20 lg:py-24`}>
         <div className="px-3 md:px-6">
           <motion.div
             ref={panelRef}

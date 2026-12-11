@@ -44,8 +44,8 @@ function Row({ logos, reverse, duration }) {
   return (
     <div className="flex overflow-hidden py-2 [mask-image:linear-gradient(to_right,transparent,#000_8%,#000_92%,transparent)]">
       {[0, 1].map(copy => (
-        <ul key={copy} aria-hidden="true" className={`flex shrink-0 items-center gap-14 pr-14 motion-safe:animate-marquee motion-reduce:animate-none ${reverse ? "[animation-direction:reverse]" : ""}`} style={{ animationDuration: duration }}>
-          {Array.from({ length: Math.max(2, Math.ceil(10 / Math.max(1, logos.length))) }, () => logos).flat().map((logo, i) => <li key={`${copy}-${i}`}><Mark logo={logo} /></li>)}
+        <ul key={copy} aria-hidden="true" className={`flex shrink-0 items-center gap-5 pr-5 motion-safe:animate-marquee motion-reduce:animate-none ${reverse ? "[animation-direction:reverse]" : ""}`} style={{ animationDuration: duration }}>
+          {Array.from({ length: Math.max(2, Math.ceil(10 / Math.max(1, logos.length))) }, () => logos).flat().map((logo, i) => <li key={`${copy}-${i}`} className="rounded-2xl bg-white px-4 py-2.5 shadow-[0_12px_30px_-16px_rgba(242,13,69,.45)]"><Mark logo={logo} /></li>)}
         </ul>
       ))}
     </div>
@@ -59,8 +59,8 @@ export default async function TrustedBy() {
   // A few uploaded logos fit one row; many are split over two.
   const half = uploaded.length > 0 && uploaded.length < 6 ? list.length : Math.ceil(list.length / 2);
   return (
-    <section aria-labelledby="trusted-title" className={`${interTight.className} select-none border-y border-slate-200 bg-white py-14 text-[#0B0D12]`}>
-      <h2 id="trusted-title" className="px-6 text-center text-[11px] font-semibold uppercase tracking-[.2em] text-slate-500">Trusted by businesses across Bangladesh</h2>
+    <section aria-labelledby="trusted-title" className={`${interTight.className} select-none border-y border-white/10 bg-[#05060A] py-14 text-white`}>
+      <h2 id="trusted-title" className="px-6 text-center text-[11px] font-semibold uppercase tracking-[.2em] text-white/50">Trusted by businesses across Bangladesh</h2>
       <div className="mt-8 flex flex-col gap-5">
         <Row logos={list.slice(0, half)} duration="46s" />
         {half < list.length && <Row logos={list.slice(half)} reverse duration="54s" />}

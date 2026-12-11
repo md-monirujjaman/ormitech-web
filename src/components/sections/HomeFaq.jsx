@@ -19,7 +19,7 @@ function Item({ item, index, open, onToggle, id }) {
       whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once: true, margin: "-50px" }}
       transition={{ duration: 0.45, delay: Math.min(index, 5) * 0.05, ease }}
-      className={`group relative overflow-hidden rounded-2xl border bg-white transition-[border-color,box-shadow] duration-300 ${open ? "border-brand/30 shadow-[0_26px_50px_-30px_rgba(242,13,69,.45)]" : "border-slate-200/80 shadow-[0_1px_2px_rgba(13,27,61,.04)] hover:border-brand/20"}`}
+      className={`group relative overflow-hidden rounded-2xl border bg-white/[.04] transition-[border-color,box-shadow] duration-300 ${open ? "border-brand/30 shadow-[0_26px_50px_-30px_rgba(242,13,69,.45)]" : "border-white/10 hover:border-brand/30"}`}
     >
       <span aria-hidden className={`absolute bottom-0 left-0 top-0 w-1 origin-top bg-gradient-to-b from-brand to-[#C1093A] transition-transform duration-300 ${open ? "scale-y-100" : "scale-y-0"}`} />
       <h3>
@@ -34,8 +34,8 @@ function Item({ item, index, open, onToggle, id }) {
           <span aria-hidden className={`hidden h-9 w-9 shrink-0 items-center justify-center rounded-xl text-[12.5px] font-bold transition-[background-color,color] duration-300 sm:flex ${open ? "bg-brand text-white" : "bg-brand/[.08] text-brand"}`}>
             {String(index + 1).padStart(2, "0")}
           </span>
-          <span className={`flex-1 text-[15.5px] font-semibold tracking-[-0.01em] transition-colors duration-200 ${open ? "text-brandInk" : "text-[#0B0D12] group-hover:text-brandInk"}`}>{item.question}</span>
-          <span aria-hidden className={`flex h-8 w-8 shrink-0 items-center justify-center rounded-full transition-[transform,background-color,color] duration-300 ${open ? "rotate-[135deg] bg-brand text-white" : "bg-slate-100 text-slate-500 group-hover:bg-brand/10 group-hover:text-brand"}`}>
+          <span className={`flex-1 text-[15.5px] font-semibold tracking-[-0.01em] transition-colors duration-200 ${open ? "text-brand2" : "text-white group-hover:text-brand2"}`}>{item.question}</span>
+          <span aria-hidden className={`flex h-8 w-8 shrink-0 items-center justify-center rounded-full transition-[transform,background-color,color] duration-300 ${open ? "rotate-[135deg] bg-brand text-white" : "bg-white/10 text-white/60 group-hover:bg-brand/20 group-hover:text-brand"}`}>
             <Plus className="h-4 w-4" strokeWidth={2.4} />
           </span>
         </button>
@@ -53,7 +53,7 @@ function Item({ item, index, open, onToggle, id }) {
             transition={{ duration: 0.3, ease }}
             className="overflow-hidden"
           >
-            <p className="pb-6 pl-5 pr-6 text-[14.5px] leading-7 text-slate-600 sm:pl-[76px] sm:pr-16">{item.answer}</p>
+            <p className="pb-6 pl-5 pr-6 text-[14.5px] leading-7 text-white/65 sm:pl-[76px] sm:pr-16">{item.answer}</p>
           </motion.div>
         )}
       </AnimatePresence>
@@ -74,17 +74,17 @@ export default function HomeFaq() {
 
   return (
     <MotionConfig reducedMotion="user">
-      <section ref={ref} id="faq" aria-labelledby="home-faq-title" className={`${interTight.className} relative scroll-mt-24 overflow-hidden bg-gradient-to-b from-white via-[#FFF8FA] to-white py-16 sm:py-20 lg:py-28`}>
-        <motion.div aria-hidden style={{ y: blobY }} className="pointer-events-none absolute -left-32 top-20 h-80 w-80 rounded-full bg-gradient-to-br from-[#FFD9E1] to-transparent opacity-70 blur-2xl" />
-        <div aria-hidden className="pointer-events-none absolute -right-40 bottom-10 h-96 w-96 rounded-full bg-[#FFC9D5] opacity-30 blur-3xl" />
+      <section ref={ref} id="faq" aria-labelledby="home-faq-title" className={`${interTight.className} relative scroll-mt-24 overflow-hidden bg-[#05060A] py-16 sm:py-20 lg:py-28`}>
+        <motion.div aria-hidden style={{ y: blobY }} className="pointer-events-none absolute -left-32 top-20 h-80 w-80 rounded-full bg-gradient-to-br from-brand/30 to-transparent opacity-70 blur-2xl" />
+        <div aria-hidden className="pointer-events-none absolute -right-40 bottom-10 h-96 w-96 rounded-full bg-brand opacity-[.14] blur-3xl" />
 
         <div className="container-x relative grid gap-12 lg:grid-cols-[minmax(0,.78fr)_minmax(0,1.22fr)] lg:gap-16">
           <motion.div initial={{ opacity: 0, y: 20 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true, margin: "-60px" }} transition={{ duration: 0.6, ease }} className="lg:sticky lg:top-28 lg:self-start">
-            <Pill>FAQ</Pill>
-            <h2 id="home-faq-title" className="mt-5 text-[34px] font-bold leading-[1.06] tracking-[-0.03em] text-[#0B0D12] [text-wrap:balance] sm:text-[44px]">
+            <Pill dark>FAQ</Pill>
+            <h2 id="home-faq-title" className="mt-5 text-[34px] font-bold leading-[1.06] tracking-[-0.03em] text-white [text-wrap:balance] sm:text-[44px]">
               Questions? <span className="bg-gradient-to-r from-brand to-[#C1093A] bg-clip-text text-transparent">We have answers.</span>
             </h2>
-            <p className="mt-4 max-w-md text-[15.5px] leading-7 text-slate-500">Everything you need to know about OrmiTech IT. Can&apos;t find an answer? Our team is happy to help.</p>
+            <p className="mt-4 max-w-md text-[15.5px] leading-7 text-white/60">Everything you need to know about OrmiTech IT. Can&apos;t find an answer? Our team is happy to help.</p>
 
             <div className="relative mt-8 overflow-hidden rounded-3xl bg-gradient-to-br from-brand via-[#E00B3F] to-[#B3082F] p-6 text-white shadow-[0_36px_70px_-36px_rgba(242,13,69,.7)]">
               <div aria-hidden className="pointer-events-none absolute -right-10 -top-12 h-40 w-40 rounded-full bg-white/15 blur-2xl" />

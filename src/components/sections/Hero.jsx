@@ -43,13 +43,13 @@ export default function Hero() {
 
   return (
     <MotionConfig reducedMotion="user">
-      <section ref={ref} className="relative mt-20 flex items-center justify-center overflow-hidden bg-[#F6F7F9] pb-14 pt-10 sm:min-h-[clamp(600px,calc(100svh-5rem),900px)] sm:py-16">
-        <div aria-hidden className="dot-bg absolute inset-0" />
-        <div aria-hidden className="absolute left-1/2 top-[40%] h-[85%] w-[1100px] max-w-[130%] -translate-x-1/2 -translate-y-1/2 rounded-full bg-white/90 blur-3xl" />
-        <div aria-hidden className="red-glow absolute left-1/2 top-[60%] h-[420px] w-[420px] -translate-x-1/2 opacity-40" />
+      <section ref={ref} className="relative mt-20 flex items-center justify-center overflow-hidden bg-[#05060A] pb-14 pt-10 sm:min-h-[clamp(600px,calc(100svh-5rem),900px)] sm:py-16">
+        <div aria-hidden className="absolute inset-0 opacity-70 [background-image:radial-gradient(rgba(255,255,255,.14)_1px,transparent_1.2px)] [background-size:22px_22px] [mask-image:radial-gradient(ellipse_at_center,#000_30%,transparent_80%)]" />
+        <div aria-hidden className="absolute left-1/2 top-[40%] h-[85%] w-[1100px] max-w-[130%] -translate-x-1/2 -translate-y-1/2 rounded-full bg-[radial-gradient(closest-side,rgba(242,13,69,.22),transparent)] blur-2xl" />
+        <div aria-hidden className="red-glow absolute left-1/2 top-[60%] h-[520px] w-[520px] -translate-x-1/2 opacity-70 motion-safe:animate-beam" />
 
         <svg aria-hidden className="absolute inset-0 hidden h-full w-full xl:block" viewBox="0 0 100 100" preserveAspectRatio="none">
-          {dotLines.map(d => <path key={d} d={d} fill="none" stroke="rgba(0,0,0,.22)" strokeWidth="2" strokeDasharray="0 7" strokeLinecap="round" vectorEffect="non-scaling-stroke" />)}
+          {dotLines.map(d => <path key={d} d={d} fill="none" stroke="rgba(255,255,255,.25)" strokeWidth="2" strokeDasharray="0 7" strokeLinecap="round" vectorEffect="non-scaling-stroke" />)}
         </svg>
 
         {miniCards.map(c => (
@@ -153,26 +153,26 @@ export default function Hero() {
           </div>
 
           <div className="container-x flex min-w-0 flex-col items-center text-center">
-            <motion.h1 initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: .6 }} className="max-w-full text-[clamp(1.9rem,min(8.4vw,7.6vh),4.5rem)] font-bold leading-[1.05] tracking-[-.045em]">
+            <motion.h1 initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: .6 }} className="max-w-full text-[clamp(1.9rem,min(8.4vw,7.6vh),4.5rem)] font-bold text-white leading-[1.05] tracking-[-.045em]">
               Every conversation.
               <span className="block bg-gradient-to-r from-brand to-brand2 bg-clip-text pb-[.08em] text-transparent">One powerful workspace.</span>
             </motion.h1>
 
-            <p className="mt-4 max-w-xl text-[clamp(.9rem,min(4vw,2.2vh),1.125rem)] leading-relaxed text-black/60 sm:mt-5">
+            <p className="mt-4 max-w-xl text-[clamp(.9rem,min(4vw,2.2vh),1.125rem)] leading-relaxed text-white/65 sm:mt-5">
               Connect your customer channels, automate routine conversations with AI, and let your team take over whenever a human touch matters.
             </p>
 
             <div className="mt-5 flex items-center justify-center gap-2.5 sm:gap-3 short:hidden">
               <div className="flex -space-x-2">
-                {trustIcons.map(([Icon, bg], i) => <span key={i} className={`flex h-7 w-7 items-center justify-center rounded-full border-2 border-white text-white ${bg}`}><Icon size={13} /></span>)}
+                {trustIcons.map(([Icon, bg], i) => <span key={i} className={`flex h-7 w-7 items-center justify-center rounded-full border-2 border-[#05060A] text-white ${bg}`}><Icon size={13} /></span>)}
               </div>
-              <span className="text-[13px] text-black/60 sm:text-sm">AI + human teams in one workspace</span>
+              <span className="text-[13px] text-white/65 sm:text-sm">AI + human teams in one workspace</span>
             </div>
 
             <a href={authLinks.register} className="mt-6 inline-flex items-center gap-2 rounded-xl bg-brand px-7 py-[clamp(.7rem,1.6vh,1rem)] text-[clamp(1rem,2vh,1.125rem)] font-semibold text-white shadow-[0_18px_45px_-12px_rgba(242,13,69,.55)] transition hover:-translate-y-0.5 hover:bg-brand2">
               Get Started <ArrowRight size={18} />
             </a>
-            <p className="mt-3 hidden text-sm font-medium text-black/55 sm:block short:hidden">Facebook, Instagram, WhatsApp &amp; website — one inbox.</p>
+            <p className="mt-3 hidden text-sm font-medium text-white/55 sm:block short:hidden">Facebook, Instagram, WhatsApp &amp; website — one inbox.</p>
 
             <div className="mt-8 flex items-start justify-center gap-5 sm:gap-8 short:hidden">
               {channels.map((c, i) => (

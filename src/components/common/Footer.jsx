@@ -1,6 +1,7 @@
 import Link from "next/link";
 import CookieSettingsButton from "@/components/consent/CookieSettingsButton";
 import FooterWordmark from "@/components/common/FooterWordmark";
+import HomeWordmark from "@/components/common/HomeWordmark";
 import NewsletterForm from "@/components/common/NewsletterForm";
 import { FooterBrand, FooterLink, FooterSocials } from "@/components/common/FooterInteractive";
 import { appLinks, authLinks, socialProfiles } from "@/data/site";
@@ -34,7 +35,8 @@ function ColumnHeading({ children }) {
   );
 }
 
-export default function Footer() {
+// `bigWordmark` is only passed from the home page: it swaps the small drawn wordmark for the large glowing one.
+export default function Footer({ bigWordmark = false }) {
   return (
     <footer className={`${interTight.className} relative w-full overflow-hidden border-t border-white/[.07] bg-[#09090D] text-[#F8FAFC] antialiased`}>
       <div aria-hidden className="pointer-events-none absolute inset-0 opacity-60 [background-image:radial-gradient(rgba(255,255,255,.04)_1px,transparent_1px)] [background-size:24px_24px]" />
@@ -85,7 +87,7 @@ export default function Footer() {
           </div>
         </div>
 
-        <FooterWordmark />
+        {bigWordmark ? <HomeWordmark /> : <FooterWordmark />}
 
         <div className="flex flex-col items-center justify-between gap-4 border-t border-dashed border-white/[.12] pt-7 sm:flex-row">
           <p className="text-[13px] text-[#8B8B95]">© {new Date().getFullYear()} <span className="font-medium text-[#E4E4E7]">OrmiTech IT</span>. All rights reserved.</p>

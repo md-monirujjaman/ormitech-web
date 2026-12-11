@@ -157,10 +157,10 @@ function Point({ point, index, active, onActive }) {
         aria-current={on ? "true" : undefined}
         className="group flex w-full gap-4 text-left sm:gap-6"
       >
-        <span className={`w-[64px] shrink-0 font-serif text-[54px] font-light leading-none transition-colors duration-500 sm:w-[110px] sm:text-[96px] ${on ? "text-brand [text-shadow:0_0_28px_rgba(242,13,69,.45)]" : "text-slate-300"}`}>{point.n}</span>
+        <span className={`w-[64px] shrink-0 font-serif text-[54px] font-light leading-none transition-colors duration-500 sm:w-[110px] sm:text-[96px] ${on ? "text-brand [text-shadow:0_0_28px_rgba(242,13,69,.45)]" : "text-white/15"}`}>{point.n}</span>
         <span className="min-w-0 pt-1">
-          <span className={`block text-[22px] font-bold leading-tight tracking-[-0.02em] transition-colors duration-500 sm:text-[26px] ${on ? "text-[#0B0D12]" : "text-slate-400 group-hover:text-slate-600"}`}>{point.title}</span>
-          <span className={`mt-2 block max-w-md text-[15px] leading-7 transition-colors duration-500 ${on ? "text-slate-600" : "text-slate-400"}`}>{point.text}</span>
+          <span className={`block text-[22px] font-bold leading-tight tracking-[-0.02em] transition-colors duration-500 sm:text-[26px] ${on ? "text-white" : "text-white/40 group-hover:text-white/70"}`}>{point.title}</span>
+          <span className={`mt-2 block max-w-md text-[15px] leading-7 transition-colors duration-500 ${on ? "text-white/70" : "text-white/35"}`}>{point.text}</span>
         </span>
       </button>
       {/* On phones and tablets the picture sits under its own point. */}
@@ -175,16 +175,16 @@ export default function WhyDifferent() {
 
   return (
     <MotionConfig reducedMotion="user">
-      <section id="why-ormitech" aria-labelledby="why-title" className={`${interTight.className} relative overflow-x-clip bg-gradient-to-b from-white via-[#FFF8FA] to-white py-16 sm:py-20 lg:py-28`}>
-        <div aria-hidden className="pointer-events-none absolute -left-32 top-24 h-80 w-80 rounded-full bg-[#FFC9D5] opacity-40 blur-3xl" />
-        <div aria-hidden className="pointer-events-none absolute -right-32 bottom-10 h-80 w-80 rounded-full bg-[#FFD9E1] opacity-60 blur-3xl" />
+      <section id="why-ormitech" aria-labelledby="why-title" className={`${interTight.className} relative overflow-x-clip bg-[#05060A] py-16 sm:py-20 lg:py-28`}>
+        <div aria-hidden className="pointer-events-none absolute -left-32 top-24 h-80 w-80 rounded-full bg-brand opacity-[.18] blur-3xl" />
+        <div aria-hidden className="pointer-events-none absolute -right-32 bottom-10 h-80 w-80 rounded-full bg-brand opacity-[.14] blur-3xl" />
 
         <div className="container-x relative">
           <motion.div className="mx-auto max-w-3xl text-center" initial={{ opacity: 0, y: 16 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true, margin: "-60px" }} transition={{ duration: 0.6, ease }}>
-            <h2 id="why-title" className="text-[34px] font-bold leading-[1.08] tracking-[-0.03em] text-[#0B0D12] [text-wrap:balance] sm:text-[48px]">
+            <h2 id="why-title" className="text-[34px] font-bold leading-[1.08] tracking-[-0.03em] text-white [text-wrap:balance] sm:text-[48px]">
               What makes OrmiTech <span className="font-serif font-medium italic text-brand">different</span> from other tools
             </h2>
-            <p className="mx-auto mt-4 max-w-xl text-[15.5px] leading-7 text-slate-500 sm:text-base">
+            <p className="mx-auto mt-4 max-w-xl text-[15.5px] leading-7 text-white/60 sm:text-base">
               Most chat tools stop at showing you messages. OrmiTech replies, follows up and keeps your team in the loop.
             </p>
           </motion.div>

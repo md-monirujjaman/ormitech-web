@@ -7,9 +7,9 @@ export const fadeUp = { hidden: { opacity: 0, y: 22 }, show: { opacity: 1, y: 0,
 export const stagger = (gap = 0.09, delay = 0.1) => ({ hidden: {}, show: { transition: { staggerChildren: gap, delayChildren: delay } } });
 export const viewOnce = { once: true, margin: "-70px" };
 
-export function Pill({ children }) {
+export function Pill({ children, dark = false }) {
   return (
-    <span className="inline-flex items-center gap-2 rounded-full border border-brand/30 bg-white px-3.5 py-1.5 text-[11px] font-bold uppercase tracking-[.16em] text-brand shadow-[0_8px_20px_-14px_rgba(242,13,69,.5)]">
+    <span className={`inline-flex items-center gap-2 rounded-full border border-brand/30 ${dark ? "bg-white/[.06]" : "bg-white"} px-3.5 py-1.5 text-[11px] font-bold uppercase tracking-[.16em] text-brand shadow-[0_8px_20px_-14px_rgba(242,13,69,.5)]`}>
       <span aria-hidden className="relative flex h-1.5 w-1.5">
         <span className="absolute inset-0 rounded-full bg-brand opacity-60 motion-safe:animate-ping" />
         <span className="relative h-1.5 w-1.5 rounded-full bg-brand" />

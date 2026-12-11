@@ -276,14 +276,14 @@ export default function OrderJourney() {
 
   if (reduced) {
     return (
-      <section aria-label="An order from hello to review" className={`${interTight.className} px-3 py-10 md:px-6`}>
+      <section aria-label="An order from hello to review" className={`${interTight.className} bg-[#05060A] px-3 py-10 md:px-6`}>
         <div className="relative mx-auto h-[860px] max-w-[1400px] overflow-hidden rounded-[2rem] bg-gradient-to-br from-[#4A0A1C] to-[#C70A3A]" style={{ backgroundImage: `${hexPattern}, ${glow}, ${dark}` }}>{body}</div>
       </section>
     );
   }
 
   return (
-    <section ref={ref} aria-label="An order from hello to review" className={`${interTight.className} relative h-[250vh] [overflow-anchor:none]`}>
+    <section ref={ref} aria-label="An order from hello to review" className={`${interTight.className} relative h-[250vh] bg-[#05060A] [overflow-anchor:none]`}>
       <div className="sticky top-0 h-screen pb-3 pt-20 md:pb-6 md:pt-24">
         <div className="relative mx-3 h-full overflow-hidden rounded-[2rem] shadow-[0_40px_120px_-40px_rgba(242,13,69,.55)] ring-1 ring-white/10 md:mx-6 md:rounded-[2.5rem]" style={{ backgroundImage: `${hexPattern}, ${glow}, ${dark}` }}>{body}</div>
       </div>

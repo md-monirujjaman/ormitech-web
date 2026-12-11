@@ -115,10 +115,10 @@ function ReachCounter({ initial }) {
 
   return (
     <div ref={ref} className="text-center">
-      <p className="text-[56px] font-extrabold leading-none tracking-[-0.04em] text-[#0B0D12] tabular-nums sm:text-[80px]" aria-label={`${formatCount(target)} people reached so far across every channel`}>
+      <p className="text-[56px] font-extrabold leading-none tracking-[-0.04em] text-white tabular-nums sm:text-[80px]" aria-label={`${formatCount(target)} people reached so far across every channel`}>
         <span aria-hidden>{formatCount(seen ? (shown ?? target) : 0)}</span>
       </p>
-      <p className="mt-3 text-[13px] font-medium tracking-[.02em] text-slate-500 sm:text-sm">People reached so far · across every channel</p>
+      <p className="mt-3 text-[13px] font-medium tracking-[.02em] text-white/50 sm:text-sm">People reached so far · across every channel</p>
     </div>
   );
 }
@@ -291,20 +291,21 @@ export default function GlobalConnections({ initialReach = null }) {
 
   return (
     <MotionConfig reducedMotion="user">
-      <section id="global-connections" aria-labelledby="home-global-title" className={`${interTight.className} relative overflow-hidden border-y border-slate-100 bg-white py-16 sm:py-20 lg:py-24`}>
+      <section id="global-connections" aria-labelledby="home-global-title" className={`${interTight.className} relative overflow-hidden border-y border-white/10 bg-[#05060A] py-16 sm:py-20 lg:py-24`}>
+        <div aria-hidden className="pointer-events-none absolute -top-40 left-1/2 h-[420px] w-[900px] max-w-full -translate-x-1/2 rounded-full bg-[radial-gradient(closest-side,rgba(242,13,69,.22),transparent)]" />
         <div className="container-x relative">
           <motion.div initial={{ opacity: 0, y: 18 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true, margin: "-60px" }} transition={{ duration: 0.6, ease }} className="mx-auto max-w-4xl text-center">
-            <Pill>Global customer connections</Pill>
-            <h2 id="home-global-title" className="mt-6 text-[36px] font-extrabold leading-[1.04] tracking-[-0.035em] text-[#0B0D12] [text-wrap:balance] sm:text-[56px] lg:text-[64px]">
+            <Pill dark>Global customer connections</Pill>
+            <h2 id="home-global-title" className="mt-6 text-[36px] font-extrabold leading-[1.04] tracking-[-0.035em] text-white [text-wrap:balance] sm:text-[56px] lg:text-[64px]">
               Every conversation, connected.
               <span className="mt-1 block bg-gradient-to-r from-brand to-[#C1093A] bg-clip-text text-transparent">Every customer, closer.</span>
             </h2>
-            <p className="mx-auto mt-5 max-w-2xl text-[15.5px] leading-7 text-slate-600 sm:text-[17px] sm:leading-8">
+            <p className="mx-auto mt-5 max-w-2xl text-[15.5px] leading-7 text-white/65 sm:text-[17px] sm:leading-8">
               Bring every channel your customers use into one shared inbox. Let AI handle routine questions and your team step in when it matters.
             </p>
           </motion.div>
 
-          <div className="mt-10 hidden items-center justify-between text-[11px] font-semibold uppercase tracking-[.2em] text-slate-500 md:flex">
+          <div className="mt-10 hidden items-center justify-between text-[11px] font-semibold uppercase tracking-[.2em] text-white/50 md:flex">
             <span className="border-l-2 border-brand pl-3">One connected platform</span>
             <span className="border-l-2 border-brand pl-3">Always on, across time zones</span>
           </div>
@@ -330,7 +331,7 @@ export default function GlobalConnections({ initialReach = null }) {
 
           <motion.div initial={{ opacity: 0, y: 18 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true, margin: "-40px" }} transition={{ duration: 0.7, delay: 0.2, ease }} className="mt-8 sm:mt-10">
             <ReachCounter initial={initialReach} />
-            <div className="mx-auto mt-8 flex max-w-3xl items-center gap-4 text-[10.5px] font-semibold uppercase tracking-[.2em] text-slate-400 sm:text-xs">
+            <div className="mx-auto mt-8 flex max-w-3xl items-center gap-4 text-[10.5px] font-semibold uppercase tracking-[.2em] text-white/40 sm:text-xs">
               <span aria-hidden className="h-px flex-1 bg-gradient-to-r from-transparent to-brand/30" />
               <span className="text-center">Powering customer communication, around the clock</span>
               <span aria-hidden className="h-px flex-1 bg-gradient-to-l from-transparent to-brand/30" />

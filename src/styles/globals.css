@@ -58,3 +58,7 @@ img { max-width: 100%; }
   20% { opacity: 1; }
   100% { transform: translateX(46px); opacity: 0; }
 }
+@keyframes wm-sweep {
+  0% { background-position: -25% 50%; }
+  100% { background-position: 125% 50%; }
+}

@@ -121,14 +121,14 @@ function Outcomes({ beat, still }) {
               animate={{ opacity: newest ? 1 : Math.max(0.28, 0.72 - (age - 1) * 0.22), y: 0, scale: 1 }}
               exit={{ opacity: 0, y: -26, scale: 0.96 }}
               transition={{ duration: 0.55, ease }}
-              className={`flex items-center gap-3 rounded-2xl border px-3 py-3 sm:px-4 ${newest ? "border-brand/40 bg-white shadow-[0_0_0_1px_rgba(242,13,69,.18),0_22px_44px_-20px_rgba(242,13,69,.55)]" : "border-slate-100 bg-white/80 shadow-sm"}`}
+              className={`flex items-center gap-3 rounded-2xl border px-3 py-3 sm:px-4 ${newest ? "border-brand/50 bg-white/[.1] shadow-[0_0_0_1px_rgba(242,13,69,.18),0_22px_44px_-20px_rgba(242,13,69,.55)]" : "border-white/10 bg-white/[.06] shadow-sm"}`}
             >
-              <span className={`flex h-9 w-9 shrink-0 items-center justify-center rounded-xl ${newest ? "bg-brand text-white" : "bg-slate-100 text-slate-500"}`}>
+              <span className={`flex h-9 w-9 shrink-0 items-center justify-center rounded-xl ${newest ? "bg-brand text-white" : "bg-white/10 text-white/60"}`}>
                 <Icon size={17} aria-hidden />
               </span>
               <span className="min-w-0">
-                <span className="block text-[13.5px] font-semibold leading-5 text-[#0B0D12] sm:text-[14.5px]">{title}</span>
-                <span className="block text-[11.5px] leading-4 text-slate-500 sm:text-[12.5px]">{note}</span>
+                <span className="block text-[13.5px] font-semibold leading-5 text-white sm:text-[14.5px]">{title}</span>
+                <span className="block text-[11.5px] leading-4 text-white/55 sm:text-[12.5px]">{note}</span>
               </span>
             </motion.li>
           );
@@ -152,31 +152,31 @@ export default function MessageFlow() {
 
   return (
     <MotionConfig reducedMotion="user">
-      <section ref={ref} id="message-flow" aria-labelledby="message-flow-title" className={`${interTight.className} relative overflow-hidden bg-gradient-to-b from-white via-[#FFF7F9] to-white py-16 sm:py-20 lg:py-28`}>
-        <div aria-hidden className="pointer-events-none absolute -top-32 left-1/2 h-[420px] w-[820px] max-w-full -translate-x-1/2 rounded-full bg-[radial-gradient(closest-side,rgba(242,13,69,.14),transparent)]" />
-        <div aria-hidden className="pointer-events-none absolute inset-0 opacity-60 [background-image:radial-gradient(rgba(242,13,69,.13)_1px,transparent_1px)] [background-size:26px_26px] [mask-image:radial-gradient(ellipse_at_center,#000_20%,transparent_75%)]" />
+      <section ref={ref} id="message-flow" aria-labelledby="message-flow-title" className={`${interTight.className} relative overflow-hidden bg-[#05060A] py-16 sm:py-20 lg:py-28`}>
+        <div aria-hidden className="pointer-events-none absolute -top-32 left-1/2 h-[420px] w-[820px] max-w-full -translate-x-1/2 rounded-full bg-[radial-gradient(closest-side,rgba(242,13,69,.28),transparent)]" />
+        <div aria-hidden className="pointer-events-none absolute inset-0 opacity-60 [background-image:radial-gradient(rgba(255,255,255,.12)_1px,transparent_1px)] [background-size:26px_26px] [mask-image:radial-gradient(ellipse_at_center,#000_20%,transparent_75%)]" />
 
         <div className="container-x relative">
           <motion.div className="mx-auto max-w-3xl text-center" initial={{ opacity: 0, y: 16 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true, margin: "-60px" }} transition={{ duration: 0.6, ease }}>
-            <span className="inline-flex items-center gap-2 rounded-full border border-brand/30 bg-white px-3.5 py-1.5 text-[11px] font-bold uppercase tracking-[.16em] text-brand shadow-[0_8px_20px_-14px_rgba(242,13,69,.5)]">
+            <span className="inline-flex items-center gap-2 rounded-full border border-brand/40 bg-white/[.06] px-3.5 py-1.5 text-[11px] font-bold uppercase tracking-[.16em] text-brand shadow-[0_8px_20px_-14px_rgba(242,13,69,.5)]">
               <span aria-hidden className="relative flex h-1.5 w-1.5">
                 <span className="absolute inset-0 rounded-full bg-brand opacity-60 motion-safe:animate-ping" />
                 <span className="relative h-1.5 w-1.5 rounded-full bg-brand" />
               </span>
               What changes with OrmiTech
             </span>
-            <h2 id="message-flow-title" className="mt-5 text-[34px] font-bold leading-[1.06] tracking-[-0.03em] text-[#0B0D12] [text-wrap:balance] sm:text-[48px] lg:text-[56px]">
+            <h2 id="message-flow-title" className="mt-5 text-[34px] font-bold leading-[1.06] tracking-[-0.03em] text-white [text-wrap:balance] sm:text-[48px] lg:text-[56px]">
               Messages go in.
               <span className="block bg-gradient-to-r from-brand to-[#C1093A] bg-clip-text text-transparent">Sales come out.</span>
             </h2>
-            <p className="mx-auto mt-4 max-w-xl text-[15.5px] leading-7 text-slate-500 sm:text-base">
+            <p className="mx-auto mt-4 max-w-xl text-[15.5px] leading-7 text-white/60 sm:text-base">
               Facebook, Instagram, WhatsApp and website chats reach one workspace. The AI answers from your catalogue, captures the lead and hands over to your team when it matters.
             </p>
           </motion.div>
 
           <div className="mt-12 grid items-center gap-5 sm:mt-14 lg:mt-16 lg:grid-cols-[minmax(0,1.25fr)_auto_minmax(0,.9fr)] lg:gap-0">
             <div className="min-w-0">
-              <p className="mb-2 font-mono text-[10.5px] font-semibold uppercase tracking-[.2em] text-slate-400">What arrives</p>
+              <p className="mb-2 font-mono text-[10.5px] font-semibold uppercase tracking-[.2em] text-white/40">What arrives</p>
               <div className="space-y-2.5">
                 <IncomingTrack run={run} />
                 <IncomingTrack run={run} items={[...incoming].reverse()} seconds={46} />
@@ -184,7 +184,7 @@ export default function MessageFlow() {
             </div>
             <Hub beat={beat} live={run && !still} />
             <div className="min-w-0 lg:min-h-[372px]">
-              <p className="mb-2.5 font-mono text-[10.5px] font-semibold uppercase tracking-[.2em] text-slate-400">What you get</p>
+              <p className="mb-2.5 font-mono text-[10.5px] font-semibold uppercase tracking-[.2em] text-white/40">What you get</p>
               <Outcomes beat={beat} still={still} />
             </div>
           </div>
