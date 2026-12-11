@@ -4,9 +4,7 @@ import LegalDocument from "@/components/legal/LegalDocument";
 import { dataDeletionDocument } from "@/data/legalPolicies";
 import { buildMetadata } from "@/lib/seo";
 
-// Deletion instructions link to the existing contact page; this site has no dedicated deletion endpoint.
-
-export const metadata = buildMetadata({ title: "Data Deletion Instructions", description: "Review OrmiTech's current deletion-request options and the privacy workflows that remain unavailable.", path: "/data-deletion" });
+export const metadata = buildMetadata({ title: "Data Deletion Instructions", description: "How to disconnect a channel, close a workspace and ask OrmiTech to delete your data, and what each step does and does not remove.", path: "/data-deletion" });
 
 export default function DataDeletion() {
   return (

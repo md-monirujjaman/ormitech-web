@@ -29,7 +29,8 @@ const staticRoutes = [
   "/faq",
   "/privacy",
   "/terms",
-  "/data-deletion"
+  "/data-deletion",
+  "/whatsapp"
 ];
 
 export default async function sitemap() {
