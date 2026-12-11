@@ -104,7 +104,7 @@ function Laptop({ lid, screen }) {
         <div className="absolute inset-0 [backface-visibility:hidden]">
           <Image src="/images/laptop/screen.webp" alt="" aria-hidden width={1552} height={978} sizes="(min-width: 900px) 760px, 80vw" draggable={false} className="pointer-events-none absolute inset-0 h-full w-full select-none" style={tint} />
           <motion.div style={{ opacity: screen }} className="absolute inset-[4.6%_1.9%_4.4%_1.9%] overflow-hidden rounded-[3px] bg-[#0B0D12]">
-            <Image src="/images/dashboard-inbox-v3.webp" alt="The OrmiTech inbox: conversations from every channel, orders and contact details in one screen" width={1600} height={766} sizes="(min-width: 900px) 760px, 80vw" draggable={false} onContextMenu={event => event.preventDefault()} className="h-full w-full select-none object-contain object-center" />
+            <Image src="/images/dashboard-inbox-v4.webp" alt="The OrmiTech inbox: conversations from every channel, orders and contact details in one screen" width={2400} height={1149} sizes="(min-width: 900px) 760px, 80vw" draggable={false} onContextMenu={event => event.preventDefault()} className="h-full w-full select-none object-contain object-center" />
             <span aria-hidden className="pointer-events-none absolute inset-0 bg-gradient-to-br from-white/[.10] via-transparent to-transparent" />
           </motion.div>
         </div>
