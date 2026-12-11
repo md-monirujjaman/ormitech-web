@@ -37,3 +37,11 @@ test("the public name is OrmiTech IT", () => {
   assert.match(text(privacyDocument), /OrmiTech IT/);
   assert.match(text(termsDocument), /OrmiTech IT/);
 });
+
+test("deletion does not claim user accounts are permanently deleted", () => {
+  for (const doc of [privacyDocument, dataDeletionDocument]) {
+    const body = text(doc);
+    assert.doesNotMatch(body, /sign-in accounts/i, doc.title);
+    assert.match(body, /closed and anonymised/i, doc.title);
+  }
+});
