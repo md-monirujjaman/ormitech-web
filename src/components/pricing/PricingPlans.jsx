@@ -222,7 +222,7 @@ export default function PricingPlans() {
 
   return (
     <MotionConfig reducedMotion="user">
-      <section aria-labelledby="pricing-hero-title" className="relative overflow-hidden bg-[radial-gradient(ellipse_at_top,#FFF3F6_0%,#FFFFFF_60%)] pb-16 pt-32 lg:pb-24 lg:pt-36">
+      <section aria-labelledby="pricing-hero-title" className="relative overflow-hidden bg-[radial-gradient(ellipse_at_top,rgba(242,13,69,.22)_0%,#05060A_62%)] pb-16 pt-32 lg:pb-24 lg:pt-36">
         <div aria-hidden className="pointer-events-none absolute -left-28 top-40 h-72 w-72 rounded-full bg-brand/[.06] blur-3xl motion-safe:animate-drift" />
         <div aria-hidden className="pointer-events-none absolute -right-24 top-24 h-72 w-72 rounded-full bg-brand/[.05] blur-3xl motion-safe:animate-drift [animation-delay:-7s]" />
         <DotGrid className="left-[6%] top-44 hidden xl:grid" cols={3} rows={3} />

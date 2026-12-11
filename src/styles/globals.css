@@ -87,3 +87,10 @@ body:has(.dark-flag) :is(input, textarea)::placeholder { color: rgba(255,255,255
 body:has(.dark-flag) main { background: #05060A; }
 body:has(.dark-flag) :is(.bg-white\/95, .bg-white\/90, .bg-white\/80, .bg-white\/70, .bg-white\/60) { background-color: rgba(13,17,24,.9); }
 body:has(.dark-flag) :is(.from-\[\#FFF4F6\], .to-\[\#FFF4F6\], .via-\[\#FFF7F9\]) { --tw-gradient-to: rgba(242,13,69,.08) var(--tw-gradient-to-position); }
+body:has(.dark-flag) .\!text-\[\#0B0D12\] { color: #fff !important; }
+body:has(.dark-flag) :is(.\!border-slate-200, .\!border-slate-300) { border-color: rgba(255,255,255,.18) !important; }
+body:has(.dark-flag) .\!bg-white { background-color: #0D1118 !important; }
+body:has(.dark-flag) :is([class*="from-[#FFF"], [class*="from-[#FFE"], [class*="from-[#F4F"], [class*="from-[#F7F"]) { --tw-gradient-from: rgba(242,13,69,.1) var(--tw-gradient-from-position); --tw-gradient-to: rgba(5,6,10,0) var(--tw-gradient-to-position); --tw-gradient-stops: var(--tw-gradient-from), var(--tw-gradient-to); }
+body:has(.dark-flag) :is([class*="via-[#FFF"], [class*="via-[#F4F"], [class*="via-[#F7F"]) { --tw-gradient-stops: var(--tw-gradient-from), #0A0D13 var(--tw-gradient-via-position), var(--tw-gradient-to); }
+body:has(.dark-flag) :is([class*="to-[#FFF"], [class*="to-[#FFE"], [class*="to-[#F4F"], [class*="to-[#F7F"], .to-slate-100) { --tw-gradient-to: #0A0D13 var(--tw-gradient-to-position); }
+body:has(.dark-flag) :is([class*="bg-[#FFF"], [class*="bg-[#F4F"], [class*="bg-[#F7F"]) { background-color: #0A0D13; }
