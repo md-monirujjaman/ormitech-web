@@ -19,7 +19,7 @@ export const privacyDocument = {
   intro: "OrmiTech is a platform that lets businesses manage customer conversations from WhatsApp, Facebook Messenger, Instagram and website chat in one shared inbox, with optional AI-assisted replies and human handover. This policy explains what information we handle when you visit our website or use the platform, why, who it is shared with, and the choices you have.",
   sections: [
     section("who-we-are", "1. Who we are and how to contact us",
-      p("OrmiTech (also known as OrmiTech IT) provides the platform and operates this website. [[Owner required: registered legal entity name]]"),
+      p("OrmiTech IT (“OrmiTech”) provides the platform and operates this website. [[Owner required: registered legal entity name and registration details, if they are to be published]]"),
       p("Office: Khulna Sadar, Khulna 9100, Bangladesh. Privacy and data requests: support@ormitechit.com. General contact: the Contact page and contact@ormitechit.com."),
       link("/contact", "Go to the Contact page")
     ),
@@ -82,9 +82,12 @@ export const privacyDocument = {
       p("If you withdraw analytics consent we remove the analytics cookies and identifiers named above that this website can reach and reload the page without the analytics scripts. Your browser settings can also block or clear cookies.")
     ),
     section("retention", "9. Retention and deletion",
-      p("We keep workspace information while the workspace is active. We do not currently publish fixed retention periods for messages, logs or backups."),
-      p("Disconnecting a channel deletes the access token stored for it and stops OrmiTech from sending through it; conversations that already arrived stay in the inbox. Closing (“deleting”) a workspace locks it and signs everyone out, but it does not erase the workspace's data: the data is kept and an administrator can restore it. Removing the data itself is done on request, as described on the Data Deletion page. We do not currently provide an automatic erasure tool, and no deletion happens automatically when someone removes the OrmiTech app inside Meta."),
-      p("Copies held by Meta, Google or other providers, and messages already delivered to people, are not removed by deleting information from OrmiTech."),
+      p("We keep workspace information while the workspace is active. We do not currently publish fixed retention periods for messages or logs."),
+      p("Disconnecting a channel deletes the access token stored for it and stops OrmiTech from sending through it; conversations that already arrived stay in the inbox."),
+      p("Deleting a workspace has a 30-day grace period. When the workspace owner confirms the deletion, the workspace closes at once: the team is signed out, customers can no longer reach it, and OrmiTech stops sending messages from it. For the next 30 days nothing is deleted and the owner can sign in to see the countdown and cancel the deletion, which restores the workspace as it was. If the deletion is not cancelled, then after the 30 days OrmiTech permanently deletes the workspace and its associated data: conversations, messages, customers, leads, orders, products, uploaded files, knowledge and AI data, channel connections and their stored access tokens, team memberships, and the sign-in accounts of people who belong to no other workspace. After that the workspace cannot be restored."),
+      p("Some records are kept after deletion. Billing and financial records (invoices, payments, refunds, subscription and credit records) and the security and audit logs that record who did what are not erased, because we must be able to meet accounting, tax and legal obligations and to protect the service. Only the minimum needed is kept, and the workspace's name and contact details are removed from the workspace record. [[Owner required: how long financial records are kept, and the legal basis]]"),
+      p("Backups: copies of workspace data may remain in OrmiTech's backups made before the deletion until those backups are overwritten or expire in the ordinary course. Deleting a workspace does not erase data from existing backups immediately. [[Owner required: backup retention period]]"),
+      p("Copies held by Meta, Google or other providers, and messages already delivered to people, are not removed by deleting information from OrmiTech. No deletion happens automatically when someone removes the OrmiTech app inside Meta; use the Data Deletion page."),
       link("/data-deletion", "Read the Data Deletion Instructions")
     ),
     section("security", "10. Security",
@@ -117,7 +120,7 @@ export const termsDocument = {
   intro: "These Terms & Conditions govern access to the OrmiTech website and software services. If you use OrmiTech for a business, you confirm that you can accept these terms on its behalf.",
   sections: [
     section("acceptance", "1. Acceptance and definitions",
-      p("By creating an account, connecting a channel or using the service, you agree to these terms and the Privacy Policy. “OrmiTech,” “we” and “us” mean OrmiTech (also known as OrmiTech IT), the provider of the OrmiTech service. [[Owner required: registered legal entity name]] “You” means the individual or business using it. “Client” means a business workspace customer. “End user” means a client’s customer who communicates with that client through a connected channel."),
+      p("By creating an account, connecting a channel or using the service, you agree to these terms and the Privacy Policy. “OrmiTech,” “we” and “us” mean OrmiTech IT, the provider of the OrmiTech service. “You” means the individual or business using it. “Client” means a business workspace customer. “End user” means a client’s customer who communicates with that client through a connected channel."),
       p("If you do not agree, do not use the service. If you accept for an organization, you represent that you have authority to bind it.")
     ),
     section("service", "2. The OrmiTech service",
@@ -165,7 +168,7 @@ export const termsDocument = {
       p("Channel access tokens are stored encrypted, webhook messages from Meta are checked with a cryptographic signature, and workspace data is separated by workspace and role. No method of transmission or storage can be guaranteed completely secure. You are responsible for protecting your credentials and managing your workspace's access. Report suspected unauthorized access to support@ormitechit.com.")
     ),
     section("suspension", "13. Suspension and termination",
-      p("You can disconnect channels at any time, and the workspace owner can close the workspace under Settings, Workspaces. Closing a workspace locks it and signs everyone out; it does not erase its data, which is handled under the Data Deletion Instructions."),
+      p("You can disconnect channels at any time, and the workspace owner can delete the workspace under Settings, Workspaces. Deleting a workspace closes it at once and starts a 30-day grace period during which the owner can cancel; after that the workspace and its associated data are permanently deleted, subject to the records we keep (see the Privacy Policy and the Data Deletion Instructions)."),
       p("OrmiTech may suspend or restrict access where reasonably necessary to address a breach of these terms, a security or service risk, a legal requirement, or a restriction imposed by a connected platform. Where reasonably practicable, we will tell you why. Before service access ends, export any information you need."),
       link("/data-deletion", "Read the Data Deletion Instructions")
     ),
@@ -173,7 +176,7 @@ export const termsDocument = {
       p("To the extent permitted by applicable law, the service is provided on an “as available” basis, without a promise that it will be uninterrupted, error-free or meet every business requirement. Nothing in these terms excludes a warranty or right that cannot lawfully be excluded.")
     ),
     section("law-disputes", "15. Governing law and disputes",
-      p("[[Owner required: governing law and the courts or process for disputes]]")
+      p("These terms, and any dispute arising out of or in connection with them or the service, are governed by the laws of Bangladesh. The courts of Bangladesh have jurisdiction over any such dispute. Nothing here limits any right you have under mandatory consumer or data-protection law that applies to you.")
     ),
     section("changes", "16. Changes to these terms",
       p("We may revise these terms as the service changes. We will update the date above and use reasonable efforts to notify clients of material changes. Continued use after a revised version takes effect may constitute acceptance where permitted by applicable law.")
@@ -182,7 +185,7 @@ export const termsDocument = {
       p("If a provision is unenforceable, the remaining provisions continue to apply to the extent permitted by law. These terms and any written order governing the service form the agreement about the service, subject to any mandatory rights that apply. A failure to enforce a provision is not a waiver of it. Neither party may transfer these terms except as part of a permitted business transfer or with the other party's consent.")
     ),
     section("contact", "18. Contact",
-      p("Questions about these terms: support@ormitechit.com, or the Contact page. Office: Khulna Sadar, Khulna 9100, Bangladesh. [[Owner required: registered legal entity name]]"),
+      p("Questions about these terms: support@ormitechit.com, or the Contact page. Office: Khulna Sadar, Khulna 9100, Bangladesh."),
       link("/contact", "Go to the Contact page")
     )
   ]
@@ -201,15 +204,25 @@ export const dataDeletionDocument = {
       ol(
         "Disconnect or remove a channel: open Channels, choose the channel, then Disconnect or Remove. The access token stored for that channel is deleted and OrmiTech stops sending through it. Conversations that already arrived stay in the inbox.",
         "Delete individual items: messages, products, files, saved replies, knowledge items and similar records can be deleted from the dashboard.",
-        "Close the workspace (owner only): open Settings, then Workspaces, then Delete workspace, and confirm with the workspace name and your password. Everyone is signed out and the workspace can no longer be opened."
+        "Delete the workspace (owner only): open Settings, then Workspaces, then Delete workspace, and confirm with the workspace name and your password. The workspace closes at once and is permanently deleted after 30 days (see section 2)."
       ),
-      { note: "Closing a workspace locks it; it does not erase its data. The data is kept and an administrator can restore it. To have the data itself removed, send a deletion request (section 3)." }
+      { note: "Deleting a workspace is not instant: it starts a 30-day grace period. You can cancel at any time before it ends. After it ends the deletion cannot be undone." }
     ),
-    section("meta-access", "2. Ending OrmiTech's access in Meta",
+    section("grace", "2. What happens when you delete a workspace",
+      ol(
+        "Day 0: you confirm with the workspace name and your password. The workspace closes immediately. Your team is signed out, customers can no longer reach it, and OrmiTech stops sending messages from it. Nothing has been deleted yet.",
+        "Days 1 to 30: only the owner can sign in, to see how many days are left. Choose Cancel deletion to restore the workspace exactly as it was. Cancelling also restores the team's access.",
+        "After 30 days: if you have not cancelled, OrmiTech permanently deletes the workspace and its associated data: conversations and messages, customers, leads, orders, products, uploaded files, knowledge and AI data, channel connections and their stored access tokens, team memberships, and the sign-in accounts of people who belong to no other workspace. This cannot be undone. A person who also belongs to another workspace keeps their account."
+      ),
+      p("Kept after deletion: billing and financial records (invoices, payments, refunds, subscription and credit records) and security and audit logs are not erased, because we must be able to meet accounting, tax and legal obligations. The workspace's name and contact details are removed from the workspace record. [[Owner required: how long financial records are kept]]"),
+      p("Backups: data may remain in backups made before the deletion until those backups are overwritten or expire in the ordinary course; deleting a workspace does not remove it from existing backups immediately. [[Owner required: backup retention period]]"),
+      p("A deletion that fails part-way is retried automatically and is monitored by our team, so a workspace is not left half-deleted.")
+    ),
+    section("meta-access", "3. Ending OrmiTech's access in Meta",
       p("Disconnecting a channel in OrmiTech deletes the stored token and stops OrmiTech sending messages. OrmiTech does not currently remove its subscription to your WhatsApp Business Account's webhooks at Meta when you disconnect. To end OrmiTech's access completely at Meta's side, also remove the OrmiTech app from the connected apps or business integrations in your Meta business settings."),
-      p("OrmiTech does not currently provide an automatic data-deletion callback to Meta. Removing the app in Meta does not by itself delete information held by OrmiTech; use the request below.")
+      p("OrmiTech does not currently provide an automatic data-deletion callback to Meta. Removing the app in Meta does not by itself delete information held by OrmiTech; use the request in the next section.")
     ),
-    section("request", "3. Ask OrmiTech to delete your data",
+    section("request", "4. Ask OrmiTech to delete your data",
       p("Email support@ormitechit.com with the subject “Data deletion request” and include:"),
       ul(
         "Your name and the sign-in email of the account, or the phone number or social account you used to message a business (for WhatsApp, include the country code).",
@@ -217,20 +230,22 @@ export const dataDeletionDocument = {
         "What you want deleted: a whole workspace, or specific conversations or contact details."
       ),
       p("Do not send passwords or one-time codes."),
-      p("We may ask you to confirm that you control the account or number before we act. Workspace requests must come from the workspace owner's sign-in email. We will reply by email, tell you what we are able to delete and how, and tell you if the business that controls the records must act."),
-      p("Deleting your data from OrmiTech's systems is carried out by our team on request; it is not an instant, automatic action. [[Owner required: completion timeline and how backups are handled]]")
+      p("We may ask you to confirm that you control the account or number before we act. Workspace owners can delete the workspace themselves (section 2); a workspace request sent to us must come from the owner's sign-in email. We will reply by email, tell you what we are able to delete and how, and tell you if the business that controls the records must act."),
+      p("Requests to delete data other than a whole workspace are carried out by our team; they are not instant or automatic. [[Owner required: how quickly we complete a request]]")
     ),
-    section("customers", "4. If you are a customer who messaged a business",
+    section("customers", "5. If you are a customer who messaged a business",
       p("Contact the business first. It controls your conversation and decides how it is handled. You can also email us at support@ormitechit.com with the business name and the number or account you used; we will tell you whether we can act directly or whether the business must.")
     ),
-    section("remaining", "5. What may remain",
+    section("remaining", "6. What may remain",
       ul(
         "Copies held by Meta (WhatsApp, Messenger, Instagram), Google or other providers. Use their own privacy controls for those copies.",
         "Messages that were already delivered to people.",
-        "Information we must keep to meet a legal duty, for security or abuse prevention, or to show that a request was handled."
+        "Billing and financial records, and security and audit logs, which we must keep to meet accounting, tax and legal duties and to protect the service.",
+        "Copies in backups made before the deletion, until those backups are overwritten or expire.",
+        "A minimal record that the deletion happened, without the workspace's name or contact details."
       )
     ),
-    section("contact", "6. Contact",
+    section("contact", "7. Contact",
       p("Data deletion and privacy requests: support@ormitechit.com. Office: Khulna Sadar, Khulna 9100, Bangladesh."),
       link("/privacy", "Read the Privacy Policy")
     )
@@ -276,7 +291,7 @@ export const whatsappDocument = {
       p("WhatsApp messaging is subject to Meta's WhatsApp Business terms and policies, including customer opt-in, message templates and the 24-hour customer-service window. Meta charges for WhatsApp Business Platform messages under its own pricing, and Meta can restrict or disable a WhatsApp account independently of OrmiTech. Businesses are responsible for their own customer consent and message content.")
     ),
     section("control", "6. Disconnecting and deleting",
-      p("A business can disconnect WhatsApp at any time in Channels. That deletes the stored access token and stops OrmiTech from sending through the number; existing conversations stay in the inbox. To end OrmiTech's access completely at Meta's side, also remove the OrmiTech app from your Meta business integrations. To have stored data deleted, follow the Data Deletion Instructions."),
+      p("A business can disconnect WhatsApp at any time in Channels. That deletes the stored access token and stops OrmiTech from sending through the number; existing conversations stay in the inbox. To end OrmiTech's access completely at Meta's side, also remove the OrmiTech app from your Meta business integrations. The workspace owner can delete the whole workspace, which is permanently deleted after a 30-day grace period (it can be cancelled before then); see the Data Deletion Instructions."),
       link("/data-deletion", "Read the Data Deletion Instructions")
     ),
     section("contact", "7. Questions",
