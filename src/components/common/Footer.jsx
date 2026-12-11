@@ -36,7 +36,7 @@ function ColumnHeading({ children }) {
 }
 
 // `bigWordmark` is only passed from the home page: it swaps the small drawn wordmark for the large glowing one.
-export default function Footer({ bigWordmark = false }) {
+export default function Footer({ bigWordmark = true }) {
   return (
     <footer className={`${interTight.className} relative w-full overflow-hidden border-t border-white/[.07] bg-[#09090D] text-[#F8FAFC] antialiased`}>
       <div aria-hidden className="pointer-events-none absolute inset-0 opacity-60 [background-image:radial-gradient(rgba(255,255,255,.04)_1px,transparent_1px)] [background-size:24px_24px]" />

@@ -62,3 +62,28 @@ img { max-width: 100%; }
   0% { background-position: -25% 50%; }
   100% { background-position: 125% 50%; }
 }
+
+/* ---- Dark theme for every marketing page except the home page (which is styled directly). ----
+   Pages are marked by the hidden `.dark-flag` that the Navbar renders; the light utility colours used by older sections are re-mapped here. */
+body:has(.dark-flag) { background: #05060A; color: #fff; color-scheme: dark; }
+body:has(.dark-flag) .bg-white { background-color: #0D1118; }
+body:has(.dark-flag) :is(.bg-slate-50, .bg-slate-50\/60, .bg-slate-50\/70, .bg-slate-50\/80, .bg-\[\#F7F9FC\], .bg-\[\#F4F7FC\], .bg-\[\#FAFAFB\], .bg-\[\#FFF8FA\], .bg-\[\#FFF4F6\], .bg-\[\#FFF5F7\], .bg-\[\#F0F0F0\]) { background-color: #0A0D13; }
+body:has(.dark-flag) :is(.bg-slate-100, .bg-slate-200, .bg-slate-300) { background-color: rgba(255,255,255,.08); }
+body:has(.dark-flag) .from-white { --tw-gradient-from: #05060A var(--tw-gradient-from-position); --tw-gradient-to: rgba(5,6,10,0) var(--tw-gradient-to-position); --tw-gradient-stops: var(--tw-gradient-from), var(--tw-gradient-to); }
+body:has(.dark-flag) .to-white { --tw-gradient-to: #05060A var(--tw-gradient-to-position); }
+body:has(.dark-flag) .via-white { --tw-gradient-stops: var(--tw-gradient-from), #05060A var(--tw-gradient-via-position), var(--tw-gradient-to); }
+body:has(.dark-flag) :is(.from-\[\#F7F9FC\], .from-\[\#FFF4F6\]) { --tw-gradient-from: #05060A var(--tw-gradient-from-position); --tw-gradient-to: rgba(5,6,10,0) var(--tw-gradient-to-position); --tw-gradient-stops: var(--tw-gradient-from), var(--tw-gradient-to); }
+body:has(.dark-flag) :is(.to-\[\#F4F7FC\], .via-\[\#FFF8FA\]) { --tw-gradient-to: #0A0D13 var(--tw-gradient-to-position); }
+body:has(.dark-flag) :is(.text-navy, .text-\[\#0B0D12\], .text-slate-800, .text-slate-900, .text-black) { color: #fff; }
+body:has(.dark-flag) :is(.text-slate-700, .text-slate-600) { color: rgba(255,255,255,.72); }
+body:has(.dark-flag) :is(.text-slate-500, .text-black\/60, .text-black\/65) { color: rgba(255,255,255,.6); }
+body:has(.dark-flag) :is(.text-slate-400, .text-slate-300) { color: rgba(255,255,255,.4); }
+body:has(.dark-flag) .text-brandInk { color: #FF4D79; }
+body:has(.dark-flag) :is(.border-slate-100, .border-slate-200, .border-slate-300, .border-slate-200\/80, .border-slate-200\/70, .border-white) { border-color: rgba(255,255,255,.1); }
+body:has(.dark-flag) :is(.ring-slate-100, .ring-slate-200, .ring-slate-200\/70, .ring-white) { --tw-ring-color: rgba(255,255,255,.1); }
+body:has(.dark-flag) :is(.divide-slate-100 > :not([hidden]) ~ :not([hidden]), .divide-slate-200 > :not([hidden]) ~ :not([hidden])) { border-color: rgba(255,255,255,.1); }
+body:has(.dark-flag) :is(input, textarea, select) { color: #fff; }
+body:has(.dark-flag) :is(input, textarea)::placeholder { color: rgba(255,255,255,.4); }
+body:has(.dark-flag) main { background: #05060A; }
+body:has(.dark-flag) :is(.bg-white\/95, .bg-white\/90, .bg-white\/80, .bg-white\/70, .bg-white\/60) { background-color: rgba(13,17,24,.9); }
+body:has(.dark-flag) :is(.from-\[\#FFF4F6\], .to-\[\#FFF4F6\], .via-\[\#FFF7F9\]) { --tw-gradient-to: rgba(242,13,69,.08) var(--tw-gradient-to-position); }

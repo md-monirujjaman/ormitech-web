@@ -89,7 +89,7 @@ function DropdownLink({ label, href, icon, text, dark }) {
 }
 
 // `dark` is only passed from the home page: black bar that floats and shrinks once the page is scrolled.
-export default function Navbar({ dark = false }) {
+export default function Navbar({ dark = true, home = false }) {
   const pathname = usePathname();
   const [scrolled, setScrolled] = useState(false);
   const [pillHover, setPillHover] = useState(false);
@@ -134,6 +134,8 @@ export default function Navbar({ dark = false }) {
   };
 
   return (
+    <>
+    {dark && !home && <span hidden className="dark-flag" />}
     <header onMouseEnter={() => dark && setPillHover(true)} onMouseLeave={() => setPillHover(false)} className={`${interTight.className} fixed inset-x-0 z-50 mx-auto backdrop-blur-xl ${dark ? `transition-[top,width,border-radius,background-color,box-shadow] duration-700 ease-[cubic-bezier(.22,1,.36,1)] ${`top-4 rounded-full border border-white/10 bg-[#0A0B10]/75 shadow-[0_20px_60px_-24px_rgba(242,13,69,.5)] max-lg:w-[94%] ${compact ? "lg:w-[640px]" : "lg:w-[min(98%,1320px)]"}`}` : "top-0 border-b border-slate-200/70 bg-white/90"}`}>
       <div className={`${dark ? "px-4 sm:px-6" : "container-x"} flex ${dark ? "h-[68px]" : "h-20"} transition-[height] duration-700 items-center justify-between gap-6`}>
         <Link href="/" aria-label="OrmiTech home" className="shrink-0 rounded-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand/40">
@@ -289,5 +291,6 @@ export default function Navbar({ dark = false }) {
         </div>
       )}
     </header>
+    </>
   );
 }
