@@ -59,6 +59,14 @@ module.exports = {
         marquee: {
           from: { transform: "translateX(0)" },
           to: { transform: "translateX(-100%)" }
+        },
+        "marquee-r": {
+          from: { transform: "translateX(-50%)" },
+          to: { transform: "translateX(0)" }
+        },
+        beam: {
+          "0%, 100%": { opacity: ".55" },
+          "50%": { opacity: "1" }
         }
       },
       animation: {
@@ -70,7 +78,9 @@ module.exports = {
         flow: "flow 2.4s linear infinite",
         "flow-x": "flow-x 2.4s linear infinite",
         dash: "dash 1.4s linear infinite",
-        marquee: "marquee 40s linear infinite"
+        marquee: "marquee 40s linear infinite",
+        "marquee-r": "marquee-r 36s linear infinite",
+        beam: "beam 3s ease-in-out infinite"
       }
     }
   },
