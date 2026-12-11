@@ -1,81 +1,108 @@
-// Public legal copy for the marketing site. Product-specific claims are limited to what this
-// repository documents. Confirm the service's current vendors, data lifecycle and legal entity
-// with counsel before relying on these pages as a complete contract or privacy notice.
-const updated = "14 October 2026";
+// Public legal copy for the marketing site. Statements about the product describe what the OrmiTech platform does today.
+// Text in [[double brackets]] is a fact only the business owner can supply; LegalDocument renders it highlighted.
+const updated = "11 December 2026";
+const updatedISO = "2026-12-11";
 const section = (id, heading, ...blocks) => ({ id, heading, blocks });
 const p = text => ({ p: text });
 const list = (...ul) => ({ ul });
+const ul = list;
+const ol = (...items) => ({ ol: items });
 const link = (href, label) => ({ link: { href, label } });
 
 export const privacyDocument = {
   slug: "/privacy",
   eyebrow: "Legal · Privacy",
   title: "Privacy Policy",
-  description: "How OrmiTech handles account, business and customer information when you use our AI-assisted communication and automation platform.",
+  description: "How OrmiTech handles information on its website and in its WhatsApp, Messenger, Instagram and website-chat platform, including AI replies, cookies and your choices.",
   updated,
-  updatedISO: "2026-10-14",
-  intro: "This policy explains the information flows confirmed in the OrmiTech marketing website code. The separate dashboard, API and production infrastructure are not included in this repository, so product-specific collection and processing described in marketing materials cannot be verified here and must be confirmed by OrmiTech before this policy is relied upon.",
+  updatedISO,
+  intro: "OrmiTech is a platform that lets businesses manage customer conversations from WhatsApp, Facebook Messenger, Instagram and website chat in one shared inbox, with optional AI-assisted replies and human handover. This policy explains what information we handle when you visit our website or use the platform, why, who it is shared with, and the choices you have.",
   sections: [
-    section("scope", "1. Scope and roles",
-      p("OrmiTech provides software for customer communication, AI-assisted replies, lead and order records, and workflow automation. A business using OrmiTech decides what information it collects from its customers and how it uses that information."),
-      p("For account, website and service-operation information, OrmiTech handles information for its own purposes. For messages and customer records that a business connects or enters into the platform, OrmiTech generally processes that information to provide the service on the business's instructions. The business is responsible for its own privacy notice, permissions and responses to customer requests. The parties' exact legal roles depend on the applicable law and the processing involved.")
+    section("who-we-are", "1. Who we are and how to contact us",
+      p("OrmiTech (also known as OrmiTech IT) provides the platform and operates this website. [[Owner required: registered legal entity name]]"),
+      p("Office: Khulna Sadar, Khulna 9100, Bangladesh. Privacy and data requests: support@ormitechit.com. General contact: the Contact page and contact@ormitechit.com."),
+      link("/contact", "Go to the Contact page")
     ),
-    section("information", "2. Information we handle",
-      { sub: "Information handled by this website" },
-      p("The contact form requests a name, email, company, phone and message. Its API validates required fields and logs the selected topic and whether an email address or phone number was supplied, then returns a success response. This repository shows no connection that stores or delivers the message to a monitored inbox. Do not use the form for privacy requests or sensitive information."),
-      p("The Google Analytics tag sends page-view information when the marketing site loads. The browser also requests some blog images directly from Cloudinary. Those requests expose ordinary connection data, such as an IP address, to the relevant provider. Hosting and server-log data are controlled outside the code available for this audit."),
-      { sub: "Separate product information not verified here" },
-      p("Marketing materials describe accounts, business workspaces, connected messaging channels, customer conversations, leads, orders, delivery details, AI prompts and outputs, and workflow activity. The separate app, API, databases and provider configuration are not present in this repository, so OrmiTech must verify whether and how those categories are collected, stored, shared or deleted before treating them as actual data flows.")
+    section("roles", "2. Our role and your business's role",
+      p("For visitors to this website and for the people who create OrmiTech accounts, OrmiTech decides how the information is used."),
+      p("For messages and customer records that a business connects to OrmiTech or receives through it, the business decides what is collected and why, and OrmiTech processes that information on the business's behalf to run the service. If you are a customer who messaged a business that uses OrmiTech, that business is your first point of contact for questions about your messages."),
+      p("A business is responsible for its own customer notices, consent and message content, and for following the rules of the channels it connects.")
     ),
-    section("purposes", "3. How we use information",
-      p("In this marketing-site code, confirmed purposes are to measure page views through Google Analytics and display editorial content, including remotely hosted images. The contact API validates the submitted fields and records limited submission metadata in its application log, but no delivery or persistence path is shown. Product purposes such as account operation, AI processing, messaging and workflow automation are described in marketing materials but cannot be verified from this checkout; OrmiTech must confirm the live product's actual use before relying on this policy.")
+    section("information", "3. Information we handle",
+      { sub: "On this website" },
+      ul("Page-view information, only if you allow analytics (see Cookies and similar technologies below).", "If you use the contact form: the name, email, optional company and phone number, subject and message you type.", "Blog images load from Cloudinary, which receives ordinary connection information such as your IP address when an image is requested."),
+      { sub: "Account holders and team members" },
+      ul("Name, sign-in email, workspace and business details, the team members you invite, settings, and records of actions taken in the workspace."),
+      { sub: "From channels a business connects" },
+      ul(
+        "WhatsApp: the WhatsApp Business Account ID, phone number ID and display number, the messages exchanged (text, media, timestamps, delivery status), and the sender's phone number and profile name as WhatsApp provides them.",
+        "Messenger and Instagram: the page or account identifiers, and the messages and sender identifiers those platforms deliver.",
+        "Website chat: the messages a visitor types and details they choose to share, and, only if the visitor allowed analytics, the pages opened with the chat installed."
+      ),
+      { sub: "Information a business adds" },
+      ul("Contacts, leads, orders and delivery details, products, knowledge documents, saved replies and files."),
+      { sub: "Access tokens" },
+      p("When a business connects a channel, the platform issues an access token. We store it encrypted and use it only to send and receive messages for that business's workspace.")
     ),
-    section("ai", "4. AI and automated processing",
-      p("When a business enables AI features, relevant instructions and conversation context may be processed to generate or suggest replies, identify intent, extract details or trigger configured workflows. The exact information used depends on the feature and the business's configuration."),
-      p("AI output can be inaccurate, incomplete or inappropriate. Businesses should review and configure automated responses for their needs, and remain responsible for decisions and messages sent to their customers. The AI provider identities and their prompt, training and retention settings are not identified in this notice. OrmiTech must verify and disclose those details before processing customer information through AI features.")
+    section("whatsapp", "4. WhatsApp Business Platform, Cloud API and Embedded Signup",
+      p("A business connects its own WhatsApp number from the Channels page in OrmiTech using Meta's Embedded Signup. A Meta window opens, the business signs in with Facebook, chooses or creates its WhatsApp Business Account and phone number, and approves access for OrmiTech. OrmiTech does not see the business's Facebook password."),
+      p("After approval, OrmiTech registers the number, subscribes the account to OrmiTech's webhook, and receives incoming messages and delivery statuses through Meta's WhatsApp Business Platform (Cloud API). Replies are sent through the same API. Each WhatsApp number can be connected to only one OrmiTech workspace, and its messages are shown only to that workspace's team."),
+      p("WhatsApp messaging is subject to Meta's rules, including message templates and the 24-hour customer-service window. A business can disconnect a channel at any time; see Retention and deletion below for what that does and does not remove."),
+      link("/whatsapp", "How WhatsApp works with OrmiTech")
     ),
-    section("integrations", "5. Connected platforms and service providers",
-      p("OrmiTech describes integrations for Facebook Messenger, Instagram, WhatsApp Business and website chat. When such a channel is enabled in the product, the information and permissions depend on the channel and the business's connection. The exact Meta identifiers, message fields, permissions and access-token handling are not identified in this notice. OrmiTech must document them from the live integrations before processing channel data."),
-      p("Two external providers are visible in this repository: Google Analytics, whose script loads on the marketing site without a consent interface, and Cloudinary, which hosts some blog images that load when a page containing them is viewed. A request for a hosted image or analytics script can disclose ordinary connection information such as an IP address and browser details to that provider."),
-      p("This notice does not identify the providers used by the separate dashboard and API for infrastructure, AI, email, payment or support. OrmiTech must confirm and disclose the providers actually used. Meta and other channel providers separately process information under their own privacy terms. Their APIs, permissions and available features can change.")
+    section("ai", "5. AI processing",
+      p("When a business turns on AI features, a customer's message, recent conversation context and the business's configured instructions, product and knowledge information may be sent to an AI model to draft or send a reply, identify intent or extract order details. These requests go through an AI gateway (OpenRouter) to the AI model provider selected for the service. Each provider processes a request under its own terms."),
+      p("AI output can be inaccurate or inappropriate. Businesses configure and review their automations, can switch AI off, and can hand any conversation to a person at any time.")
     ),
-    section("sharing", "6. When information is shared",
-      p("Information is made available to authorized members of the relevant workspace and to connected platforms or service providers as needed to provide the service. We may also disclose information when required by law, to address security or abuse, or as part of a proposed business transfer, subject to appropriate protections."),
-      p("OrmiTech does not operate as the seller of a business customer's products, the customer's courier, or the payment merchant for the customer's sales. Order and delivery information handled through the software remains part of the business's relationship with its customer and providers.")
+    section("human-support", "6. Human handover and support",
+      p("AI replies can be handed over to the business's own team, who read and answer conversations from the shared inbox. People who are invited to a workspace can see the conversations that the workspace's roles and settings allow."),
+      p("OrmiTech staff may access workspace information when needed to provide support or to investigate a problem the account holder reports.")
     ),
-    section("analytics-cookies", "7. Cookies, analytics and similar technologies",
-      p("Google Analytics 4 is loaded on this marketing website and is configured to send page views. This repository has no cookie-consent interface or Google Consent Mode, so the tag can run before a visitor has made a choice. Google Analytics may set first-party cookies such as _ga and _ga_<container-id> and receives browser and page-view information. The separate dashboard is not covered by this website implementation audit."),
-      p("The site owner should review whether consent or another choice mechanism is required for the jurisdictions and visitors served, then implement and disclose the resulting behavior. Browser settings can be used to manage or clear cookies.")
+    section("sharing", "7. Who we share information with",
+      p("Information is visible to a workspace's authorized team members. We share it with service providers only as needed to run the service, including: Meta (WhatsApp, Messenger and Instagram); the AI gateway and model providers described above; Cloudflare (network protection, and file storage where enabled); our hosting and email-delivery providers; and, on this website only, Google Analytics (if you allow it) and Cloudinary."),
+      p("We may also disclose information when the law requires it, to address abuse or security risks, or as part of a business transfer. We do not sell personal information. OrmiTech does not sell a business's products, process its customers' payments or deliver its orders; those remain the business's own relationships with its customers and providers.")
     ),
-    section("retention", "8. Retention and deletion",
-      p("We keep information for as long as needed to provide the service, maintain an active business workspace, address support or security needs, and meet applicable legal obligations. Retention can differ by information type and by the instructions of the business that controls customer records."),
-      p("This project defines no product-data, log or backup retention periods or deletion schedule. The separate product's actual account lifecycle and retention behavior must be confirmed. No fixed deletion timing or backup-expiry period is promised here. A business customer should direct end-customer requests to the business that manages the relevant workspace."),
+    section("cookies", "8. Cookies and similar technologies",
+      p("When you first visit, we ask for your choice. You can change or withdraw it at any time with “Cookie Settings” in the website footer. Closing the banner is not consent. Nothing optional runs before you allow it, and if you choose Reject All it does not run."),
+      { sub: "Strictly necessary (always on)" },
+      ul(
+        "ormitech_cookie_consent (browser storage): remembers your cookie choice, its version and the date it was made.",
+        "A short-lived entry in your browser's session storage that remembers you closed a site announcement during the current visit.",
+        "If you start a chat with us, the chat window keeps your conversation details in your browser so you can continue it."
+      ),
+      { sub: "Analytics (only if you allow it)" },
+      ul(
+        "Google Analytics 4 (Google): measures page views. It sets first-party cookies named _ga and _ga_ followed by an identifier, and Google receives your IP address and browser details.",
+        "The OrmiTech chat window's visitor statistics: which pages are opened and for how long, using a random identifier stored in your browser (ormitech_vid_…). If you allow analytics while the page is open, this begins from your next page load."
+      ),
+      { sub: "Marketing" },
+      p("We do not use marketing or advertising cookies."),
+      { sub: "Maps" },
+      p("The Contact page shows our office on Google Maps only after you select “Load Google Map”. Loading it connects your browser to Google, which may set its own cookies under Google's policies."),
+      p("If you withdraw analytics consent we remove the analytics cookies and identifiers named above that this website can reach and reload the page without the analytics scripts. Your browser settings can also block or clear cookies.")
+    ),
+    section("retention", "9. Retention and deletion",
+      p("We keep workspace information while the workspace is active. We do not currently publish fixed retention periods for messages, logs or backups."),
+      p("Disconnecting a channel deletes the access token stored for it and stops OrmiTech from sending through it; conversations that already arrived stay in the inbox. Closing (“deleting”) a workspace locks it and signs everyone out, but it does not erase the workspace's data: the data is kept and an administrator can restore it. Removing the data itself is done on request, as described on the Data Deletion page. We do not currently provide an automatic erasure tool, and no deletion happens automatically when someone removes the OrmiTech app inside Meta."),
+      p("Copies held by Meta, Google or other providers, and messages already delivered to people, are not removed by deleting information from OrmiTech."),
       link("/data-deletion", "Read the Data Deletion Instructions")
     ),
-    section("security", "9. Security",
-      p("This notice does not make claims about specific authentication, access-control, encryption, hosting, backup or security-audit measures, or any certification. OrmiTech should describe only measures verified in the live product and its deployment. No monitored security-reporting contact is provided here; one must be published for security reports.")
+    section("security", "10. Security",
+      p("What we can verify today: channel access tokens are stored encrypted; webhook messages from Meta are checked with a cryptographic signature before they are accepted; each workspace's data is separated from other workspaces, and access within a workspace depends on the user's role."),
+      p("No online service can promise perfect security. To report a suspected security problem or unauthorized access, email support@ormitechit.com.")
     ),
-    section("transfers", "10. International processing",
-      p("OrmiTech's connected platforms and service providers may process information in countries other than where you or your customers are located. The countries, transfer arrangements and safeguards depend on the providers and deployment used. Those details should be confirmed against the current production configuration.")
+    section("transfers", "11. International processing",
+      p("OrmiTech is based in Bangladesh. Meta, Google, Cloudflare, the AI providers and our other providers may process information in other countries under their own terms.")
     ),
-    section("rights", "11. Your choices and privacy requests",
-      p("Depending on your location and applicable law, you may be entitled to request access to, correction or deletion of personal information, restriction of or objection to processing, portability, or withdrawal of consent. Rights and exceptions vary. Contact the business that controls the workspace for end-customer information; OrmiTech's role and response will depend on applicable law and its instructions or agreement with that business."),
-      p("The marketing contact form is not shown by this repository to deliver messages to a monitored inbox, so it is not a verified privacy-request channel. No monitored privacy-request address is provided here. OrmiTech must publish a working privacy contact and request-handling process before directing people to submit access, correction, deletion or other rights requests.")
+    section("rights", "12. Your choices and rights",
+      p("Depending on where you live and applicable law, you may ask to access, correct or delete your information, object to or restrict processing, or withdraw consent. Email support@ormitechit.com. We may need to verify who you are before acting, and some rights have legal exceptions. If your information is in a business's workspace, that business may need to act on your request, and we will tell you if so."),
+      p("You can change your cookie choice at any time with Cookie Settings in the footer.")
     ),
-    section("children", "12. Children's privacy",
-      p("OrmiTech is designed as a business communication service and is not directed to children. Business customers must not use the service to collect information from children in a way that violates applicable requirements. If you believe information about a child has been submitted to an OrmiTech-powered business, contact that business. This website does not provide a monitored OrmiTech contact route for forwarding the concern.")
+    section("children", "13. Children",
+      p("OrmiTech is a business service and is not directed to children. If you believe a child's information was submitted to a business that uses OrmiTech, contact that business, or email us.")
     ),
-    section("marketing", "13. Marketing communications",
-      p("This marketing-site project contains no email or promotional messaging system. The separate product's practices for marketing, service and account messages could not be verified here and must be described by OrmiTech if those messages are sent.")
-    ),
-    section("incidents", "14. Security incidents",
-      p("An incident affecting information should be assessed and handled, including notices where required by applicable law or contract. No incident-response procedure or monitored security contact is identified here. OrmiTech must confirm its operational process and contact route.")
-    ),
-    section("changes", "15. Changes to this policy",
-      p("We may revise this policy as the service or our practices change. The updated date appears above. If a change materially affects how information is handled, we will take reasonable steps to provide notice through the service or another appropriate channel.")
-    ),
-    section("contact", "16. Contact",
-      p("A legal entity name, postal address and monitored privacy contact are not provided in this notice. OrmiTech must publish those verified details and a working contact channel before relying on this as its operational privacy notice.")
+    section("changes", "14. Changes to this policy",
+      p("We update the date above when this policy changes. If a change materially affects how information is handled, we will notify account holders in the service or by email. If a change alters the cookies we use, we will ask for your cookie choice again.")
     )
   ]
 };
@@ -86,11 +113,11 @@ export const termsDocument = {
   title: "Terms & Conditions",
   description: "The terms for accessing OrmiTech's AI-assisted customer communication, messaging and business automation software.",
   updated,
-  updatedISO: "2026-10-14",
+  updatedISO,
   intro: "These Terms & Conditions govern access to the OrmiTech website and software services. If you use OrmiTech for a business, you confirm that you can accept these terms on its behalf.",
   sections: [
     section("acceptance", "1. Acceptance and definitions",
-      p("By creating an account, connecting a channel or using the service, you agree to these terms and the Privacy Policy. “OrmiTech,” “we” and “us” mean the provider of the OrmiTech service. “You” means the individual or business using it. “Client” means a business workspace customer. “End user” means a client’s customer who communicates with that client through a connected channel."),
+      p("By creating an account, connecting a channel or using the service, you agree to these terms and the Privacy Policy. “OrmiTech,” “we” and “us” mean OrmiTech (also known as OrmiTech IT), the provider of the OrmiTech service. [[Owner required: registered legal entity name]] “You” means the individual or business using it. “Client” means a business workspace customer. “End user” means a client’s customer who communicates with that client through a connected channel."),
       p("If you do not agree, do not use the service. If you accept for an organization, you represent that you have authority to bind it.")
     ),
     section("service", "2. The OrmiTech service",
@@ -98,7 +125,7 @@ export const termsDocument = {
       p("Features and integrations may vary by plan, account, location and third-party availability. OrmiTech provides the software and automation layer; it is not the client's product seller, marketplace, payment processor, courier, delivery company or fulfillment provider.")
     ),
     section("eligibility", "3. Eligibility and accounts",
-      p("You must be able to enter a binding agreement under the laws that apply to you and use the service for business purposes. Provide accurate account information, keep it current and maintain the security of your sign-in details. You are responsible for activity under your account. OrmiTech must provide a monitored security contact in the separate product so clients can report suspected unauthorized access."),
+      p("You must be able to enter a binding agreement under the laws that apply to you and use the service for business purposes. Provide accurate account information, keep it current and maintain the security of your sign-in details. You are responsible for activity under your account. Report suspected unauthorized access to support@ormitechit.com."),
       p("You are responsible for assigning suitable access to your team and removing access when it is no longer needed. Do not share credentials or access a workspace without authorization.")
     ),
     section("client-responsibilities", "4. Client responsibilities",
@@ -118,11 +145,13 @@ export const termsDocument = {
       p("If the software connects to a courier or delivery provider, it only facilitates the configured information exchange. The client maintains its relationship with that provider and is responsible for delivery arrangements, charges and performance. OrmiTech does not become a payment merchant, courier or fulfillment provider by enabling the workflow.")
     ),
     section("plans", "8. Plans, fees and billing",
-      p("The marketing site displays plan descriptions and prices, but no checkout or subscription terms are established here, and some plan details remain subject to confirmation. Those descriptions alone do not create a paid subscription, renewal, cancellation, tax or refund arrangement. If an OrmiTech product offers a purchase flow, it must present the applicable price and subscription terms before purchase. These Terms do not create a refund or auto-renewal policy.")
+      p("The website shows plan descriptions and prices. Those descriptions alone do not create a paid subscription; where you buy a plan, the price and payment terms presented to you when you subscribe apply."),
+      p("WhatsApp messages are charged by Meta under Meta's pricing. Unless OrmiTech tells you otherwise in writing, a business pays Meta directly for its WhatsApp Business Platform usage.")
     ),
     section("third-parties", "9. Third-party services and integrations",
-      p("Where the separate product offers third-party integrations, the client is responsible for maintaining the required third-party accounts, permissions and platform compliance. The actual integrations available in production have not been verified in this repository."),
-      p("Third parties may change APIs, permissions, policies, limits or features; restrict or suspend accounts; experience outages; or discontinue a service. These events can affect connected OrmiTech features. The third party's terms also apply to the client's use of its service. OrmiTech will make reasonable efforts to address service issues within its control.")
+      p("Where you connect a third-party service, you are responsible for maintaining the required third-party accounts and permissions and for complying with that service's rules. Third parties may change APIs, permissions, policies, limits or features; restrict or suspend accounts; experience outages; or discontinue a service. These events can affect connected OrmiTech features. The third party's terms also apply to your use of its service. OrmiTech will make reasonable efforts to address service issues within its control."),
+      p("WhatsApp: using WhatsApp through OrmiTech requires a WhatsApp Business Account and compliance with Meta's WhatsApp Business terms and policies, including customer opt-in, message templates and the 24-hour customer-service window. Meta may restrict or disable a WhatsApp account independently of OrmiTech. See how WhatsApp works with OrmiTech."),
+      link("/whatsapp", "How WhatsApp works with OrmiTech")
     ),
     section("content-ip", "10. Client content and intellectual property",
       p("As between OrmiTech and the client, the client retains its rights in content and data it or its customers submit to the service. The client gives OrmiTech permission to host, process, transmit and display that content as reasonably needed to provide, secure and support the service, including routing messages and running features the client enables."),
@@ -133,32 +162,28 @@ export const termsDocument = {
       p("We may update or change features as the service develops. We will use reasonable efforts to communicate material changes that significantly affect how a client uses the service.")
     ),
     section("security", "12. Security",
-      p("The security controls implemented in the separate product are not identified here. OrmiTech must describe only controls verified in that product and its deployment. Clients remain responsible for protecting their credentials and managing workspace access where those controls are available. No method of transmission or storage can be guaranteed completely secure.")
+      p("Channel access tokens are stored encrypted, webhook messages from Meta are checked with a cryptographic signature, and workspace data is separated by workspace and role. No method of transmission or storage can be guaranteed completely secure. You are responsible for protecting your credentials and managing your workspace's access. Report suspected unauthorized access to support@ormitechit.com.")
     ),
     section("suspension", "13. Suspension and termination",
-      p("This website does not provide an account-closure control. OrmiTech must identify an operational account-closure route for clients in the product. OrmiTech may suspend or restrict access where reasonably necessary to address a breach of these terms, a security or service risk, a legal requirement, or a restriction imposed by a connected platform. Where reasonably practicable, OrmiTech will provide notice and an opportunity to address the issue."),
-      p("When service access ends, the client should promptly export any information it needs. Information is handled under the Privacy Policy and any applicable deletion process. Some information may remain for legal, security or operational reasons; no fixed deletion period is promised here.")
+      p("You can disconnect channels at any time, and the workspace owner can close the workspace under Settings, Workspaces. Closing a workspace locks it and signs everyone out; it does not erase its data, which is handled under the Data Deletion Instructions."),
+      p("OrmiTech may suspend or restrict access where reasonably necessary to address a breach of these terms, a security or service risk, a legal requirement, or a restriction imposed by a connected platform. Where reasonably practicable, we will tell you why. Before service access ends, export any information you need."),
+      link("/data-deletion", "Read the Data Deletion Instructions")
     ),
     section("disclaimers", "14. Disclaimers",
       p("To the extent permitted by applicable law, the service is provided on an “as available” basis, without a promise that it will be uninterrupted, error-free or meet every business requirement. Nothing in these terms excludes a warranty or right that cannot lawfully be excluded.")
     ),
-    section("liability", "15. Limitation of liability",
-      p("A limitation of liability clause has not been finalized in this draft. The governing jurisdiction, contracting entity, liability cap and any exclusions must be determined and reviewed by qualified counsel before these terms are relied on as a contract. Nothing in this draft excludes liability or a right that cannot lawfully be excluded.")
+    section("law-disputes", "15. Governing law and disputes",
+      p("[[Owner required: governing law and the courts or process for disputes]]")
     ),
-    section("indemnity", "16. Indemnification",
-      p("Any indemnity obligations have not been finalized in this draft. OrmiTech should determine their scope, procedure and any reciprocal protections with qualified counsel for the governing jurisdiction before relying on these terms as a contract.")
-    ),
-    section("law-disputes", "17. Governing law and disputes",
-      p("The governing law, courts and dispute-resolution process have not been confirmed in the materials available for this implementation. OrmiTech should select and have counsel review these terms for the correct contracting entity and jurisdiction before relying on them.")
-    ),
-    section("changes", "18. Changes to these terms",
+    section("changes", "16. Changes to these terms",
       p("We may revise these terms as the service changes. We will update the date above and use reasonable efforts to notify clients of material changes. Continued use after a revised version takes effect may constitute acceptance where permitted by applicable law.")
     ),
-    section("severability", "19. General terms",
+    section("severability", "17. General terms",
       p("If a provision is unenforceable, the remaining provisions continue to apply to the extent permitted by law. These terms and any written order governing the service form the agreement about the service, subject to any mandatory rights that apply. A failure to enforce a provision is not a waiver of it. Neither party may transfer these terms except as part of a permitted business transfer or with the other party's consent.")
     ),
-    section("contact", "20. Contact",
-      p("The legal entity name, registered address, monitored legal contact and governing jurisdiction are not identified in these Terms. OrmiTech should publish verified contract details before relying on these Terms as an agreement.")
+    section("contact", "18. Contact",
+      p("Questions about these terms: support@ormitechit.com, or the Contact page. Office: Khulna Sadar, Khulna 9100, Bangladesh. [[Owner required: registered legal entity name]]"),
+      link("/contact", "Go to the Contact page")
     )
   ]
 };
@@ -167,29 +192,96 @@ export const dataDeletionDocument = {
   slug: "/data-deletion",
   eyebrow: "Legal · Privacy",
   title: "Data Deletion Instructions",
-  description: "Current deletion-request options and the privacy workflows that still need to be configured for OrmiTech.",
+  description: "How to disconnect a channel, close a workspace and ask OrmiTech to delete your data, and what each step does and does not remove.",
   updated,
-  updatedISO: "2026-10-14",
-  intro: "A business controls the customer records in its OrmiTech workspace. This website does not provide account access, an account-deletion method or an operational privacy-request workflow for the OrmiTech product.",
+  updatedISO,
+  intro: "A business controls the customer records in its OrmiTech workspace, and OrmiTech processes them on its behalf. This page explains what you can do yourself, how to ask us to delete data, and what each option does and does not remove.",
   sections: [
-    section("account-deletion", "1. OrmiTech account or workspace",
-      p("The contact form is not a verified deletion-request channel: its API validates and acknowledges submissions and logs limited submission metadata, but this repository does not show a monitored delivery path. No account deletion workflow or monitored privacy contact is documented here. OrmiTech must publish a working route for account holders before this page can accept account or workspace deletion requests. Do not send sensitive information through the current contact form.")
+    section("self-service", "1. What you can do yourself (workspace owners and admins)",
+      ol(
+        "Disconnect or remove a channel: open Channels, choose the channel, then Disconnect or Remove. The access token stored for that channel is deleted and OrmiTech stops sending through it. Conversations that already arrived stay in the inbox.",
+        "Delete individual items: messages, products, files, saved replies, knowledge items and similar records can be deleted from the dashboard.",
+        "Close the workspace (owner only): open Settings, then Workspaces, then Delete workspace, and confirm with the workspace name and your password. Everyone is signed out and the workspace can no longer be opened."
+      ),
+      { note: "Closing a workspace locks it; it does not erase its data. The data is kept and an administrator can restore it. To have the data itself removed, send a deletion request (section 3)." }
     ),
-    section("customer-data", "2. Customer information in a business workspace",
-      p("If you are a customer who messaged a business using OrmiTech, contact that business first. The business decides how it handles customer conversations and records. This website does not provide a working OrmiTech channel for forwarding your request to that business.")
+    section("meta-access", "2. Ending OrmiTech's access in Meta",
+      p("Disconnecting a channel in OrmiTech deletes the stored token and stops OrmiTech sending messages. OrmiTech does not currently remove its subscription to your WhatsApp Business Account's webhooks at Meta when you disconnect. To end OrmiTech's access completely at Meta's side, also remove the OrmiTech app from the connected apps or business integrations in your Meta business settings."),
+      p("OrmiTech does not currently provide an automatic data-deletion callback to Meta. Removing the app in Meta does not by itself delete information held by OrmiTech; use the request below.")
     ),
-    section("verification", "3. Request verification",
-      p("To protect information, OrmiTech or the relevant business may ask for enough information to verify your identity and locate the account or conversation. Do not send passwords or authentication codes in a request.")
+    section("request", "3. Ask OrmiTech to delete your data",
+      p("Email support@ormitechit.com with the subject “Data deletion request” and include:"),
+      ul(
+        "Your name and the sign-in email of the account, or the phone number or social account you used to message a business (for WhatsApp, include the country code).",
+        "The business or workspace name, if you know it.",
+        "What you want deleted: a whole workspace, or specific conversations or contact details."
+      ),
+      p("Do not send passwords or one-time codes."),
+      p("We may ask you to confirm that you control the account or number before we act. Workspace requests must come from the workspace owner's sign-in email. We will reply by email, tell you what we are able to delete and how, and tell you if the business that controls the records must act."),
+      p("Deleting your data from OrmiTech's systems is carried out by our team on request; it is not an instant, automatic action. [[Owner required: completion timeline and how backups are handled]]")
     ),
-    section("processing", "4. What happens next",
-      p("The contact endpoint may return a success response even though no delivery path is documented in this repository. OrmiTech cannot confirm receipt, track, complete or report on a request submitted through that form from the evidence available here. A monitored contact route and documented process are needed before this instruction can be relied upon.")
+    section("customers", "4. If you are a customer who messaged a business",
+      p("Contact the business first. It controls your conversation and decides how it is handled. You can also email us at support@ormitechit.com with the business name and the number or account you used; we will tell you whether we can act directly or whether the business must.")
     ),
-    section("retention", "5. Information that may remain",
-      p("Some information may need to be retained for legal, security or operational reasons, or may remain temporarily in backups or in records held by a connected platform. Deleting information from OrmiTech does not delete copies held by Facebook, Instagram, WhatsApp or another third party; use that provider's own privacy controls for those copies.")
+    section("remaining", "5. What may remain",
+      ul(
+        "Copies held by Meta (WhatsApp, Messenger, Instagram), Google or other providers. Use their own privacy controls for those copies.",
+        "Messages that were already delivered to people.",
+        "Information we must keep to meet a legal duty, for security or abuse prevention, or to show that a request was handled."
+      )
     ),
-    section("contact", "6. Contact OrmiTech",
-      p("No monitored privacy or deletion contact is provided here. OrmiTech must publish a verified email address or connect the form to a monitored request system before offering an actionable submission method. See the Privacy Policy for more about information handling."),
+    section("contact", "6. Contact",
+      p("Data deletion and privacy requests: support@ormitechit.com. Office: Khulna Sadar, Khulna 9100, Bangladesh."),
       link("/privacy", "Read the Privacy Policy")
+    )
+  ]
+};
+
+export const whatsappDocument = {
+  slug: "/whatsapp",
+  eyebrow: "Integrations · WhatsApp",
+  title: "WhatsApp with OrmiTech",
+  description: "How a business connects its WhatsApp number to OrmiTech through the WhatsApp Business Platform (Cloud API) and Embedded Signup, what data is processed, and how AI replies and human handover work.",
+  updated,
+  updatedISO,
+  intro: "OrmiTech connects a business's WhatsApp Business number to a shared team inbox. Customers message the business on WhatsApp; the business's team and, if the business turns it on, an AI assistant answer from OrmiTech. This page explains how that works and what happens to the data.",
+  sections: [
+    section("what-it-is", "1. What the integration does",
+      p("OrmiTech uses Meta's WhatsApp Business Platform (Cloud API) to receive a business's WhatsApp messages and to send its replies. Messages appear in the business's OrmiTech inbox next to its Messenger, Instagram and website-chat conversations, where the team can answer, assign and track them, and where leads and orders can be recorded.")
+    ),
+    section("connect", "2. How a business connects (Embedded Signup)",
+      ol(
+        "In OrmiTech, open Channels and choose WhatsApp.",
+        "A Meta window (Embedded Signup) opens. The business signs in with Facebook, chooses or creates its WhatsApp Business Account and phone number, and approves access for OrmiTech. OrmiTech does not see the business's Facebook password.",
+        "OrmiTech checks that the chosen number belongs to that WhatsApp Business Account, registers the number, and subscribes the account to OrmiTech's webhook.",
+        "Incoming messages and delivery statuses start arriving in the business's inbox."
+      ),
+      p("Each WhatsApp number can be connected to only one OrmiTech workspace, and its messages are visible only to that workspace's team.")
+    ),
+    section("data", "3. Data processed",
+      ul(
+        "The WhatsApp Business Account ID, phone number ID and display number.",
+        "Messages sent and received: text, media, timestamps and delivery status, together with the sender's phone number and profile name as WhatsApp provides them.",
+        "The access token issued when the business connects, stored encrypted and used only to send and receive that business's messages.",
+        "Contact, lead and order details the business or its customers add in conversations."
+      ),
+      p("OrmiTech processes this on the business's behalf. The business decides what it collects from its customers; see the Privacy Policy for roles, providers and rights."),
+      link("/privacy", "Read the Privacy Policy")
+    ),
+    section("ai-human", "4. AI replies and human handover",
+      p("If the business turns on AI, the customer's message, recent conversation context and the business's own instructions, products and knowledge may be sent through an AI gateway (OpenRouter) to an AI model, which drafts or sends a reply. AI can be wrong, so businesses configure and review it, and can switch it off."),
+      p("A conversation can be handed to a person on the business's team at any time. The team then reads and replies from the shared inbox. OrmiTech staff may access a workspace only when needed to provide support or investigate a reported problem.")
+    ),
+    section("rules", "5. WhatsApp rules that apply",
+      p("WhatsApp messaging is subject to Meta's WhatsApp Business terms and policies, including customer opt-in, message templates and the 24-hour customer-service window. Meta charges for WhatsApp Business Platform messages under its own pricing, and Meta can restrict or disable a WhatsApp account independently of OrmiTech. Businesses are responsible for their own customer consent and message content.")
+    ),
+    section("control", "6. Disconnecting and deleting",
+      p("A business can disconnect WhatsApp at any time in Channels. That deletes the stored access token and stops OrmiTech from sending through the number; existing conversations stay in the inbox. To end OrmiTech's access completely at Meta's side, also remove the OrmiTech app from your Meta business integrations. To have stored data deleted, follow the Data Deletion Instructions."),
+      link("/data-deletion", "Read the Data Deletion Instructions")
+    ),
+    section("contact", "7. Questions",
+      p("support@ormitechit.com or the Contact page. Office: Khulna Sadar, Khulna 9100, Bangladesh."),
+      link("/contact", "Go to the Contact page")
     )
   ]
 };

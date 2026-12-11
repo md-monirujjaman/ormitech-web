@@ -1,4 +1,5 @@
 import Link from "next/link";
+import CookieSettingsButton from "@/components/consent/CookieSettingsButton";
 import FooterWordmark from "@/components/common/FooterWordmark";
 import NewsletterForm from "@/components/common/NewsletterForm";
 import { FooterBrand, FooterLink, FooterSocials } from "@/components/common/FooterInteractive";
@@ -7,7 +8,7 @@ import { interTight } from "@/styles/fonts";
 
 const columns = [
   ["Product", [["Overview", "/product"], ["AI Chatbot", "/features/ai-chatbot"], ["How It Works", "/how-it-works"], ["Pricing Plans", "/pricing"]]],
-  ["Solutions", [["WhatsApp AI Bot", "/solutions/whatsapp-ai-chatbot"], ["Facebook Automation", "/solutions/facebook-messenger-automation"], ["Instagram DM Flows", "/solutions/instagram-dm-automation"], ["Ecommerce Chatbot", "/solutions/ecommerce-chatbot"]]],
+  ["Solutions", [["WhatsApp AI Bot", "/solutions/whatsapp-ai-chatbot"], ["WhatsApp Integration", "/whatsapp"], ["Facebook Automation", "/solutions/facebook-messenger-automation"], ["Instagram DM Flows", "/solutions/instagram-dm-automation"], ["Ecommerce Chatbot", "/solutions/ecommerce-chatbot"]]],
   ["Resources", [["Documentation", appLinks.docs], ["Blog & Guides", "/blog"], ["Help & FAQ", "/faq"], ["Client Login", authLinks.login]]]
 ];
 
@@ -15,8 +16,8 @@ const legal = [
   ["Privacy Policy", "/privacy"],
   ["Terms & Conditions", "/terms"],
   ["Data Deletion", "/data-deletion"],
-  // There is no separate cookie page: cookies are section 7 of the privacy policy.
-  ["Cookie Policy", "/privacy#analytics-cookies"]
+  // There is no separate cookie page: cookies are covered in the "Cookies" section of the privacy policy.
+  ["Cookie Policy", "/privacy#cookies"]
 ];
 
 const socials = ["Facebook", "Instagram", "LinkedIn", "YouTube", "X"].map((name, index) => [name, socialProfiles[index]]);
@@ -92,6 +93,7 @@ export default function Footer() {
             {legal.map(([label, href]) => (
               <Link key={label} href={href} className={linkClass}>{label}</Link>
             ))}
+            <CookieSettingsButton className={linkClass} />
           </nav>
         </div>
       </div>

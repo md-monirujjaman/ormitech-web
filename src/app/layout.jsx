@@ -1,6 +1,8 @@
-import Script from "next/script";
 import "@/styles/globals.css";
 import GoogleAnalytics from "@/components/analytics/GoogleAnalytics";
+import { ConsentProvider } from "@/components/consent/ConsentProvider";
+import CookieBanner from "@/components/consent/CookieBanner";
+import ChatWidgetLoader from "@/components/consent/ChatWidgetLoader";
 import MarketingOnly from "@/components/common/MarketingOnly";
 import AnnouncementPopup from "@/components/common/AnnouncementPopup";
 import SmoothScroll from "@/components/common/SmoothScroll";
@@ -39,18 +41,17 @@ export default function RootLayout({ children }) {
   return (
     <html lang="en">
       <body>
-        <SmoothScroll />
-        {children}
-        <OrganizationJsonLd />
-        <GoogleAnalytics />
-        <MarketingOnly>
-          <AnnouncementPopup />
-          <Script
-            src="https://api.ormitechit.com/api/v1/public/chat/widget.js"
-            data-widget-id="wk_qtW3TW8WoEijkWotWme6alyH"
-            strategy="afterInteractive"
-          />
-        </MarketingOnly>
+        <ConsentProvider>
+          <SmoothScroll />
+          {children}
+          <OrganizationJsonLd />
+          <GoogleAnalytics />
+          <MarketingOnly>
+            <AnnouncementPopup />
+            <ChatWidgetLoader src="https://api.ormitechit.com/api/v1/public/chat/widget.js" widgetId="wk_qtW3TW8WoEijkWotWme6alyH" />
+          </MarketingOnly>
+          <CookieBanner />
+        </ConsentProvider>
       </body>
     </html>
   );
