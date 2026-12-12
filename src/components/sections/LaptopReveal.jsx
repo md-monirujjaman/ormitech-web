@@ -104,7 +104,7 @@ function Laptop({ lid, screen }) {
         <div className="absolute inset-0 [backface-visibility:hidden]">
           <Image src="/images/laptop/screen.webp" alt="" aria-hidden width={1552} height={978} sizes="(min-width: 900px) 760px, 80vw" draggable={false} className="pointer-events-none absolute inset-0 h-full w-full select-none" style={tint} />
           <motion.div style={{ opacity: screen }} className="absolute inset-[4.6%_1.9%_4.4%_1.9%] overflow-hidden rounded-[3px] bg-[#0B0D12]">
-            <Image unoptimized src="/images/dashboard-inbox-v4.webp" alt="The OrmiTech inbox: conversations from every channel, orders and contact details in one screen" width={2400} height={1149} sizes="(min-width: 900px) 760px, 80vw" draggable={false} onContextMenu={event => event.preventDefault()} className="h-full w-full select-none object-contain object-center" />
+            <Image unoptimized src="/images/dashboard-screen-v5.webp" alt="The OrmiTech inbox: conversations from every channel, orders and contact details in one screen" width={2100} height={1252} sizes="(min-width: 900px) 760px, 80vw" draggable={false} onContextMenu={event => event.preventDefault()} className="h-full w-full select-none object-cover object-center" />
             <span aria-hidden className="pointer-events-none absolute inset-0 bg-gradient-to-br from-white/[.10] via-transparent to-transparent" />
           </motion.div>
         </div>
@@ -122,7 +122,7 @@ function Laptop({ lid, screen }) {
   );
 }
 
-const rigClass = "absolute inset-x-0 bottom-[25vh] mx-auto w-[min(620px,44vw)] max-[761px]:bottom-[30vh] max-[761px]:w-[90vw]";
+const rigClass = "absolute inset-x-0 bottom-[25vh] mx-auto w-[min(700px,50vw)] max-[761px]:bottom-[30vh] max-[761px]:w-[90vw]";
 
 export default function LaptopReveal() {
   const ref = useRef(null);

@@ -1,9 +1,11 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
+import Image from "next/image";
 import Link from "next/link";
 import { AnimatePresence, MotionConfig, motion, useInView } from "framer-motion";
 import { ArrowRight, BellRing, Bot, Check, Clock, Languages, MessageCircle, ShoppingBag, Sparkles, UserRoundCheck } from "lucide-react";
+import BrandMark from "@/components/common/BrandMark";
 import ChannelLogo from "@/components/common/ChannelLogo";
 import { ease } from "@/components/ui/Reveal";
 import { interTight } from "@/styles/fonts";
@@ -105,8 +107,56 @@ function PipelineVisual() {
   );
 }
 
+
+/* ---------- generated pictures; the real brand logos are laid over the blank slots ---------- */
+
+function Shot({ src, alt, children }) {
+  return (
+    <div className="relative w-full overflow-hidden rounded-[26px] ring-1 ring-white/10 shadow-[0_40px_80px_-40px_rgba(242,13,69,.55)]">
+      <Image src={src} alt={alt} width={1448} height={1086} sizes="(min-width: 1024px) 560px, 92vw" draggable={false} className="block h-auto w-full select-none" />
+      {children}
+    </div>
+  );
+}
+
+// Slot centres measured on the 1448 x 1086 picture, as percentages.
+const slot = (cx, cy, size) => ({ left: `${((cx - size / 2) / 1448) * 100}%`, top: `${((cy - size / 2) / 1086) * 100}%`, width: `${(size / 1448) * 100}%` });
+
+function InboxPicture() {
+  const names = ["Facebook", "Instagram", "WhatsApp", "Website"];
+  const small = [288, 455, 614, 770];
+  const big = [393, 520, 645, 770];
+  return (
+    <Shot src="/images/why/inbox.webp" alt="Four channels flowing into one shared inbox">
+      {names.map((name, i) => (
+        <span key={`s-${name}`} style={slot(165, small[i], 52)} className="absolute flex aspect-square items-center justify-center"><ChannelLogo name={name} className="h-full w-full" /></span>
+      ))}
+      {names.map((name, i) => (
+        <span key={`b-${name}`} style={slot(686, big[i], 62)} className="absolute flex aspect-square items-center justify-center"><ChannelLogo name={name} className="h-full w-full" /></span>
+      ))}
+    </Shot>
+  );
+}
+
+function AiPicture() {
+  return (
+    <Shot src="/images/why/ai.webp" alt="The AI answers a Bangla question from the shop's own catalogue and rules">
+      <span style={slot(1215, 690, 74)} className="absolute flex aspect-square items-center justify-center overflow-hidden rounded-full"><BrandMark tone="black" className="h-full w-full" /></span>
+    </Shot>
+  );
+}
+
+function HandoverPicture() {
+  return <Shot src="/images/why/handover.webp" alt="The AI answers, a customer asks for a person, and your team takes over the same conversation" />;
+}
+
+function LeadsPicture() {
+  return <Shot src="/images/why/leads.webp" alt="A conversation becomes a lead, moves through qualified and ends as an order" />;
+}
+
 // Each picture sits on a glowing stage with small floating badges around it.
-function Stage({ children, floats = [] }) {
+function Stage({ children, floats = [], bare = false }) {
+  if (bare) return <div className="relative w-full">{children}</div>;
   return (
     <div className="relative isolate overflow-hidden rounded-[34px] border border-white bg-gradient-to-br from-[#FFF1F4] via-white to-[#FFE3EA] p-5 shadow-[0_1px_2px_rgba(13,27,61,.05),0_50px_90px_-50px_rgba(242,13,69,.55)] ring-1 ring-brand/10 sm:p-9 lg:min-h-[470px] lg:p-10">
       <div aria-hidden className="absolute -right-16 -top-16 -z-10 h-64 w-64 rounded-full bg-[radial-gradient(closest-side,rgba(242,13,69,.28),transparent)] blur-xl motion-safe:animate-beam" />
@@ -133,10 +183,10 @@ const stageFloats = [
 ];
 
 const points = [
-  { n: "01", title: "One inbox, every channel", text: "Facebook, Instagram, WhatsApp and website chat land in one shared workspace. No more switching between apps to find a message.", Visual: InboxVisual },
-  { n: "02", title: "AI that knows your business", text: "It answers from your own catalogue and rules, in Bangla, English or both, and keeps the recent conversation in mind.", Visual: AiVisual },
-  { n: "03", title: "Humans stay in control", text: "When a customer needs a person, the chat moves to your team with the full history. Nothing is lost on the way.", Visual: HandoverVisual },
-  { n: "04", title: "Leads and orders captured", text: "Customer intent is saved as a lead and ready orders reach your team, so a good conversation becomes a sale.", Visual: PipelineVisual }
+  { n: "01", title: "One inbox, every channel", text: "Facebook, Instagram, WhatsApp and website chat land in one shared workspace. No more switching between apps to find a message.", Visual: InboxPicture, bare: true },
+  { n: "02", title: "AI that knows your business", text: "It answers from your own catalogue and rules, in Bangla, English or both, and keeps the recent conversation in mind.", Visual: AiPicture, bare: true },
+  { n: "03", title: "Humans stay in control", text: "When a customer needs a person, the chat moves to your team with the full history. Nothing is lost on the way.", Visual: HandoverPicture, bare: true },
+  { n: "04", title: "Leads and orders captured", text: "Customer intent is saved as a lead and ready orders reach your team, so a good conversation becomes a sale.", Visual: LeadsPicture, bare: true }
 ];
 
 function Point({ point, index, active, onActive }) {
@@ -164,7 +214,7 @@ function Point({ point, index, active, onActive }) {
         </span>
       </button>
       {/* On phones and tablets the picture sits under its own point. */}
-      <div className="mt-5 lg:hidden"><Stage floats={stageFloats[index]}><Visual /></Stage></div>
+      <div className="mt-5 lg:hidden"><Stage bare={point.bare} floats={stageFloats[index]}><Visual /></Stage></div>
     </li>
   );
 }
@@ -200,7 +250,7 @@ export default function WhyDifferent() {
               <div className="sticky top-[calc(50vh-190px)]"><div aria-hidden className="pointer-events-none absolute -inset-10 rounded-full bg-[radial-gradient(closest-side,rgba(242,13,69,.28),transparent)] blur-2xl motion-safe:animate-beam" />
                 <AnimatePresence mode="wait">
                   <motion.div key={active} initial={{ opacity: 0, y: 18, scale: 0.98 }} animate={{ opacity: 1, y: 0, scale: 1 }} exit={{ opacity: 0, y: -12 }} transition={{ duration: 0.35, ease }}>
-                    <Stage floats={stageFloats[active]}><Active /></Stage>
+                    <Stage bare={points[active].bare} floats={stageFloats[active]}><Active /></Stage>
                   </motion.div>
                 </AnimatePresence>
               </div>
