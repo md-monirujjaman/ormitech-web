@@ -9,7 +9,7 @@ import ProductTourButton from "@/components/ui/ProductTourButton";
 import { Stagger, StaggerItem, ease } from "@/components/ui/Reveal";
 import { Eyebrow } from "@/components/ui/SectionHeading";
 import { hero } from "@/data/howItWorks";
-import { markPath, markViewBox } from "@/data/ormitechMark";
+import BrandMark from "@/components/common/BrandMark";
 import { authLinks, channels } from "@/data/site";
 import FlowLine from "./FlowLine";
 
@@ -58,9 +58,7 @@ function SystemPreview() {
           <span className="flex items-center gap-3 rounded-2xl bg-navy px-4 py-3 text-white shadow-[0_18px_40px_-18px_rgba(13,27,61,.7)]">
             <span className="relative flex h-10 w-10 items-center justify-center rounded-xl bg-brand">
               <span className="absolute inset-0 rounded-xl bg-brand opacity-50 motion-safe:animate-ping [animation-duration:2.4s]" />
-              <svg viewBox={markViewBox} className="relative h-5 w-5 text-white">
-                <path d={markPath} fill="currentColor" />
-              </svg>
+              <BrandMark tone="red" className="relative h-5 w-5" />
             </span>
             <span>
               <span className="block text-sm font-semibold">OrmiTech</span>

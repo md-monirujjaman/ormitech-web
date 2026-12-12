@@ -4,7 +4,7 @@ import { motion } from "framer-motion";
 import Reveal, { ease } from "@/components/ui/Reveal";
 import SectionHeading from "@/components/ui/SectionHeading";
 import { bigPicture } from "@/data/howItWorks";
-import { markPath, markViewBox } from "@/data/ormitechMark";
+import BrandMark from "@/components/common/BrandMark";
 import FlowLine from "./FlowLine";
 
 const nodeVariants = {
@@ -45,9 +45,7 @@ export default function BigPicture() {
                   }`}
                 >
                   {node.hub ? (
-                    <svg viewBox={markViewBox} className="h-6 w-6">
-                      <path d={markPath} fill="currentColor" />
-                    </svg>
+                    <BrandMark tone="black" className="h-6 w-6" />
                   ) : (
                     <Icon className="h-6 w-6" strokeWidth={1.8} />
                   )}

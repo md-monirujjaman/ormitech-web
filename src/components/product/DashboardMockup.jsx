@@ -7,7 +7,7 @@ import ChannelLogo from "@/components/common/ChannelLogo";
 import Initials from "@/components/ui/Initials";
 import { PulseDot, TypingDots, useTimeline } from "@/components/ui/effects";
 import { ease } from "@/components/ui/Reveal";
-import { markPath, markViewBox } from "@/data/ormitechMark";
+import BrandMark from "@/components/common/BrandMark";
 
 const navItems = [
   { label: "Inbox", icon: Inbox, active: true },
@@ -48,9 +48,7 @@ export default function DashboardMockup() {
     >
       <div className="flex items-center gap-3 border-b border-slate-100 px-3.5 py-2.5">
         <span className="flex items-center gap-1.5">
-          <svg viewBox={markViewBox} className="h-4 w-4 text-brand">
-            <path d={markPath} fill="currentColor" />
-          </svg>
+          <BrandMark tone="red" className="h-4 w-4" />
           <span className="text-[12px] font-bold tracking-[-0.02em] text-navy">OrmiTech</span>
         </span>
         <span className="ml-2 hidden max-w-[220px] flex-1 items-center gap-1.5 rounded-lg bg-slate-50 px-2.5 py-1.5 text-[10.5px] text-slate-400 ring-1 ring-slate-100 sm:flex">

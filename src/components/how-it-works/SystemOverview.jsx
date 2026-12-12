@@ -6,7 +6,7 @@ import ChannelLogo from "@/components/common/ChannelLogo";
 import Reveal, { ease } from "@/components/ui/Reveal";
 import SectionHeading from "@/components/ui/SectionHeading";
 import { system } from "@/data/howItWorks";
-import { markPath, markViewBox } from "@/data/ormitechMark";
+import BrandMark from "@/components/common/BrandMark";
 import { channels } from "@/data/site";
 import FlowLine from "./FlowLine";
 
@@ -94,9 +94,7 @@ export default function SystemOverview() {
             variants={{ hidden: { opacity: 0, scale: 0.9 }, show: { opacity: 1, scale: 1, transition: { duration: 0.45, ease } } }}
             className="mx-auto flex w-fit items-center gap-3 rounded-2xl bg-brand px-5 py-3.5 text-white shadow-[0_22px_44px_-16px_rgba(242,13,69,.7)]"
           >
-            <svg aria-hidden viewBox={markViewBox} className="h-6 w-6">
-              <path d={markPath} fill="currentColor" />
-            </svg>
+            <BrandMark tone="black" className="h-6 w-6" />
             <span>
               <span className="block text-base font-semibold leading-tight">OrmiTech</span>
               <span className="block text-[12px] text-white/80">Unified inbox</span>
