@@ -1,5 +1,5 @@
 import ButtonLink from "@/components/common/ButtonLink";
-import { markPath, markViewBox } from "@/data/ormitechMark";
+import BrandMark from "@/components/common/BrandMark";
 
 export default function SimpleCTA({
   title = "Ready to modernize customer communication?",
@@ -25,9 +25,7 @@ export default function SimpleCTA({
               </div>
             </div>
             <div aria-hidden className="group hidden h-40 w-40 items-center justify-center rounded-full bg-white shadow-[0_24px_48px_-24px_rgba(242,13,69,.45)] ring-8 ring-brand/[.06] transition-[box-shadow] duration-500 hover:shadow-[0_32px_60px_-24px_rgba(242,13,69,.6)] motion-safe:animate-float md:flex">
-              <svg viewBox={markViewBox} className="h-20 w-20 text-brand transition-transform duration-500 motion-safe:group-hover:rotate-[-8deg] motion-safe:group-hover:scale-110">
-                <path d={markPath} fill="currentColor" />
-              </svg>
+              <BrandMark tone="red" className="h-20 w-20 transition-transform duration-500 motion-safe:group-hover:rotate-[-8deg] motion-safe:group-hover:scale-110" />
             </div>
           </div>
         </div>

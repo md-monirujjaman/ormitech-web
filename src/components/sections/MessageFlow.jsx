@@ -4,7 +4,7 @@ import { useEffect, useRef, useState } from "react";
 import { AnimatePresence, MotionConfig, motion, useInView, useReducedMotion } from "framer-motion";
 import { Bot, MessageSquareText, ShoppingBag, UserRoundCheck } from "lucide-react";
 import ChannelLogo from "@/components/common/ChannelLogo";
-import { markPath, markViewBox } from "@/data/ormitechMark";
+import BrandMark from "@/components/common/BrandMark";
 import { ease } from "@/components/ui/Reveal";
 import { interTight } from "@/styles/fonts";
 
@@ -94,9 +94,7 @@ function Hub({ beat, live }) {
       <div className="relative my-3 lg:my-0">
         <span key={`halo-${beat}`} className="absolute -inset-2 rounded-3xl bg-brand/25 blur-md" style={live ? { animation: "beat .6s ease-in-out both" } : undefined} />
         <span key={`hub-${beat}`} className="relative flex h-16 w-16 items-center justify-center rounded-2xl bg-gradient-to-br from-brand to-[#C1093A] text-white shadow-[0_0_0_6px_rgba(242,13,69,.12),0_22px_50px_-14px_rgba(242,13,69,.7)] ring-1 ring-white/30" style={live ? { animation: "beat .6s ease-in-out both" } : undefined}>
-          <svg viewBox={markViewBox} className="h-9 w-9">
-            <path d={markPath} fill="currentColor" />
-          </svg>
+          <BrandMark tone="black" className="h-9 w-9" />
         </span>
       </div>
     </div>

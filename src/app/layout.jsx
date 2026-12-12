@@ -27,7 +27,6 @@ export const metadata = {
   robots: { index: true, follow: true },
   icons: {
     icon: [
-      { url: "/icons/icon0.svg", type: "image/svg+xml" },
       { url: "/icons/icon1.png", type: "image/png", sizes: "96x96" }
     ],
     apple: [{ url: "/icons/apple-icon.png" }]

@@ -5,7 +5,7 @@ import Link from "next/link";
 import Image from "next/image";
 import { motion, useInView, useReducedMotion, useScroll, useSpring, useTransform } from "framer-motion";
 import { ArrowRight, Bot, Inbox, Target } from "lucide-react";
-import { markPath, markViewBox } from "@/data/ormitechMark";
+import BrandMark from "@/components/common/BrandMark";
 import { interTight } from "@/styles/fonts";
 
 const chips = [
@@ -110,9 +110,7 @@ function Laptop({ lid, screen }) {
         </div>
         {/* Back of the lid, seen while the laptop is shut */}
         <div aria-hidden className="absolute inset-0 grid place-items-center rounded-[3.2%/5%] bg-gradient-to-b from-[#2A0A14] to-[#0B0508] text-brand2/60 shadow-[inset_0_0_0_1px_rgba(255,107,142,.25),inset_0_0_40px_rgba(242,13,69,.15)] [backface-visibility:hidden] [transform:rotateX(180deg)]">
-          <svg viewBox={markViewBox} className="w-[7%] min-w-[26px] opacity-70 [filter:drop-shadow(0_0_12px_rgba(242,13,69,.8))]">
-            <path d={markPath} fill="currentColor" />
-          </svg>
+          <BrandMark tone="black" className="w-[7%] min-w-[26px] opacity-70 [filter:drop-shadow(0_0_12px_rgba(242,13,69,.8))]" />
         </div>
       </motion.div>
 

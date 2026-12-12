@@ -9,7 +9,7 @@ import { PulseDot, useTimeline } from "@/components/ui/effects";
 import Reveal, { ease } from "@/components/ui/Reveal";
 import SectionHeading from "@/components/ui/SectionHeading";
 import { workspaceTour } from "@/data/howItWorks";
-import { markPath, markViewBox } from "@/data/ormitechMark";
+import BrandMark from "@/components/common/BrandMark";
 
 const inboxRows = [
   { name: "Rahim U.", channel: "Facebook", text: "Wholesale price?", status: "With team", tone: "from-sky-400 to-blue-600", active: true },
@@ -72,9 +72,7 @@ export default function WorkspaceTour() {
             >
               <div className="flex flex-wrap items-center gap-3 px-2 pb-3 pt-1">
                 <span className="flex items-center gap-1.5">
-                  <svg viewBox={markViewBox} className="h-4 w-4 text-brand">
-                    <path d={markPath} fill="currentColor" />
-                  </svg>
+                  <BrandMark tone="red" className="h-4 w-4" />
                   <span className="text-[13px] font-bold text-navy">OrmiTech</span>
                 </span>
                 <div className={`ml-auto flex flex-wrap gap-2 p-1 ${region("stats")}`}>

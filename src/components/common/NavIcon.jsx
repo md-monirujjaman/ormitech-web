@@ -1,6 +1,6 @@
 import { Messenger } from "@thesvg/react";
 import ChannelLogo from "@/components/common/ChannelLogo";
-import { markPath, markViewBox } from "@/data/ormitechMark";
+import BrandMark from "@/components/common/BrandMark";
 
 // Two-tone navigation icons: a soft pink fill with brand-red lines, drawn on a 24px grid.
 const FILL = "#FFC9D5";
@@ -83,9 +83,7 @@ const duotone = {
 
 function Mark() {
   return (
-    <svg aria-hidden viewBox={markViewBox} className="h-[58%] w-[58%] text-brand">
-      <path d={markPath} fill="currentColor" />
-    </svg>
+    <BrandMark tone="red" className="h-[58%] w-[58%]" />
   );
 }
 
