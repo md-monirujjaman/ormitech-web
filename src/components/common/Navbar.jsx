@@ -6,6 +6,7 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { motion } from "framer-motion";
 import { ChevronDown, LogIn, Menu, X } from "lucide-react";
+import NavDropdown from "@/components/common/NavDropdown";
 import NavIcon from "@/components/common/NavIcon";
 import ButtonLink from "@/components/common/ButtonLink";
 import { appLinks, authLinks } from "@/data/site";
@@ -71,20 +72,6 @@ function NavPills({ active, hovered, dark }) {
       {hovered && !active && <motion.span layoutId="nav-hover-pill" aria-hidden className={`absolute inset-0 -z-10 rounded-full ${dark ? "bg-white/10" : "bg-slate-100"}`} transition={{ type: "spring", stiffness: 420, damping: 34 }} />}
       {active && <span aria-hidden className={`absolute inset-0 -z-10 rounded-full ${dark ? "bg-brand/25" : "bg-brand/10"} shadow-[inset_0_0_0_1px_rgba(242,13,69,.16)]`} />}
     </>
-  );
-}
-
-// One row in the desktop dropdown: icon tile, title and a short line. Internal links use next/link, external ones a plain anchor.
-function DropdownLink({ label, href, icon, text, dark }) {
-  const Tag = isExternal(href) ? "a" : Link;
-  return (
-    <Tag href={href} className={`group/link flex items-center gap-3.5 rounded-xl p-3 transition-colors ${dark ? "hover:bg-white/[.06]" : "hover:bg-[#FFF3F6]"} focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand/30`}>
-      <NavIcon name={icon} className="transition-transform duration-300 group-hover/link:-translate-y-0.5 group-hover/link:ring-brand/40 motion-safe:group-hover/link:scale-105" />
-      <span className="min-w-0 leading-tight">
-        <span className={`block text-[13.5px] font-semibold transition-colors ${dark ? "text-white group-hover/link:text-brand2" : "text-[#0B0D12] group-hover/link:text-brandInk"}`}>{label}</span>
-        <span className={`mt-0.5 block truncate text-[12px] font-normal ${dark ? "text-white/50" : "text-slate-500"}`}>{text}</span>
-      </span>
-    </Tag>
   );
 }
 
@@ -174,16 +161,7 @@ export default function Navbar({ dark = true, home = false }) {
                     </button>
                   )}
 
-                  <div className="invisible fixed left-0 right-0 top-20 z-50 grid grid-rows-[0fr] opacity-0 shadow-[0_24px_55px_-24px_rgba(13,27,61,.3)] transition-[grid-template-rows,opacity,visibility] duration-200 ease-out group-hover:visible group-hover:grid-rows-[1fr] group-hover:opacity-100 group-hover:duration-1000 group-hover:ease-[cubic-bezier(.22,1,.36,1)] group-focus-within:visible group-focus-within:grid-rows-[1fr] group-focus-within:opacity-100 group-focus-within:duration-1000 group-focus-within:ease-[cubic-bezier(.22,1,.36,1)] motion-reduce:transition-none">
-                    <div className="min-h-0 overflow-hidden"><div className={`border-y pt-2 backdrop-blur-xl ${dark ? "border-white/10 bg-[#0A0B10]/95" : "border-slate-200/80 bg-white/95"}`}>
-                    <div className="container-x relative grid grid-cols-2 gap-2 pb-3 pt-2 xl:grid-cols-3">
-                      {item.children.map(([label, href, icon, text]) => (
-                        <DropdownLink key={label} label={label} href={href} icon={icon} text={text} dark={dark} />
-                      ))}
-                    </div>
-                    <div aria-hidden className="h-1 bg-brand" />
-                    </div></div>
-                  </div>
+                  <NavDropdown items={item.children} dark={dark} />
                 </li>
               );
             })}
