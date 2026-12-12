@@ -5,6 +5,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { AnimatePresence, MotionConfig, motion, useInView } from "framer-motion";
 import { ArrowRight, BellRing, Bot, Check, Clock, Languages, MessageCircle, ShoppingBag, Sparkles, UserRoundCheck } from "lucide-react";
+import BrandMark from "@/components/common/BrandMark";
 import ChannelLogo from "@/components/common/ChannelLogo";
 import { ease } from "@/components/ui/Reveal";
 import { interTight } from "@/styles/fonts";
@@ -137,6 +138,14 @@ function InboxPicture() {
   );
 }
 
+function AiPicture() {
+  return (
+    <Shot src="/images/why/ai.webp" alt="The AI answers a Bangla question from the shop's own catalogue and rules">
+      <span style={slot(1215, 690, 74)} className="absolute flex aspect-square items-center justify-center overflow-hidden rounded-full"><BrandMark tone="black" className="h-full w-full" /></span>
+    </Shot>
+  );
+}
+
 function HandoverPicture() {
   return <Shot src="/images/why/handover.webp" alt="The AI answers, a customer asks for a person, and your team takes over the same conversation" />;
 }
@@ -175,7 +184,7 @@ const stageFloats = [
 
 const points = [
   { n: "01", title: "One inbox, every channel", text: "Facebook, Instagram, WhatsApp and website chat land in one shared workspace. No more switching between apps to find a message.", Visual: InboxPicture, bare: true },
-  { n: "02", title: "AI that knows your business", text: "It answers from your own catalogue and rules, in Bangla, English or both, and keeps the recent conversation in mind.", Visual: AiVisual },
+  { n: "02", title: "AI that knows your business", text: "It answers from your own catalogue and rules, in Bangla, English or both, and keeps the recent conversation in mind.", Visual: AiPicture, bare: true },
   { n: "03", title: "Humans stay in control", text: "When a customer needs a person, the chat moves to your team with the full history. Nothing is lost on the way.", Visual: HandoverPicture, bare: true },
   { n: "04", title: "Leads and orders captured", text: "Customer intent is saved as a lead and ready orders reach your team, so a good conversation becomes a sale.", Visual: LeadsPicture, bare: true }
 ];

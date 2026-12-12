@@ -4,7 +4,7 @@ import { useEffect, useRef, useState } from "react";
 import Image from "next/image";
 import { MotionConfig, animate, motion, useInView, useReducedMotion } from "framer-motion";
 import { ease } from "@/components/ui/Reveal";
-import { climbDuration, formatCount, nextTarget, valueAt } from "@/lib/countUp.mjs";
+import { formatCount, nextTarget } from "@/lib/countUp.mjs";
 import { EXTRA_CITIES, LINK_LIFE_MS, MAX_ACTIVE, nextDelay, pickCity, remember } from "@/lib/mapLinks.mjs";
 import { interTight } from "@/styles/fonts";
 import { Pill } from "./kit";
@@ -47,17 +47,42 @@ const POLL_MS = 20_000;
 // One gentle curve for everything that moves on the map.
 const glide = [0.45, 0, 0.2, 1];
 
-/** The black counter: starts from the real number, climbs to it once when it scrolls into view, then follows the real count as it grows. */
+/**
+ * The number as a row of rolling wheels, like an odometer. Each digit spins from 0 to its place the first time the counter is seen (the
+ * wheels on the right spin more and stop last), and when the real count grows later the wheels that change roll on to the new digit.
+ */
+function RollingNumber({ value, run, instant }) {
+  const text = formatCount(value);
+  const chars = text.split("");
+  return (
+    <span aria-hidden className="inline-flex items-center tabular-nums">
+      {chars.map((ch, i) => {
+        const fromRight = chars.length - 1 - i;
+        if (!/\d/.test(ch)) return <span key={`c${fromRight}`} className="px-[.04em] text-white/60">{ch}</span>;
+        const digit = Number(ch);
+        const spins = Math.min(fromRight, 3) + 1;
+        const stack = Array.from({ length: (spins + 1) * 10 }, (_, n) => n % 10);
+        const offset = run ? spins * 10 + digit : 0;
+        const duration = instant ? 0 : 1.4 + Math.min(fromRight, 5) * 0.22;
+        return (
+          <span key={`d${fromRight}`} className="relative inline-block h-[1em] overflow-hidden leading-none [mask-image:linear-gradient(transparent,#000_18%,#000_82%,transparent)]">
+            <span className="block transition-transform ease-[cubic-bezier(.16,1,.3,1)]" style={{ transform: `translateY(-${offset}em)`, transitionDuration: `${duration}s` }}>
+              {stack.map((n, k) => <span key={k} className="block h-[1em] leading-none">{n}</span>)}
+            </span>
+          </span>
+        );
+      })}
+    </span>
+  );
+}
+
+/** The black counter: the digits roll up to the real number when it scrolls into view, then follow the real count as it grows. */
 function ReachCounter({ initial }) {
   const reduce = useReducedMotion();
   const ref = useRef(null);
   const visible = useInView(ref, { margin: "0px 0px -10% 0px" });
   const seen = useInView(ref, { once: true, margin: "0px 0px -10% 0px" });
   const [target, setTarget] = useState(() => nextTarget(null, initial));
-  const [shown, setShown] = useState(() => nextTarget(null, initial));
-  const shownRef = useRef(shown);
-  shownRef.current = shown;
-  const climbed = useRef(false);
 
   // The real count, read again every little while, only while the counter is on screen. It never goes down.
   useEffect(() => {
@@ -85,38 +110,14 @@ function ReachCounter({ initial }) {
     };
   }, [visible]);
 
-  // The climb: from 0 to the number the first time it is seen, then from what is shown to each new, higher count.
-  useEffect(() => {
-    if (target === null) return undefined;
-    if (reduce || !seen) {
-      if (reduce) setShown(target);
-      return undefined;
-    }
-    const from = climbed.current ? shownRef.current ?? 0 : 0;
-    climbed.current = true;
-    if (from >= target) {
-      setShown(target);
-      return undefined;
-    }
-    const duration = climbDuration(target - from);
-    const start = performance.now();
-    let frame;
-    const tick = (now) => {
-      const t = (now - start) / duration;
-      setShown(valueAt(from, target, t));
-      if (t < 1) frame = requestAnimationFrame(tick);
-    };
-    frame = requestAnimationFrame(tick);
-    return () => cancelAnimationFrame(frame);
-  }, [target, seen, reduce]);
-
   // No honest number (the API cannot give one): the counter is left out, never replaced by a made-up figure.
   if (target === null) return <div ref={ref} aria-hidden className="h-px" />;
 
   return (
     <div ref={ref} className="text-center">
-      <p className="text-[56px] font-extrabold leading-none tracking-[-0.04em] text-white tabular-nums sm:text-[80px]" aria-label={`${formatCount(target)} people reached so far across every channel`}>
-        <span aria-hidden>{formatCount(seen ? (shown ?? target) : 0)}</span>
+      <p className="relative inline-block text-[56px] font-extrabold leading-none tracking-[-0.04em] text-white sm:text-[80px]" aria-label={`${formatCount(target)} people reached so far across every channel`}>
+        <span aria-hidden className="pointer-events-none absolute -inset-x-8 -inset-y-4 -z-10 rounded-full bg-[radial-gradient(closest-side,rgba(242,13,69,.35),transparent)] blur-2xl" />
+        <RollingNumber value={target} run={seen} instant={!!reduce} />
       </p>
       <p className="mt-3 text-[13px] font-medium tracking-[.02em] text-white/50 sm:text-sm">People reached so far · across every channel</p>
     </div>
