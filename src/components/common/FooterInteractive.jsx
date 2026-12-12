@@ -20,7 +20,7 @@ export function FooterLink({ href, children }) {
 export function FooterBrand() {
   return (
     <Link href="/" aria-label="OrmiTech IT home" className={`inline-flex w-fit rounded-xl ${ring}`}>
-      <Image src="/images/ormitech-logo-dark.webp" alt="OrmiTech IT" width={480} height={135} className="h-14 w-auto object-contain" />
+      <Image src="/images/ormitech-logo-dark.webp" alt="OrmiTech IT" width={1897} height={272} className="h-8 w-auto object-contain" />
     </Link>
   );
 }
