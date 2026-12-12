@@ -7,7 +7,7 @@ export default function HomeWordmark() {
       <div className="pointer-events-none absolute inset-x-0 top-1/2 h-[70%] -translate-y-1/2 bg-[radial-gradient(closest-side,rgba(242,13,69,.22),transparent)] blur-2xl motion-safe:animate-beam" />
       <div className="relative mx-auto aspect-[1897/272] w-full max-w-[1180px]">
         {/* base: letters in a faint white */}
-        <div className="absolute inset-0 bg-white/[.30]" style={mask} />
+        <div className="absolute inset-0 bg-white/[.62]" style={mask} />
         {/* soft light edge on the letters */}
         <div className="absolute inset-0 bg-[linear-gradient(180deg,rgba(255,255,255,.28),rgba(255,255,255,0)_55%)]" style={mask} />
         {/* the red glow that travels along the word */}
