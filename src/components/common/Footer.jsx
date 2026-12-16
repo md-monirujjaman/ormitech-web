@@ -4,7 +4,7 @@ import FooterWordmark from "@/components/common/FooterWordmark";
 import HomeWordmark from "@/components/common/HomeWordmark";
 import NewsletterForm from "@/components/common/NewsletterForm";
 import { FooterBrand, FooterLink, FooterSocials } from "@/components/common/FooterInteractive";
-import { business, tradeLicenseLine } from "@/data/business";
+import { tradeLicenseLine } from "@/data/business";
 import { appLinks, authLinks, socialProfiles } from "@/data/site";
 import { interTight } from "@/styles/fonts";
 
@@ -101,9 +101,6 @@ export default function Footer({ bigWordmark = true }) {
             <CookieSettingsButton className={linkClass} />
           </nav>
         </div>
-        <p className="mt-5 text-center text-[12.5px] leading-relaxed text-[#8B8B95] sm:text-right">
-          {tradeLicenseLine} · {business.address}
-        </p>
       </div>
     </footer>
   );

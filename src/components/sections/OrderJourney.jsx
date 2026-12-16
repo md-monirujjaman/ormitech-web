@@ -176,8 +176,10 @@ function ScaledChat({ visible, typing }) {
 
 const Phone = memo(function Phone({ videoRef, onEnded, onError, onTime, chatOn, visible, typing, still }) {
   return (
-    <div style={{ height: "min(660px, 76vh, calc((84vw - 18px) * 1.609 + 18px))" }} className="relative inline-flex rounded-[2.8rem] bg-[#0B0D12] p-[9px] shadow-[0_40px_90px_-20px_rgba(0,0,0,.55)] ring-1 ring-white/20">
-      <div className="relative h-full overflow-hidden rounded-[2.2rem] bg-white" style={{ aspectRatio: `${VIDEO.w} / ${VIDEO.h}` }}>
+    // Size is spelled out in both directions (height, and width from the video's ratio) instead of leaving the width to `aspect-ratio` inside a flex
+    // box: some browsers resolve that wrongly and stretch the frame into a tablet shape.
+    <div style={{ "--ph": "min(660px, 76vh, calc((84vw - 18px) * 1.609 + 18px))", height: "var(--ph)", width: `calc((var(--ph) - 18px) * ${VIDEO.w / VIDEO.h} + 18px)` }} className="relative box-border shrink-0 rounded-[2.8rem] bg-[#0B0D12] p-[9px] shadow-[0_40px_90px_-20px_rgba(0,0,0,.55)] ring-1 ring-white/20">
+      <div className="relative h-full w-full overflow-hidden rounded-[2.2rem] bg-white">
         <img src={VIDEO.poster} alt="" aria-hidden draggable="false" className="absolute inset-0 h-full w-full object-cover" />
         {!still && (
           <video

@@ -151,7 +151,24 @@ function HandoverPicture() {
 }
 
 function LeadsPicture() {
-  return <Shot src="/images/why/leads.webp" alt="A conversation becomes a lead, moves through qualified and ends as an order" />;
+  // Each avatar slot in the picture gets the channel the customer came from.
+  const slots = [
+    ["Facebook", 125, 173, 50],
+    ["Instagram", 670, 233, 46],
+    ["WhatsApp", 187, 510, 46],
+    ["Facebook", 187, 622, 46],
+    ["Instagram", 187, 733, 46],
+    ["WhatsApp", 621, 510, 46],
+    ["Website", 621, 626, 46],
+    ["Facebook", 1072, 521, 46]
+  ];
+  return (
+    <Shot src="/images/why/leads.webp" alt="A conversation becomes a lead, moves through qualified and ends as an order">
+      {slots.map(([name, cx, cy, size]) => (
+        <span key={`${name}-${cx}-${cy}`} style={slot(cx, cy, size)} className="absolute flex aspect-square items-center justify-center"><ChannelLogo name={name} className="h-full w-full" /></span>
+      ))}
+    </Shot>
+  );
 }
 
 // Each picture sits on a glowing stage with small floating badges around it.
