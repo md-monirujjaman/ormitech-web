@@ -19,6 +19,7 @@ const CSP_REPORT_ONLY = [
   "font-src 'self'",
   "img-src 'self' https: data:",
   "connect-src 'self' https://api.ormitechit.com https://www.google-analytics.com https://www.googletagmanager.com https://region1.google-analytics.com",
+  "frame-src https://www.google.com https://maps.google.com",
   "frame-ancestors 'none'",
   "base-uri 'self'",
   "form-action 'self'",

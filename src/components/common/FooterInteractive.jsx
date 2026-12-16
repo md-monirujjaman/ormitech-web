@@ -41,7 +41,8 @@ export function FooterSocials({ profiles }) {
             aria-label={`OrmiTech on ${name}`}
             className={`flex h-9 w-9 items-center justify-center rounded-[10px] border border-white/10 bg-gradient-to-b from-white/[.06] to-white/[.02] text-[#E4E4E7] shadow-[inset_0_1px_0_rgba(255,255,255,.08),0_4px_12px_-4px_rgba(0,0,0,.5)] transition duration-200 hover:-translate-y-0.5 hover:border-[#E11D48]/65 hover:from-[#E11D48]/25 hover:to-[#9E1F38]/15 hover:text-white hover:shadow-[inset_0_1px_0_rgba(255,255,255,.14),0_8px_20px_-6px_rgba(225,29,72,.45)] focus-visible:-translate-y-0.5 focus-visible:border-[#E11D48]/65 focus-visible:text-white motion-reduce:transition-none motion-reduce:hover:translate-y-0 ${ring}`}
           >
-            <span className="flex h-6 w-6 items-center justify-center rounded-md bg-white">
+            {/* Inline colour on purpose: dark pages re-map the `bg-white` utility, which turned this chip dark and made the black X mark vanish. */}
+            <span className="flex h-6 w-6 items-center justify-center rounded-md" style={{ backgroundColor: "#fff" }}>
               {(() => { const Brand = BRANDS[name]; return <Brand aria-hidden variant="default" className="h-4 w-4" />; })()}
             </span>
           </a>

@@ -6,6 +6,7 @@ import ChatWidgetLoader from "@/components/consent/ChatWidgetLoader";
 import MarketingOnly from "@/components/common/MarketingOnly";
 import AnnouncementPopup from "@/components/common/AnnouncementPopup";
 import SmoothScroll from "@/components/common/SmoothScroll";
+import PageTransition from "@/components/common/PageTransition";
 import OrganizationJsonLd from "@/components/ui/OrganizationJsonLd";
 
 export const metadata = {
@@ -42,6 +43,7 @@ export default function RootLayout({ children }) {
       <body>
         <ConsentProvider>
           <SmoothScroll />
+          <PageTransition />
           {children}
           <OrganizationJsonLd />
           <GoogleAnalytics />

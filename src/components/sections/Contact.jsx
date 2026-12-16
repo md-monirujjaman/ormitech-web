@@ -30,7 +30,7 @@ const contactDetails = [
   { icon: Clock3, label: "Working hours", lines: [{ text: "Open 24/7" }, { text: "Open 24 hours, 7 days a week" }] }
 ];
 
-const officeMapEmbedSrc = "https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3677.7!2d89.5535809!3d22.8162085!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0xa8290600728005f3%3A0x44a5737122908db!2sOrmiTechIT!5e0!3m2!1sen!2sbd!4v1";
+const officeMapEmbedSrc = "https://maps.google.com/maps?q=22.8162085,89.5535809&z=17&hl=en&output=embed";
 const officeMapLink = "https://www.google.com/maps/place/OrmiTechIT/@22.8162085,89.5535809,17z/data=!3m1!4b1!4m6!3m5!1s0xa8290600728005f3:0x44a5737122908db!8m2!3d22.8162085!4d89.5535809";
 
 const rise = { hidden: { opacity: 0, y: 22 }, show: { opacity: 1, y: 0, transition: { duration: 0.6, ease } } };
@@ -59,7 +59,6 @@ export default function Contact({ headingLevel: Heading = "h2" }) {
   const [topic, setTopic] = useState("");
   const [subject, setSubject] = useState("");
   const [isSubmitting, setIsSubmitting] = useState(false);
-  const [mapLoaded, setMapLoaded] = useState(false);
   const messageRef = useRef(null);
   const sectionRef = useRef(null);
 
@@ -242,18 +241,7 @@ export default function Contact({ headingLevel: Heading = "h2" }) {
 
           {/* The map spans the same width as the page content and the footer. */}
           <motion.div initial={{ opacity: 0, y: 30 }} whileInView={{ opacity: 1, y: 0 }} viewport={view} transition={{ duration: 0.75, ease }} className="relative mt-14 overflow-hidden rounded-[28px] border border-white bg-[#edf1f5] shadow-[0_40px_80px_-44px_rgba(13,27,61,.5)] ring-1 ring-slate-100 lg:mt-20">
-            {mapLoaded ? (
-              <iframe title="OrmiTech IT office location" src={officeMapEmbedSrc} className="block h-[380px] w-full border-0 sm:h-[460px] lg:h-[520px]" loading="lazy" allowFullScreen referrerPolicy="strict-origin-when-cross-origin" />
-            ) : (
-              <div className="flex h-[380px] w-full flex-col items-center justify-center gap-3 bg-[#edf1f7] px-6 text-center sm:h-[460px] lg:h-[520px]">
-                <p className="max-w-md text-[14px] leading-6 text-slate-600">
-                  The map is provided by Google Maps. Loading it connects your browser to Google, which may set its own cookies.
-                </p>
-                <button type="button" onClick={() => setMapLoaded(true)} className="inline-flex min-h-[44px] items-center rounded-full bg-[#0B0D12] px-5 text-[13px] font-semibold text-white transition-colors hover:bg-brand focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-brand/30">
-                  Load Google Map
-                </button>
-              </div>
-            )}
+            <iframe title="OrmiTech IT office location" src={officeMapEmbedSrc} className="block h-[380px] w-full border-0 sm:h-[460px] lg:h-[520px]" loading="lazy" allowFullScreen referrerPolicy="no-referrer-when-downgrade" />
             <div className="pointer-events-none absolute inset-x-4 bottom-4 flex flex-col gap-3 sm:inset-x-6 sm:bottom-6 sm:flex-row sm:items-end sm:justify-between">
               <div className="pointer-events-auto flex max-w-sm items-center gap-3.5 rounded-2xl bg-white/95 p-4 shadow-[0_24px_50px_-24px_rgba(13,27,61,.55)] backdrop-blur">
                 <span className="relative flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-brand text-white shadow-[0_12px_24px_-10px_rgba(242,13,69,.8)]">
