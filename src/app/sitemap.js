@@ -29,6 +29,9 @@ const staticRoutes = [
   "/faq",
   "/privacy",
   "/terms",
+  "/about",
+  "/refund-policy",
+  "/delivery-policy",
   "/data-deletion",
   "/whatsapp"
 ];

@@ -4,18 +4,21 @@ import FooterWordmark from "@/components/common/FooterWordmark";
 import HomeWordmark from "@/components/common/HomeWordmark";
 import NewsletterForm from "@/components/common/NewsletterForm";
 import { FooterBrand, FooterLink, FooterSocials } from "@/components/common/FooterInteractive";
+import { business, tradeLicenseLine } from "@/data/business";
 import { appLinks, authLinks, socialProfiles } from "@/data/site";
 import { interTight } from "@/styles/fonts";
 
 const columns = [
   ["Product", [["Overview", "/product"], ["AI Chatbot", "/features/ai-chatbot"], ["How It Works", "/how-it-works"], ["Pricing Plans", "/pricing"]]],
   ["Solutions", [["WhatsApp AI Bot", "/solutions/whatsapp-ai-chatbot"], ["WhatsApp Integration", "/whatsapp"], ["Facebook Automation", "/solutions/facebook-messenger-automation"], ["Instagram DM Flows", "/solutions/instagram-dm-automation"], ["Ecommerce Chatbot", "/solutions/ecommerce-chatbot"]]],
-  ["Resources", [["Documentation", appLinks.docs], ["Blog & Guides", "/blog"], ["Help & FAQ", "/faq"], ["Client Login", authLinks.login]]]
+  ["Resources", [["Documentation", appLinks.docs], ["Blog & Guides", "/blog"], ["Help & FAQ", "/faq"], ["About Us", "/about"], ["Client Login", authLinks.login]]]
 ];
 
 const legal = [
   ["Privacy Policy", "/privacy"],
   ["Terms & Conditions", "/terms"],
+  ["Return & Refund", "/refund-policy"],
+  ["Delivery Policy", "/delivery-policy"],
   ["Data Deletion", "/data-deletion"],
   // There is no separate cookie page: cookies are covered in the "Cookies" section of the privacy policy.
   ["Cookie Policy", "/privacy#cookies"]
@@ -74,10 +77,10 @@ export default function Footer({ bigWordmark = true }) {
                   <svg aria-hidden focusable="false" className="h-4 w-4 shrink-0 text-[#F43F5E]" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round"><rect x="2" y="4" width="20" height="16" rx="3" /><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7" /></svg>
                   <span>support@ormitechit.com</span>
                 </a>
-                <Link href="/contact" className={`inline-flex items-center gap-2.5 ${linkClass}`}>
-                  <svg aria-hidden focusable="false" className="h-4 w-4 shrink-0 text-[#F43F5E]" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z" /></svg>
-                  <span>Contact Support</span>
-                </Link>
+                <p className="inline-flex items-start gap-2.5 text-[13px] leading-snug text-[#A1A1AA]">
+                  <svg aria-hidden focusable="false" className="mt-px h-4 w-4 shrink-0 text-[#F43F5E]" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" /><path d="M14 2v6h6M9 13h6M9 17h6" /></svg>
+                  <span>{tradeLicenseLine}</span>
+                </p>
               </div>
               <div className="flex flex-col gap-3 pt-2">
                 <span className="text-[11px] font-semibold uppercase tracking-[0.14em] text-[#8B8B95]">Follow Us</span>
@@ -98,6 +101,9 @@ export default function Footer({ bigWordmark = true }) {
             <CookieSettingsButton className={linkClass} />
           </nav>
         </div>
+        <p className="mt-5 text-center text-[12.5px] leading-relaxed text-[#8B8B95] sm:text-right">
+          {tradeLicenseLine} · {business.address}
+        </p>
       </div>
     </footer>
   );

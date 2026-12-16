@@ -45,3 +45,19 @@ test("deletion does not claim user accounts are permanently deleted", () => {
     assert.match(body, /closed and anonymised/i, doc.title);
   }
 });
+
+test("the refund and delivery policies state concrete terms and no owner placeholders", async () => {
+  const { refundDocument, deliveryDocument } = await import("./legalPolicies.js");
+  const refund = text(refundDocument);
+  assert.match(refund, /7 days/);
+  assert.match(refund, /7 to 10 business days/);
+  assert.match(text(deliveryDocument), /24 hours/);
+  for (const doc of [refundDocument, deliveryDocument]) assert.doesNotMatch(text(doc), /\[\[/, doc.title);
+});
+
+test("the registered business details are the ones on the trade licence", async () => {
+  const { business, tradeLicenseLine } = await import("./business.js");
+  assert.equal(business.tradeLicenseNo, "19/737");
+  assert.match(business.address, /Khulna 9100/);
+  assert.match(tradeLicenseLine, /19\/737/);
+});
