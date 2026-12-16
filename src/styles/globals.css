@@ -94,3 +94,13 @@ body:has(.dark-flag) :is([class*="from-[#FFF"], [class*="from-[#FFE"], [class*="
 body:has(.dark-flag) :is([class*="via-[#FFF"], [class*="via-[#F4F"], [class*="via-[#F7F"]) { --tw-gradient-stops: var(--tw-gradient-from), #0A0D13 var(--tw-gradient-via-position), var(--tw-gradient-to); }
 body:has(.dark-flag) :is([class*="to-[#FFF"], [class*="to-[#FFE"], [class*="to-[#F4F"], [class*="to-[#F7F"], .to-slate-100) { --tw-gradient-to: #0A0D13 var(--tw-gradient-to-position); }
 body:has(.dark-flag) :is([class*="bg-[#FFF"], [class*="bg-[#F4F"], [class*="bg-[#F7F"]) { background-color: #0A0D13; }
+
+
+/* First-visit intro video (src/components/common/IntroVideo.jsx). The head script sets data-intro on <html> when the intro is going to play; the page
+   behind it stays hidden and still so it does not flash before the overlay is up. The animations are a safety net: if the intro never starts or
+   fails, the page shows and scrolls again by itself after 12s. */
+html[data-intro] { overflow: hidden; animation: intro-unlock 0s linear 12s forwards; }
+html[data-intro] body { visibility: hidden; animation: intro-show 0s linear 12s forwards; }
+@keyframes intro-unlock { to { overflow: visible; } }
+@keyframes intro-show { to { visibility: visible; } }
+html.intro-locked { overflow: hidden; overscroll-behavior: none; }

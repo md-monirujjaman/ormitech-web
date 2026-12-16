@@ -7,6 +7,8 @@ import MarketingOnly from "@/components/common/MarketingOnly";
 import AnnouncementPopup from "@/components/common/AnnouncementPopup";
 import SmoothScroll from "@/components/common/SmoothScroll";
 import PageTransition from "@/components/common/PageTransition";
+import IntroVideo from "@/components/common/IntroVideo";
+import { INTRO_BOOT_SCRIPT } from "@/lib/introVideo.mjs";
 import OrganizationJsonLd from "@/components/ui/OrganizationJsonLd";
 
 export const metadata = {
@@ -39,11 +41,16 @@ export const metadata = {
 
 export default function RootLayout({ children }) {
   return (
-    <html lang="en">
+    <html lang="en" suppressHydrationWarning>
+      <head>
+        {/* Marks the page as "intro about to play" before first paint, so the home page does not flash behind the intro video. */}
+        <script dangerouslySetInnerHTML={{ __html: INTRO_BOOT_SCRIPT }} />
+      </head>
       <body>
         <ConsentProvider>
           <SmoothScroll />
           <PageTransition />
+          <IntroVideo />
           {children}
           <OrganizationJsonLd />
           <GoogleAnalytics />
