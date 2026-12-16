@@ -214,7 +214,7 @@ export default function PricingPlans() {
   const { hero, includedInAll } = getPricingConfig();
   const { billing, plans, enterprisePlan } = usePricing();
   const [period, setPeriod] = useState(billing.periods[0].id);
-  const [currency, setCurrency] = useState(billing.currencies[0].id);
+  const [currency, setCurrency] = useState((billing.currencies.find(item => item.id === "bdt") ?? billing.currencies[0]).id);
   // The Free plan has no annual billing, so it is not offered while Annual is selected.
   const cardPlans = plans.filter(plan => plan.id !== enterprisePlan.id);
   const visiblePlans = period === "annual" ? cardPlans.filter(plan => plan.monthlyPrice !== 0) : cardPlans;

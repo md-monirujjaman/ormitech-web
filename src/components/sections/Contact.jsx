@@ -4,6 +4,7 @@ import { useEffect, useRef, useState } from "react";
 import { AnimatePresence, MotionConfig, motion, useScroll, useTransform } from "framer-motion";
 import { ArrowUpRight, CheckCircle2, Clock3, Loader2, Mail, MapPin, Phone, Send, UserRound } from "lucide-react";
 import { ease } from "@/components/ui/Reveal";
+import { business, tradeLicenseLine } from "@/data/business";
 import { interTight } from "@/styles/fonts";
 
 // Enquiry types that other pages can link to with /contact?topic=…
@@ -15,7 +16,7 @@ const TOPICS = {
 const SUBJECTS = ["General enquiry", "Product demo", "Enterprise enquiry", "Support"];
 
 const contactDetails = [
-  { icon: MapPin, label: "Our office", lines: [{ text: "Khulna Sadar, Khulna 9100, Bangladesh" }] },
+  { icon: MapPin, label: "Our office", lines: [{ text: business.address }, { text: tradeLicenseLine }] },
   { icon: Mail, label: "Email us", lines: [{ text: "contact@ormitechit.com", href: "mailto:contact@ormitechit.com" }, { text: "support@ormitechit.com", href: "mailto:support@ormitechit.com" }] },
   {
     icon: Phone,
@@ -261,7 +262,7 @@ export default function Contact({ headingLevel: Heading = "h2" }) {
                 </span>
                 <span className="leading-tight">
                   <span className="block text-[14px] font-semibold text-[#0B0D12]">OrmiTech IT office</span>
-                  <span className="mt-0.5 block text-[12.5px] text-slate-500">Khulna Sadar, Khulna 9100, Bangladesh</span>
+                  <span className="mt-0.5 block text-[12.5px] text-slate-500">{business.address}</span>
                 </span>
               </div>
               <a href={officeMapLink} target="_blank" rel="noopener noreferrer" className="pointer-events-auto group inline-flex w-fit items-center gap-1.5 rounded-full bg-[#0B0D12] px-4 py-2.5 text-[12.5px] font-semibold text-white shadow-[0_16px_30px_-16px_rgba(13,27,61,.8)] transition-[transform,background-color] duration-300 hover:-translate-y-0.5 hover:bg-brand focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-brand/30">
