@@ -301,36 +301,6 @@ export const whatsappDocument = {
   ]
 };
 
-export const aboutDocument = {
-  slug: "/about",
-  eyebrow: "Company",
-  title: "About OrmiTech IT",
-  description: "OrmiTech IT is a Bangladeshi software company, registered in Khulna, building one AI-assisted inbox for WhatsApp, Messenger, Instagram and website chat.",
-  updated,
-  updatedISO,
-  intro: "OrmiTech IT is a software company based in Khulna, Bangladesh. We build OrmiTech, a platform that brings a business's WhatsApp, Facebook Messenger, Instagram and website chats into one shared inbox, with optional AI replies and a human handover.",
-  sections: [
-    section("story", "Our story",
-      p("We started on 9 September 2026 with a simple observation: Bangladeshi businesses sell through chat, and customers expect an answer in minutes. Owners were juggling several apps, missing messages at night and retyping the same answers about price, stock and delivery."),
-      p("So we built one place for those conversations. A team answers from a shared inbox, an AI assistant can handle the repeated questions using the business's own products and policies, and a person can step in at any time. We built it for how local businesses actually sell: orders taken in chat, cash on delivery, and Bangla and English in the same thread.")
-    ),
-    section("what", "What we do",
-      ul(
-        "One inbox for WhatsApp, Messenger, Instagram and website chat.",
-        "AI replies grounded in the business's own catalogue and instructions, with human handover.",
-        "Orders, leads, customers and delivery tracking in the same workspace.",
-        "Plans priced in Bangladeshi taka, with credits for AI use that a business tops up when it needs to."
-      )
-    ),
-    section("company", "Company details",
-      p("Business name: OrmiTech IT. Trade licence no. 19/737, issued by Khulna City Corporation (valid until 30 June 2027)."),
-      p("Office: 5, National Boys Government Primary School Road, Dal Mill, K.D.A Avenue, Khulna 9100, Bangladesh."),
-      p("Email: contact@ormitechit.com · Support: support@ormitechit.com · Phone: +880 1407752887, +880 1814634028, +880 1568842688."),
-      link("/contact", "Contact us")
-    )
-  ]
-};
-
 export const refundDocument = {
   slug: "/refund-policy",
   eyebrow: "Legal · Refunds",
