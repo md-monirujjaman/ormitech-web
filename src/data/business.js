@@ -12,4 +12,4 @@ export const business = {
   phones: ["+880 1407752887", "+880 1814634028", "+880 1568842688"]
 };
 
-export const tradeLicenseLine = `Trade Licence No. ${business.tradeLicenseNo} · ${business.tradeLicenseAuthority}`;
+export const tradeLicenseLine = `KCC ${business.tradeLicenseNo}`;
