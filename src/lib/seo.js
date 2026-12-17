@@ -4,11 +4,11 @@ import { siteUrl } from "@/data/site";
 export const defaultOgImage = { url: "/opengraph-image", width: 1200, height: 630, alt: "OrmiTech: AI customer communication platform" };
 
 // Builds page metadata with a self-referencing canonical, Open Graph and Twitter card in one place.
-// `path` is the page path ("/pricing"). `absoluteTitle` skips the "| OrmiTech" title template.
+// `path` is the page path ("/pricing"). `absoluteTitle` skips the "| OrmiTech IT" title template.
 // Articles also pass `canonical` (an address elsewhere, when the article first appeared there), `keywords`,
 // `modifiedTime`, `authors`, `section` and `tags`.
 export function buildMetadata({ title, description, path, absoluteTitle = false, ogTitle, image = defaultOgImage, type = "website", noindex = false, languages, publishedTime, modifiedTime, canonical, keywords, authors, section, tags }) {
-  const socialTitle = ogTitle || (absoluteTitle ? title : `${title} | OrmiTech`);
+  const socialTitle = ogTitle || (absoluteTitle ? title : `${title} | OrmiTech IT`);
   return {
     title: absoluteTitle ? { absolute: title } : title,
     description,
@@ -20,7 +20,7 @@ export function buildMetadata({ title, description, path, absoluteTitle = false,
       title: socialTitle,
       description,
       url: path,
-      siteName: "OrmiTech",
+      siteName: "OrmiTech IT",
       type,
       images: [image],
       ...(publishedTime ? { publishedTime } : {}),

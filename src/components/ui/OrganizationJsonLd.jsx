@@ -1,6 +1,7 @@
 import { siteUrl, socialProfiles } from "@/data/site";
 
-// Site-wide Organization + WebSite structured data, rendered once in the root layout.
+// Site-wide Organization + WebSite structured data, rendered once in the <head> of the root layout.
+// The WebSite `name` is what Google Search can show as the site name, so it is "OrmiTech IT" (no ".com").
 export default function OrganizationJsonLd() {
   const data = {
     "@context": "https://schema.org",
@@ -8,8 +9,8 @@ export default function OrganizationJsonLd() {
       {
         "@type": "Organization",
         "@id": `${siteUrl}/#organization`,
-        name: "OrmiTech",
-        alternateName: "OrmiTech IT",
+        name: "OrmiTech IT",
+        alternateName: ["OrmiTech", "OrmiTech IT"],
         url: `${siteUrl}/`,
         logo: {
           "@type": "ImageObject",
@@ -21,8 +22,8 @@ export default function OrganizationJsonLd() {
         "@type": "WebSite",
         "@id": `${siteUrl}/#website`,
         url: `${siteUrl}/`,
-        name: "OrmiTech",
-        alternateName: "OrmiTech IT",
+        name: "OrmiTech IT",
+        alternateName: ["OrmiTech", "OrmiTech IT"],
         publisher: { "@id": `${siteUrl}/#organization` }
       },
       {

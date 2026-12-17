@@ -14,15 +14,15 @@ import OrganizationJsonLd from "@/components/ui/OrganizationJsonLd";
 export const metadata = {
   metadataBase: new URL(process.env.NEXT_PUBLIC_SITE_URL || "https://www.ormitechit.com"),
   title: {
-    default: "OrmiTech — AI-Powered Customer Communication",
-    template: "%s | OrmiTech"
+    default: "OrmiTech IT — AI-Powered Customer Communication",
+    template: "%s | OrmiTech IT"
   },
   description: "One workspace for customer conversations across Facebook, Instagram, WhatsApp and your website — powered by AI and backed by your team.",
   openGraph: {
     title: "OrmiTech — Every conversation. One powerful workspace.",
     description: "Unify conversations, automate with AI and hand over to humans when it matters.",
     url: process.env.NEXT_PUBLIC_SITE_URL || "https://www.ormitechit.com",
-    siteName: "OrmiTech",
+    siteName: "OrmiTech IT",
     type: "website",
     images: [{ url: "/images/ormitech-dashboard.webp", width: 1483, height: 1061, alt: "OrmiTech unified inbox showing customer conversations across channels" }]
   },
@@ -30,12 +30,14 @@ export const metadata = {
   robots: { index: true, follow: true },
   icons: {
     icon: [
-      { url: "/icons/icon1.png", type: "image/png", sizes: "96x96" }
+      { url: "/icons/icon-48x48.png", type: "image/png", sizes: "48x48" },
+      { url: "/icons/icon1.png", type: "image/png", sizes: "96x96" },
+      { url: "/icons/web-app-manifest-192x192.png", type: "image/png", sizes: "192x192" }
     ],
     apple: [{ url: "/icons/apple-icon.png" }]
   },
   appleWebApp: {
-    title: "OrmiTech"
+    title: "OrmiTech IT"
   }
 };
 
@@ -45,6 +47,7 @@ export default function RootLayout({ children }) {
       <head>
         {/* Marks the page as "intro about to play" before first paint, so the home page does not flash behind the intro video. */}
         <script dangerouslySetInnerHTML={{ __html: INTRO_BOOT_SCRIPT }} />
+        <OrganizationJsonLd />
       </head>
       <body>
         <ConsentProvider>
@@ -52,7 +55,6 @@ export default function RootLayout({ children }) {
           <PageTransition />
           <IntroVideo />
           {children}
-          <OrganizationJsonLd />
           <GoogleAnalytics />
           <MarketingOnly>
             <AnnouncementPopup />
