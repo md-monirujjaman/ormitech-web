@@ -31,9 +31,9 @@ const marks = {
 };
 
 function Mark({ logo }) {
-  if (logo.url) return <img src={logo.url} alt="" loading="lazy" draggable="false" className="h-12 w-auto max-w-[9rem] shrink-0 select-none object-contain [-webkit-user-drag:none]" />;
+  if (logo.url) return <img src={logo.url} alt="" loading="lazy" draggable="false" className="h-full w-full select-none object-cover [-webkit-user-drag:none]" />;
   return (
-    <svg viewBox="0 0 48 48" role="img" aria-label="" className="h-12 w-12 shrink-0 select-none [-webkit-user-drag:none]" draggable="false">
+    <svg viewBox="0 0 48 48" role="img" aria-label="" className="h-full w-full select-none p-3.5 [-webkit-user-drag:none]" draggable="false">
       <g className="pointer-events-none">{marks[logo.id]}</g>
     </svg>
   );
@@ -45,14 +45,14 @@ function Row({ logos, reverse, duration }) {
     <div className="flex overflow-hidden py-2 [mask-image:linear-gradient(to_right,transparent,#000_8%,#000_92%,transparent)]">
       {[0, 1].map(copy => (
         <ul key={copy} aria-hidden="true" className={`flex shrink-0 items-center gap-5 pr-5 motion-safe:animate-marquee motion-reduce:animate-none ${reverse ? "[animation-direction:reverse]" : ""}`} style={{ animationDuration: duration }}>
-          {Array.from({ length: Math.max(2, Math.ceil(10 / Math.max(1, logos.length))) }, () => logos).flat().map((logo, i) => <li key={`${copy}-${i}`} className="rounded-2xl bg-white px-4 py-2.5 shadow-[0_12px_30px_-16px_rgba(242,13,69,.45)]"><Mark logo={logo} /></li>)}
+          {Array.from({ length: Math.max(2, Math.ceil(10 / Math.max(1, logos.length))) }, () => logos).flat().map((logo, i) => <li key={`${copy}-${i}`} className="h-[4.5rem] w-[4.5rem] shrink-0 overflow-hidden rounded-full bg-white shadow-[0_12px_30px_-16px_rgba(242,13,69,.45)] sm:h-20 sm:w-20"><Mark logo={logo} /></li>)}
         </ul>
       ))}
     </div>
   );
 }
 
-// Two rows of customer logo marks drifting right to left. Not selectable, not draggable. Each mark is in one row only.
+// Two rows of round customer logos drifting right to left. Not selectable, not draggable. Each mark is in one row only.
 export default async function TrustedBy() {
   const uploaded = await getSiteLogos();
   const list = uploaded.length > 0 ? uploaded : trustedLogos;
