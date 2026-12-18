@@ -10,6 +10,10 @@ import PageTransition from "@/components/common/PageTransition";
 import IntroVideo from "@/components/common/IntroVideo";
 import { INTRO_BOOT_SCRIPT } from "@/lib/introVideo.mjs";
 import OrganizationJsonLd from "@/components/ui/OrganizationJsonLd";
+import { apiUrl } from "@/data/site";
+
+// Public widget key (embedded in the page by design). Override per environment, e.g. staging.
+const chatWidgetId = process.env.NEXT_PUBLIC_CHAT_WIDGET_ID || "wk_qtW3TW8WoEijkWotWme6alyH";
 
 export const metadata = {
   metadataBase: new URL(process.env.NEXT_PUBLIC_SITE_URL || "https://www.ormitechit.com"),
@@ -58,7 +62,7 @@ export default function RootLayout({ children }) {
           <GoogleAnalytics />
           <MarketingOnly>
             <AnnouncementPopup />
-            <ChatWidgetLoader src="https://api.ormitechit.com/api/v1/public/chat/widget.js" widgetId="wk_qtW3TW8WoEijkWotWme6alyH" />
+            <ChatWidgetLoader src={`${apiUrl}/api/v1/public/chat/widget.js`} widgetId={chatWidgetId} />
           </MarketingOnly>
           <CookieBanner />
         </ConsentProvider>
