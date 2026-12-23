@@ -8,6 +8,7 @@ import { humanHandoverPage } from "@/data/featurePages";
 import { interTight } from "@/styles/fonts";
 import { buildMetadata } from "@/lib/seo";
 import JsonLd from "@/components/seo/JsonLd";
+import RelatedGuides from "@/components/seo/RelatedGuides";
 import { crumbsByPath } from "@/data/crumbs";
 import { breadcrumbSchema, webPageSchema } from "@/lib/seo";
 
@@ -22,6 +23,7 @@ export default function HumanHandoverPage() {
         <MotionProvider>
           <ScrollProgress />
           <HumanHandoverContent />
+          <RelatedGuides slugs={["human-handover-ai-chatbot"]} />
           <SimpleCTA
             title="Give your team the context they need."
             text="Set up OrmiTech so the right conversations reach the right person, with nothing lost in the handoff."

@@ -21,7 +21,7 @@ const ui = {
 
 // Shared layout for the channel and market landing pages. Each page supplies its own copy, so only the
 // structure is shared. `crumbs` drive both the visible breadcrumb and the BreadcrumbList schema.
-export default function SolutionPage({ page, crumbs, language = "en" }) {
+export default function SolutionPage({ page, crumbs, language = "en", children }) {
   const t = ui[language];
   const { hero, answer, steps, stepsTitle, benefits, benefitsTitle, useCases, useCasesTitle, faq, related, meta, path } = page;
   const wrap = language === "bn" ? "bn" : undefined;
@@ -100,6 +100,8 @@ export default function SolutionPage({ page, crumbs, language = "en" }) {
           </div>
 
           <RelatedLinks paths={related} title={t.relatedTitle} eyebrow={language === "bn" ? "সম্পর্কিত" : "Related"} lang={wrap} />
+
+          {children}
 
           <SimpleCTA title={t.ctaTitle} text={t.ctaText} primaryLabel={t.cta} primaryHref={authLinks.register} secondaryLabel={t.pricing} secondaryHref="/pricing" />
         </MotionProvider>

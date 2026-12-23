@@ -55,7 +55,13 @@ const nextConfig = {
       { source: "/login", destination: `${appUrl}/login`, permanent: true },
       { source: "/signup", destination: `${appUrl}/register`, permanent: true },
       { source: "/register", destination: `${appUrl}/register`, permanent: true },
-      { source: "/forgot-password", destination: `${appUrl}/forgot-password`, permanent: true }
+      { source: "/forgot-password", destination: `${appUrl}/forgot-password`, permanent: true },
+      // Old addresses Search Console still asks for. 301, not the 308 that `permanent` sends.
+      { source: "/blog/ai-handover-to-human-support", destination: "/blog/human-handover-ai-chatbot", statusCode: 301 },
+      { source: "/blog/whatsapp-business-api-bangladesh-guide", destination: "/blog/whatsapp-business-api-vs-app", statusCode: 301 },
+      { source: "/lead-order-management", destination: "/product/lead-order-management", statusCode: 301 },
+      { source: "/product/whatsapp-business-api", destination: "/solutions/whatsapp-ai-chatbot", statusCode: 301 },
+      { source: "/product/whatsapp", destination: "/solutions/whatsapp-ai-chatbot", statusCode: 301 }
     ];
   }
 };

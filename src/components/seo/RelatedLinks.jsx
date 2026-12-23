@@ -8,8 +8,8 @@ import SectionHeading from "@/components/ui/SectionHeading";
 import { relatedLabels } from "@/data/solutions";
 
 // Descriptive internal links to related pages. Titles come from relatedLabels so anchor text stays consistent.
-export default function RelatedLinks({ paths, eyebrow = "Related", title = "Keep exploring", lang }) {
-  const items = paths.map(path => ({ path, ...relatedLabels[path] })).filter(item => item.title);
+export default function RelatedLinks({ paths = [], items: given, eyebrow = "Related", title = "Keep exploring", lang }) {
+  const items = given ?? paths.map(path => ({ path, ...relatedLabels[path] })).filter(item => item.title);
   return (
     <section aria-labelledby="related-title" lang={lang} className="py-16 lg:py-20">
       <div className="container-x">
