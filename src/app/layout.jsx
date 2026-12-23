@@ -31,7 +31,7 @@ export const metadata = {
     images: [{ url: "/images/ormitech-dashboard.webp", width: 1483, height: 1061, alt: "OrmiTech unified inbox showing customer conversations across channels" }]
   },
   twitter: { card: "summary_large_image", title: "OrmiTech: Every conversation. One powerful workspace.", images: ["/images/ormitech-dashboard.webp"] },
-  robots: { index: true, follow: true },
+  robots: { index: true, follow: true, "max-image-preview": "large" },
   icons: {
     icon: [
       { url: "/icons/icon-48x48.png", type: "image/png", sizes: "48x48" },

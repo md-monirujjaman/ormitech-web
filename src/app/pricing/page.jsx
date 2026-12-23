@@ -17,7 +17,8 @@ import { buildFaq } from "@/data/pricing";
 import { getLiveAddons } from "@/lib/liveAddons";
 import { getLivePricing } from "@/lib/livePricing";
 import { interTight } from "@/styles/fonts";
-import { buildMetadata } from "@/lib/seo";
+import { breadcrumbSchema, buildMetadata } from "@/lib/seo";
+import JsonLd from "@/components/seo/JsonLd";
 
 const title = "OrmiTech Pricing | Plans for Growing Businesses";
 const description =
@@ -63,6 +64,7 @@ export default async function PricingPage() {
       </main>
       <Footer />
       <FaqJsonLd items={faq.items} />
+      <JsonLd nodes={[breadcrumbSchema([{ name: "Home", path: "/" }, { name: "Pricing", path: "/pricing" }])]} />
     </>
   );
 }

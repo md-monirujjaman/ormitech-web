@@ -8,6 +8,7 @@ import { leadOrderPage } from "@/data/productPages";
 import { interTight } from "@/styles/fonts";
 import { buildMetadata } from "@/lib/seo";
 import JsonLd from "@/components/seo/JsonLd";
+import RelatedGuides from "@/components/seo/RelatedGuides";
 import { crumbsByPath } from "@/data/crumbs";
 import { breadcrumbSchema, webPageSchema } from "@/lib/seo";
 
@@ -22,6 +23,7 @@ export default function LeadOrderManagementPage() {
         <MotionProvider>
           <ScrollProgress />
           <LeadOrderManagementContent />
+          <RelatedGuides slugs={["fcommerce-bangladesh-night-orders"]} />
           <SimpleCTA
             title="Don't let a good lead go cold."
             text="Set up OrmiTech to detect intent, route the conversation and keep every lead and order moving."

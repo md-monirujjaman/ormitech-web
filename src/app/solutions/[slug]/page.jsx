@@ -1,9 +1,13 @@
 import { notFound } from "next/navigation";
 import SolutionPage from "@/components/solutions/SolutionPage";
+import RelatedGuides from "@/components/seo/RelatedGuides";
 import { banglaFacebookPage, solutionPages } from "@/data/solutions";
 import { buildMetadata } from "@/lib/seo";
 
 export const dynamicParams = false;
+
+// Blog articles linked from a solution page, by slug.
+const guides = { "whatsapp-ai-chatbot": ["whatsapp-message-pricing-2026", "whatsapp-business-api-vs-app"] };
 
 export function generateStaticParams() {
   return solutionPages.map(page => ({ slug: page.slug }));
@@ -26,5 +30,9 @@ export default async function Solution({ params }) {
     { name: "Home", path: "/" },
     { name: page.hero.eyebrow, path: page.path }
   ];
-  return <SolutionPage page={page} crumbs={crumbs} />;
+  return (
+    <SolutionPage page={page} crumbs={crumbs}>
+      {guides[slug] && <RelatedGuides slugs={guides[slug]} />}
+    </SolutionPage>
+  );
 }
