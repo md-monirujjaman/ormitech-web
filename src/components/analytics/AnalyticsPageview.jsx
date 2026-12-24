@@ -4,7 +4,7 @@ import { usePathname, useSearchParams } from "next/navigation";
 import { useEffect, useRef } from "react";
 import { gaMeasurementId } from "@/data/site";
 
-// Sends a page_view on every client-side route change. The first render is skipped — the inline
+// Sends a page_view on every client-side route change. The first render is skipped — the
 // gtag('config', ...) call in GoogleAnalytics already reports the initial pageview, so firing here
 // too would double-count it.
 export default function AnalyticsPageview() {

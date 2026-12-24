@@ -1,4 +1,5 @@
 import "@/styles/globals.css";
+import { headers } from "next/headers";
 import GoogleAnalytics from "@/components/analytics/GoogleAnalytics";
 import { ConsentProvider } from "@/components/consent/ConsentProvider";
 import CookieBanner from "@/components/consent/CookieBanner";
@@ -45,12 +46,15 @@ export const metadata = {
   }
 };
 
-export default function RootLayout({ children }) {
+export default async function RootLayout({ children }) {
+  // Reading the nonce also makes every page render per request, which the nonce needs (src/proxy.js).
+  const nonce = (await headers()).get("x-nonce") ?? undefined;
+
   return (
     <html lang="en" suppressHydrationWarning>
       <head>
         {/* Marks the page as "intro about to play" before first paint, so the home page does not flash behind the intro video. */}
-        <script dangerouslySetInnerHTML={{ __html: INTRO_BOOT_SCRIPT }} />
+        <script nonce={nonce} suppressHydrationWarning dangerouslySetInnerHTML={{ __html: INTRO_BOOT_SCRIPT }} />
         <OrganizationJsonLd />
       </head>
       <body>

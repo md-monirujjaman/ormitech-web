@@ -1,12 +1,9 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
 import nextConfig from "../next.config.js";
+import { contentSecurityPolicy } from "./lib/csp.mjs";
 
-/**
- * Guards next.config.js's security response headers against drift: the baseline headers stay present, the CSP
- * stays Report-Only until a deploy's reports have been reviewed (see docs/security-headers.md), and it still
- * allows the hosts this site actually loads from (the widget's own API origin, Google Analytics/Tag Manager).
- */
+/** Guards the security response headers (next.config.js) and the Content-Security-Policy (src/lib/csp.mjs) against drift. */
 
 const rules = await nextConfig.headers();
 const [{ headers }] = rules;
@@ -20,17 +17,32 @@ test("keeps the baseline headers this site relies on", () => {
   assert.equal(byKey["X-Frame-Options"], "DENY");
 });
 
-test("is still Content-Security-Policy-Report-Only, not Content-Security-Policy", () => {
-  assert.ok("Content-Security-Policy-Report-Only" in byKey);
-  assert.ok(!("Content-Security-Policy" in byKey), "CSP got switched to enforcing mode without updating this test");
+const directive = (policy, name) => policy.split("; ").find((part) => part.startsWith(`${name} `)) ?? "";
+const policy = contentSecurityPolicy({ nonce: "abc", apiOrigin: "https://api.ormitechit.com" });
+
+test("the policy is set per page view with a nonce, not as a fixed or report-only header", () => {
+  assert.ok(!Object.keys(byKey).some((key) => key.startsWith("Content-Security-Policy")));
+  assert.match(directive(policy, "script-src"), /'nonce-abc'/);
+  assert.doesNotMatch(directive(policy, "script-src"), /unsafe/);
 });
 
-test("still allows the embedded chat widget's own API origin and Google Analytics/Tag Manager", () => {
-  const csp = byKey["Content-Security-Policy-Report-Only"];
-  assert.match(csp, /script-src[^;]*https:\/\/www\.googletagmanager\.com/);
-  assert.match(csp, /connect-src[^;]*https:\/\/api\.ormitechit\.com/);
-  assert.match(csp, /connect-src[^;]*google-analytics\.com/);
-  assert.match(csp, /default-src 'self'/);
+test("allows what the site really loads: analytics, the chat widget of its own API, maps and Cloudflare's counter", () => {
+  assert.match(directive(policy, "script-src"), /https:\/\/www\.googletagmanager\.com/);
+  assert.match(directive(policy, "script-src"), /https:\/\/api\.ormitechit\.com\/api\/v1\/public\/chat\/widget\.js/);
+  assert.match(directive(policy, "script-src"), /static\.cloudflareinsights\.com/);
+  assert.match(directive(policy, "connect-src"), /https:\/\/api\.ormitechit\.com/);
+  // The addresses gtag.js was seen sending page views to.
+  for (const host of ["https://*.google-analytics.com", "https://analytics.google.com", "https://stats.g.doubleclick.net", "https://www.google.com"]) {
+    assert.ok(directive(policy, "connect-src").split(" ").includes(host), `${host} is missing from connect-src`);
+  }
+  assert.match(directive(policy, "frame-src"), /maps\.google\.com/);
+});
+
+test("staging talks to its own API only, and eval is for development only", () => {
+  const staging = contentSecurityPolicy({ nonce: "abc", apiOrigin: "https://stg-api.ormitechit.com" });
+  assert.match(staging, /https:\/\/stg-api\.ormitechit\.com/);
+  assert.doesNotMatch(staging, /https:\/\/api\.ormitechit\.com/);
+  assert.match(contentSecurityPolicy({ nonce: "abc", apiOrigin: "http://localhost:3000", dev: true }), /'unsafe-eval'/);
 });
 
 test("does not tell visitors what the site runs on", () => {
