@@ -61,7 +61,9 @@ const nextConfig = {
       { source: "/blog/whatsapp-business-api-bangladesh-guide", destination: "/blog/whatsapp-business-api-vs-app", statusCode: 301 },
       { source: "/lead-order-management", destination: "/product/lead-order-management", statusCode: 301 },
       { source: "/product/whatsapp-business-api", destination: "/solutions/whatsapp-ai-chatbot", statusCode: 301 },
-      { source: "/product/whatsapp", destination: "/solutions/whatsapp-ai-chatbot", statusCode: 301 }
+      { source: "/product/whatsapp", destination: "/solutions/whatsapp-ai-chatbot", statusCode: 301 },
+      { source: "/refund", destination: "/refund-policy", statusCode: 301 },
+      { source: "/delivery", destination: "/delivery-policy", statusCode: 301 }
     ];
   }
 };
