@@ -36,6 +36,8 @@ const securityHeaders = [
 ];
 
 const nextConfig = {
+  // No `X-Powered-By: Next.js` header: visitors need not know what the site runs on.
+  poweredByHeader: false,
   images: {
     remotePatterns: [],
     formats: ["image/avif", "image/webp"]

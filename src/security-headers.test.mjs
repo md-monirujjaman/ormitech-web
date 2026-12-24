@@ -33,6 +33,10 @@ test("still allows the embedded chat widget's own API origin and Google Analytic
   assert.match(csp, /default-src 'self'/);
 });
 
+test("does not tell visitors what the site runs on", () => {
+  assert.equal(nextConfig.poweredByHeader, false);
+});
+
 test("applies to every path, not a narrower subset", () => {
   assert.equal(rules[0].source, "/:path*");
 });
