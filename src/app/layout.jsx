@@ -59,9 +59,11 @@ export default async function RootLayout({ children }) {
       </head>
       <body>
         <ConsentProvider>
-          <SmoothScroll />
-          <PageTransition />
-          <IntroVideo />
+          <MarketingOnly>
+            <SmoothScroll />
+            <PageTransition />
+            <IntroVideo />
+          </MarketingOnly>
           {children}
           <GoogleAnalytics />
           <MarketingOnly>
