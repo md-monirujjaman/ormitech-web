@@ -104,3 +104,43 @@ html[data-intro] body { visibility: hidden; animation: intro-show 0s linear 12s 
 @keyframes intro-unlock { to { overflow: visible; } }
 @keyframes intro-show { to { visibility: visible; } }
 html.intro-locked { overflow: hidden; overscroll-behavior: none; }
+
+/* Shop order tracking (components/storefront/ShopTrack.jsx). */
+.trk-road { background: repeating-linear-gradient(90deg, #a3a3a3 0 14px, transparent 14px 24px); animation: trk-road 0.6s linear infinite; }
+.trk-drive { animation: trk-drive 5s linear infinite; }
+.trk-busy .trk-drive { animation-duration: 1.4s; }
+.trk-busy .trk-road { animation-duration: 0.25s; }
+.trk-ride { animation: trk-bob 0.45s ease-in-out infinite; }
+.trk-wheel { transform-box: fill-box; transform-origin: center; animation: trk-spin 0.5s linear infinite; }
+.trk-speed { animation: trk-speed 0.5s ease-in-out infinite; }
+.trk-travel { left: var(--to); animation: trk-travel 1.6s cubic-bezier(0.3, 0.8, 0.3, 1) both; }
+.trk-fill { width: var(--to); animation: trk-fill 1.6s cubic-bezier(0.3, 0.8, 0.3, 1) both; }
+.trk-pop { animation: trk-pop 0.45s ease-out both; }
+.trk-ping { animation: trk-ping 1.4s ease-out infinite; }
+.trk-in { animation: trk-in 0.5s ease-out both; }
+.trk-dots::after { content: "..."; display: inline-block; width: 1.5em; overflow: hidden; text-align: left; vertical-align: bottom; animation: trk-dots 1.2s steps(4) infinite; }
+.trk-confetti i { position: absolute; left: 87.5%; top: -60px; width: 7px; height: 11px; opacity: 0; background: hsl(calc(var(--i) * 47), 85%, 55%); animation: trk-confetti 1.3s ease-out 1.5s both; }
+@keyframes trk-road { to { background-position: -24px 0; } }
+@keyframes trk-drive { from { transform: translateX(-80px); } to { transform: translateX(100%); } }
+@keyframes trk-bob { 50% { transform: translateY(-2px); } }
+@keyframes trk-spin { to { transform: rotate(360deg); } }
+@keyframes trk-speed { 50% { opacity: 0.2; transform: translateX(-4px); } }
+@keyframes trk-travel { from { left: var(--from); } }
+/* The truck reaches the hub and leaves; then the rider sets off from there. */
+.trk-handover { animation: trk-travel 1.6s cubic-bezier(0.3, 0.8, 0.3, 1) both, trk-leave 0.4s 1.7s forwards; }
+.trk-later { animation: trk-travel 1.6s 1.8s cubic-bezier(0.3, 0.8, 0.3, 1) both, trk-arrive 0.3s 1.7s both; }
+.trk-long { animation-duration: 3.4s; }
+.trk-second { animation-delay: -2.5s; }
+@keyframes trk-leave { to { opacity: 0; } }
+@keyframes trk-arrive { from { opacity: 0; } }
+@keyframes trk-fill { from { width: 0; } }
+@keyframes trk-pop { from { transform: scale(0.3); opacity: 0; } 70% { transform: scale(1.15); } }
+@keyframes trk-ping { from { transform: scale(1); opacity: 0.8; } to { transform: scale(1.8); opacity: 0; } }
+@keyframes trk-in { from { transform: translateY(14px); opacity: 0; } }
+@keyframes trk-dots { from { width: 0; } }
+@keyframes trk-confetti { from { opacity: 1; } to { opacity: 0; transform: translate(calc((var(--i) - 7) * 13px), calc(40px + var(--i) * 3px)) rotate(calc(var(--i) * 80deg)); } }
+@media (prefers-reduced-motion: reduce) {
+  .trk-road, .trk-drive, .trk-ride, .trk-wheel, .trk-speed, .trk-travel, .trk-fill, .trk-pop, .trk-ping, .trk-in, .trk-dots::after, .trk-confetti i { animation: none; }
+  .trk-drive { transform: translateX(40%); }
+  .trk-second, .trk-handover { display: none; }
+}
