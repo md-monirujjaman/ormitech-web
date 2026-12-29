@@ -30,23 +30,24 @@ async function read(path) {
 // `cache`: the layout and the page both ask for the shop during one view.
 export const getShop = cache(slug => read(encodeURIComponent(slug)));
 
-export function getShopProducts(slug, { page = 1, category = "", q = "" } = {}) {
-  const query = new URLSearchParams({ page: String(page), ...(category ? { category } : {}), ...(q ? { q } : {}) });
+export function getShopProducts(slug, { page = 1, ...filters } = {}) {
+  const query = new URLSearchParams({ page: String(page), ...Object.fromEntries(Object.entries(filters).filter(([, value]) => value)) });
   return read(`${encodeURIComponent(slug)}/products?${query}`);
 }
 
 export const getShopProductToken = async (slug, code) => (await read(`${encodeURIComponent(slug)}/products/${encodeURIComponent(code)}`))?.token ?? null;
 
-export async function trackShopOrder(slug, orderNumber, phone) {
+/** Orders matching an order number or a phone number; empty when there are none. */
+export async function findShopOrders(slug, value) {
   const response = await fetch(`${apiUrl}/api/v1/public/shop/${encodeURIComponent(slug)}/track`, {
     method: "POST",
     headers: { "Content-Type": "application/json", Accept: "application/json" },
-    body: JSON.stringify({ orderNumber, phone })
+    body: JSON.stringify({ query: value })
   });
   const body = await response.json().catch(() => null);
-  if (response.status === 404) return null;
+  if (response.status === 404) return [];
   if (!response.ok) throw new Error(body?.error?.details?.[0]?.messages?.[0] || body?.error?.message || body?.message || "Could not look that up. Try again.");
-  return body.data;
+  return body.data.orders;
 }
 
 async function post(slug, path, body) {

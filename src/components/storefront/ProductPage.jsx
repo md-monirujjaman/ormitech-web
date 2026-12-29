@@ -242,7 +242,8 @@ export default function ProductPage({ token, product, shop = null }) {
   const cheapest = areas.length > 0 ? Math.min(...areas.map(item => item.fee)) : null;
   const tabs = [
     ...(product.description ? [{ id: "description", label: "Description" }] : []),
-    ...(product.delivery ? [{ id: "delivery", label: "Delivery" }] : []),
+    // A shop page already shows delivery next to the price.
+    ...(product.delivery && !shop ? [{ id: "delivery", label: "Delivery" }] : []),
     // With a shop, tracking has its own page in the menu.
     ...(shop ? [] : [{ id: "track", label: "Track order" }])
   ];
