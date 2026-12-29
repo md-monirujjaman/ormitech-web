@@ -48,3 +48,23 @@ export async function trackShopOrder(slug, orderNumber, phone) {
   if (!response.ok) throw new Error(body?.error?.details?.[0]?.messages?.[0] || body?.error?.message || body?.message || "Could not look that up. Try again.");
   return body.data;
 }
+
+async function post(slug, path, body) {
+  let response;
+  try {
+    response = await fetch(`${apiUrl}/api/v1/public/shop/${encodeURIComponent(slug)}/${path}`, {
+      method: "POST",
+      headers: { "Content-Type": "application/json", Accept: "application/json" },
+      body: JSON.stringify(body)
+    });
+  } catch {
+    // Not sent again by itself: an order without a chat would be placed twice.
+    throw new Error("ইন্টারনেট সংযোগে সমস্যা হয়েছে। একটু পরে আবার চেষ্টা করুন।");
+  }
+  const answer = await response.json().catch(() => null);
+  if (!response.ok) throw new Error(answer?.error?.details?.[0]?.messages?.[0] || answer?.error?.message || answer?.message || "Something went wrong. Please try again.");
+  return answer.data;
+}
+
+export const quoteCart = (slug, cart) => post(slug, "cart", cart);
+export const placeCartOrder = (slug, order) => post(slug, "orders", order);

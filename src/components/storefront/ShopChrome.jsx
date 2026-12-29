@@ -3,7 +3,9 @@
 /* eslint-disable @next/next/no-img-element */
 import Link from "next/link";
 import { usePathname } from "next/navigation";
+import { countOf } from "@/lib/cartItems.mjs";
 import { shopPath } from "@/lib/shop";
+import { useCart } from "@/lib/useCart";
 
 const linksOf = slug => [
   { href: shopPath(slug), label: "Home" },
@@ -40,12 +42,33 @@ function Links({ shop, className }) {
   );
 }
 
+function CartLink({ slug }) {
+  const [items] = useCart(slug);
+  const count = countOf(items);
+  return (
+    <Link href={shopPath(slug, "cart")} aria-label={`Cart, ${count} items`} className="relative grid h-10 w-10 shrink-0 place-items-center rounded-full border border-neutral-200 hover:border-neutral-900">
+      <svg viewBox="0 0 24 24" className="h-5 w-5" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+        <circle cx="9" cy="20" r="1.4" />
+        <circle cx="18" cy="20" r="1.4" />
+        <path d="M2 3h3l2.5 12h11l2.5-8H6" />
+      </svg>
+      {count > 0 && <span className="absolute -right-1 -top-1 min-w-5 rounded-full bg-red-600 px-1 text-center text-xs font-bold leading-5 text-white">{count}</span>}
+    </Link>
+  );
+}
+
 export function ShopHeader({ shop }) {
   return (
     <header className="border-b border-neutral-200 bg-white">
       <div className="mx-auto flex max-w-6xl flex-col gap-2 px-5 py-3 sm:flex-row sm:items-center sm:justify-between md:px-6">
-        <Brand shop={shop} />
-        <Links shop={shop} className="-mx-1 flex gap-1 overflow-x-auto [scrollbar-width:none]" />
+        <div className="flex items-center justify-between gap-3">
+          <Brand shop={shop} />
+          <span className="sm:hidden"><CartLink slug={shop.slug} /></span>
+        </div>
+        <div className="flex items-center gap-2">
+          <Links shop={shop} className="-mx-1 flex gap-1 overflow-x-auto [scrollbar-width:none]" />
+          <span className="hidden sm:block"><CartLink slug={shop.slug} /></span>
+        </div>
       </div>
     </header>
   );

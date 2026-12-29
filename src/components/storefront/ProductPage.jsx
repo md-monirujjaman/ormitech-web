@@ -2,6 +2,8 @@
 
 import { useEffect, useState } from "react";
 import { getPaymentOptions, placeStorefrontOrder, quoteStorefrontCoupon, trackStorefrontOrder, formatPrice } from "@/lib/storefront";
+import { addLine } from "@/lib/cartItems.mjs";
+import { useCart } from "@/lib/useCart";
 import Description from "./Description";
 import Gallery from "./Gallery";
 import PaymentModal from "./PaymentModal";
@@ -109,6 +111,19 @@ export default function ProductPage({ token, product, shop = null }) {
   const discount = coupon ? Math.min(coupon.discount, unit * quantity + (fee ?? 0)) : 0;
   const total = unit * quantity + (fee ?? 0) - discount;
   const images = product.images;
+  const [, changeCart] = useCart(shop?.slug ?? "");
+  const [added, setAdded] = useState(false);
+
+  function addToCart() {
+    if (product.options.length > 0 && !option) {
+      setNeedOption(true);
+      document.getElementById("choices")?.scrollIntoView({ behavior: "smooth", block: "center" });
+      return;
+    }
+    changeCart(items => addLine(items, { code: product.code, option, quantity: 1, name: product.name, image: product.images[0] ?? null, price: unit, currency: product.currency }));
+    setAdded(true);
+    window.setTimeout(() => setAdded(false), 2000);
+  }
   const hasOptions = product.options.length > 0;
   const paymentLabel = product.paymentMode === "full" ? "Full payment before delivery" : "Cash on delivery";
 
@@ -234,9 +249,16 @@ export default function ProductPage({ token, product, shop = null }) {
   const shownTab = tabs.some(item => item.id === tab) ? tab : tabs[0]?.id;
 
   const buyButton = product.canOrder && !done && (
-    <button type="button" onClick={start} className="w-full rounded-2xl bg-neutral-900 px-10 py-4 text-base font-bold text-white transition hover:bg-neutral-700 md:w-auto md:min-w-64">
-      Buy Now · {formatPrice(product.currency, unit)}
-    </button>
+    <div className="flex flex-col gap-2 md:flex-row">
+      {shop && (
+        <button type="button" onClick={addToCart} className="w-full rounded-2xl border-2 border-neutral-900 px-6 py-3.5 text-base font-bold text-neutral-900 transition hover:bg-neutral-100 md:w-auto md:min-w-48">
+          {added ? "Added ✓" : "Add to cart"}
+        </button>
+      )}
+      <button type="button" onClick={start} className="w-full rounded-2xl bg-neutral-900 px-10 py-4 text-base font-bold text-white transition hover:bg-neutral-700 md:w-auto md:min-w-64">
+        Buy Now · {formatPrice(product.currency, unit)}
+      </button>
+    </div>
   );
 
   return (
