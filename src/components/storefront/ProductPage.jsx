@@ -2,7 +2,8 @@
 
 import { useEffect, useState } from "react";
 import { getPaymentOptions, placeStorefrontOrder, quoteStorefrontCoupon, trackStorefrontOrder, formatPrice } from "@/lib/storefront";
-import { addLine } from "@/lib/cartItems.mjs";
+import { addLine, countOf } from "@/lib/cartItems.mjs";
+import { flyToCart } from "@/lib/flyToCart";
 import { useCart } from "@/lib/useCart";
 import Description from "./Description";
 import Gallery from "./Gallery";
@@ -106,21 +107,25 @@ export default function ProductPage({ token, product, shop = null }) {
   const maxQuantity = product.optionStock && option ? Math.min(product.maxQuantity, product.optionStock[option] ?? 0) : product.maxQuantity;
   const quantity = Math.min(Math.max(Number(form.quantity) || 1, 1), Math.max(maxQuantity, 1));
   const optionLeft = product.optionStock && option ? product.optionStock[option] ?? 0 : null;
+  // How many are left, said only when stock is counted and few remain: of the chosen option where each is counted.
+  const left = optionLeft ?? product.stockLeft ?? null;
+  const fewLeft = product.inStock && left !== null && left > 0 && left <= 20 ? left : null;
   const terms = areas.find(candidate => candidate.name === area) ?? null;
   const fee = terms ? terms.fee : null;
   const discount = coupon ? Math.min(coupon.discount, unit * quantity + (fee ?? 0)) : 0;
   const total = unit * quantity + (fee ?? 0) - discount;
   const images = product.images;
-  const [, changeCart] = useCart(shop?.slug ?? "");
+  const [cartItems, changeCart] = useCart(shop?.slug ?? "");
   const [added, setAdded] = useState(false);
 
-  function addToCart() {
+  function addToCart(event) {
     if (product.options.length > 0 && !option) {
       setNeedOption(true);
       document.getElementById("choices")?.scrollIntoView({ behavior: "smooth", block: "center" });
       return;
     }
     changeCart(items => addLine(items, { code: product.code, option, quantity: 1, name: product.name, image: product.images[0] ?? null, price: unit, currency: product.currency }));
+    flyToCart({ image: product.images[0], button: event.currentTarget, count: countOf(cartItems) + 1 });
     setAdded(true);
     window.setTimeout(() => setAdded(false), 2000);
   }
@@ -276,7 +281,9 @@ export default function ProductPage({ token, product, shop = null }) {
 
       <div className="mt-3 md:grid md:grid-cols-[minmax(0,1.05fr)_minmax(0,1fr)] md:gap-10 md:px-6 lg:gap-14">
         <div className="px-5 md:sticky md:top-6 md:self-start md:px-0">
-          <Gallery images={product.images} name={product.name} />
+          <div data-product-photo>
+            <Gallery images={product.images} name={product.name} />
+          </div>
         </div>
 
         <div className="px-5 pt-6 md:px-0 md:pt-0">
@@ -289,7 +296,7 @@ export default function ProductPage({ token, product, shop = null }) {
           </div>
           <p className={`mt-3 inline-flex items-center gap-2 text-sm font-semibold ${product.inStock ? "text-emerald-700" : "text-red-700"}`}>
             <span className={`h-2 w-2 rounded-full ${product.inStock ? "bg-emerald-600" : "bg-red-600"}`} aria-hidden="true" />
-            {product.inStock ? "In stock" : "Out of stock"}
+            {!product.inStock ? "Out of stock" : fewLeft ? `Only ${fewLeft} left in stock` : "In stock"}
           </p>
 
           {hasOptions && (
@@ -411,7 +418,7 @@ export default function ProductPage({ token, product, shop = null }) {
         </section>
       )}
 
-      {!shop && <PoweredBy />}
+      {!shop && <PoweredBy className="mt-8 pb-6" />}
 
       {buyButton && <div className="fixed inset-x-0 bottom-0 z-40 border-t border-neutral-200 bg-white/95 px-4 py-3 backdrop-blur md:hidden">{buyButton}</div>}
 

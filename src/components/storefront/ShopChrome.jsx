@@ -26,14 +26,14 @@ function Brand({ shop }) {
   );
 }
 
-function Links({ shop, className }) {
+function Links({ shop, className, plain = false }) {
   const pathname = usePathname();
   return (
     <nav aria-label="Shop" className={className}>
       {linksOf(shop.slug).map(link => {
         const active = link.label === "Home" ? pathname === link.href : pathname === link.href || (link.label === "Products" && pathname?.startsWith(shopPath(shop.slug, "product") + "/"));
         return (
-          <Link key={link.href} href={link.href} aria-current={active ? "page" : undefined} className={`shrink-0 rounded-full px-4 py-2 text-sm font-semibold transition ${active ? "bg-neutral-900 text-white" : "text-neutral-600 hover:bg-neutral-100 hover:text-neutral-900"}`}>
+          <Link key={link.href} href={link.href} aria-current={active && !plain ? "page" : undefined} className={plain ? "shrink-0 px-3 py-1 text-sm text-neutral-600 hover:text-neutral-900 hover:underline" : `shrink-0 rounded-full px-4 py-2 text-sm font-semibold transition ${active ? "bg-neutral-900 text-white" : "text-neutral-600 hover:bg-neutral-100 hover:text-neutral-900"}`}>
             {link.label}
           </Link>
         );
@@ -46,7 +46,7 @@ function CartLink({ slug }) {
   const [items] = useCart(slug);
   const count = countOf(items);
   return (
-    <Link href={shopPath(slug, "cart")} aria-label={`Cart, ${count} items`} className="relative grid h-10 w-10 shrink-0 place-items-center rounded-full border border-neutral-200 hover:border-neutral-900">
+    <Link href={shopPath(slug, "cart")} aria-label={`Cart, ${count} items`} data-cart className="relative grid h-10 w-10 shrink-0 place-items-center rounded-full border border-neutral-200 hover:border-neutral-900">
       <svg viewBox="0 0 24 24" className="h-5 w-5" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
         <circle cx="9" cy="20" r="1.4" />
         <circle cx="18" cy="20" r="1.4" />
@@ -57,26 +57,28 @@ function CartLink({ slug }) {
   );
 }
 
+// Header and footer share one row: the brand on the left, the menu in the middle of the page, one thing on the right.
+const ROW = "mx-auto flex max-w-6xl flex-col gap-2 px-5 md:grid md:grid-cols-[1fr_auto_1fr] md:items-center md:gap-4 md:px-6";
+const MENU = "flex justify-center gap-1 overflow-x-auto [scrollbar-width:none]";
+
 export function ShopHeader({ shop }) {
   return (
     <header className="border-b border-neutral-200 bg-white">
-      <div className="mx-auto flex max-w-6xl flex-col gap-2 px-5 py-3 sm:flex-row sm:items-center sm:justify-between md:px-6">
-        <div className="flex items-center justify-between gap-3">
+      <div className={`${ROW} py-3`}>
+        <div className="flex min-w-0 items-center justify-between gap-3">
           <Brand shop={shop} />
-          <span className="sm:hidden"><CartLink slug={shop.slug} /></span>
+          <span className="md:hidden"><CartLink slug={shop.slug} /></span>
         </div>
-        <div className="flex items-center gap-2">
-          <Links shop={shop} className="-mx-1 flex gap-1 overflow-x-auto [scrollbar-width:none]" />
-          <span className="hidden sm:block"><CartLink slug={shop.slug} /></span>
-        </div>
+        <Links shop={shop} className={MENU} />
+        <span className="hidden justify-self-end md:block"><CartLink slug={shop.slug} /></span>
       </div>
     </header>
   );
 }
 
-export function PoweredBy() {
+export function PoweredBy({ className = "" }) {
   return (
-    <p className="mt-8 flex items-center justify-center gap-2 pb-6 text-sm text-neutral-500">
+    <p className={`flex items-center justify-center gap-2 text-sm text-neutral-500 ${className}`}>
       Powered by
       <a href="https://www.ormitechit.com" aria-label="OrmiTech IT">
         <img src="/images/ormitech-logo.webp" alt="OrmiTech IT" width={1897} height={275} className="h-4 w-auto" />
@@ -86,14 +88,16 @@ export function PoweredBy() {
 }
 
 export function ShopFooter({ shop }) {
+  // Only a product page has a Buy Now bar over the bottom of a phone screen; elsewhere the footer ends where it ends.
+  const buyBar = usePathname()?.startsWith(shopPath(shop.slug, "product") + "/");
   return (
     // Extra room at the bottom on a phone: the product page's Buy Now bar sits over it.
-    <footer className="mt-12 border-t border-neutral-200 bg-neutral-50 pb-24 md:pb-0">
-      <div className="mx-auto flex max-w-6xl flex-col items-center gap-4 px-5 pt-8 sm:flex-row sm:justify-between md:px-6">
+    <footer className={`mt-10 border-t border-neutral-200 bg-white ${buyBar ? "pb-36 md:pb-0" : ""}`}>
+      <div className={`${ROW} items-center py-3`}>
         <Brand shop={shop} />
-        <Links shop={shop} className="flex flex-wrap justify-center gap-1" />
+        <Links shop={shop} className={MENU} plain />
+        <span className="md:justify-self-end"><PoweredBy /></span>
       </div>
-      <PoweredBy />
     </footer>
   );
 }

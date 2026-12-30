@@ -22,6 +22,7 @@ export default function ProductGrid({ slug, items }) {
                 {!item.inStock && <span className="absolute inset-x-0 bottom-0 bg-neutral-900/80 py-1 text-center text-xs font-semibold text-white">Out of stock</span>}
               </span>
               <span className="mt-2 line-clamp-2 px-1 text-sm font-semibold leading-snug md:text-[15px]">{item.name}</span>
+              {item.inStock && item.stockLeft ? <span className="px-1 pt-1 text-xs font-semibold text-amber-700">Only {item.stockLeft} left</span> : null}
               <span className="mt-auto flex items-baseline gap-2 px-1 pb-1 pt-1.5 font-extrabold">
                 {formatPrice(item.currency, item.salePrice ?? item.price)}
                 {item.salePrice !== null && <span className="text-xs font-normal text-neutral-400 line-through">{formatPrice(item.currency, item.price)}</span>}
