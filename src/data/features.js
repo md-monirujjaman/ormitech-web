@@ -136,7 +136,7 @@ export const solutions = {
   ],
   plans: {
     title: "Plans for every team size",
-    text: "Start on the Free plan, grow with Starter or Growth, or talk to us about a custom Enterprise setup.",
+    text: "Start with a 7-day free trial, grow with Starter or Growth, or talk to us about a custom Enterprise setup.",
     href: "/pricing",
     linkLabel: "View pricing"
   }

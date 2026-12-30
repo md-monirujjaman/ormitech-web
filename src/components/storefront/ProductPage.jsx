@@ -2,10 +2,15 @@
 
 import { useEffect, useState } from "react";
 import { getPaymentOptions, placeStorefrontOrder, quoteStorefrontCoupon, trackStorefrontOrder, formatPrice } from "@/lib/storefront";
+import { addLine, countOf } from "@/lib/cartItems.mjs";
+import { flyToCart } from "@/lib/flyToCart";
+import { useCart } from "@/lib/useCart";
 import Description from "./Description";
 import Gallery from "./Gallery";
 import PaymentModal from "./PaymentModal";
 import PaymentSection from "./PaymentSection";
+import { PoweredBy } from "./ShopChrome";
+import TrackOrder from "./TrackOrder";
 
 const STEPS = ["Ordered", "Packed", "On the way", "Delivered"];
 
@@ -66,89 +71,9 @@ function Price({ currency, price, salePrice, size = "text-base" }) {
   );
 }
 
-const STAGE_OF = { pending: 0, confirmed: 1, processing: 1, shipped: 2, delivered: 3 };
-
-/** "Where is my order": the order number and phone it was placed with, and what is known: status, courier, tracking id and updates. */
-function TrackOrder({ token, placed }) {
-  const [number, setNumber] = useState("");
-  const [phone, setPhone] = useState("");
-  const [busy, setBusy] = useState(false);
-  const [error, setError] = useState("");
-  const [result, setResult] = useState(null);
-
-  useEffect(() => {
-    if (placed?.orderNumber) setNumber(placed.orderNumber);
-  }, [placed]);
-
-  async function look(event) {
-    event.preventDefault();
-    if (busy) return;
-    setBusy(true);
-    setError("");
-    setResult(null);
-    try {
-      const found = await trackStorefrontOrder(token, number, phone);
-      if (found) setResult(found);
-      else setError("We could not find an order with that number and phone.");
-    } catch (failure) {
-      setError(failure.message);
-    } finally {
-      setBusy(false);
-    }
-  }
-
-  const stage = result ? (result.status === "cancelled" ? -1 : (STAGE_OF[result.status] ?? 0)) : 0;
-  return (
-    <section className="rounded-2xl bg-neutral-100 p-4" aria-label="Track your order">
-      <p className={label}>Track your order</p>
-      <form onSubmit={look} className="mt-3 grid grid-cols-2 gap-3">
-        <input className={`${input} !bg-white`} value={number} onChange={event => setNumber(event.target.value)} required placeholder="Order number" aria-label="Order number" autoCapitalize="characters" />
-        <input className={`${input} !bg-white`} value={phone} onChange={event => setPhone(event.target.value)} required inputMode="tel" placeholder="Phone used" aria-label="Phone number used for the order" autoComplete="tel" />
-        <button type="submit" disabled={busy} className="col-span-2 rounded-xl bg-neutral-900 py-3 font-bold text-white disabled:opacity-60">{busy ? "Looking…" : "Track"}</button>
-      </form>
-      {error && <p role="alert" className="mt-3 text-sm font-semibold text-red-700">{error}</p>}
-      {result && (
-        <div className="mt-4" role="status">
-          <p className="font-bold">{result.orderNumber} · {formatPrice(result.currency, result.total)}</p>
-          <p className="text-sm text-neutral-600">{result.items.map(item => `${item.name} × ${item.quantity}`).join(", ")}</p>
-          {stage === -1 ? (
-            <p className="mt-3 font-semibold text-red-700">This order was cancelled.</p>
-          ) : (
-            <ol className="mt-4 grid grid-cols-4 text-center text-xs text-neutral-600">
-              {STEPS.map((step, index) => (
-                <li key={step} className="relative flex flex-col items-center">
-                  <span className={`z-10 h-3 w-3 rounded-full border-2 ${index <= stage ? "border-emerald-700 bg-emerald-700" : "border-neutral-400 bg-white"}`} />
-                  {index < STEPS.length - 1 && <span className={`absolute left-1/2 top-[5px] h-px w-full ${index < stage ? "bg-emerald-700" : "bg-neutral-300"}`} />}
-                  <span className="mt-1.5">{step}</span>
-                </li>
-              ))}
-            </ol>
-          )}
-          {result.parcel ? (
-            <div className="mt-4 rounded-xl bg-white p-3 text-sm">
-              <p className="font-semibold">{result.parcel.courier}{result.parcel.trackingId ? ` · Tracking ${result.parcel.trackingId}` : ""}</p>
-              <p className="text-neutral-600">Status: {result.parcel.status}</p>
-              {result.parcel.events.length > 0 && (
-                <ul className="mt-2 space-y-1 border-t border-neutral-200 pt-2">
-                  {[...result.parcel.events].reverse().map((entry, index) => (
-                    <li key={index}>
-                      <span className="text-neutral-500">{new Date(entry.at).toLocaleString("en-GB", { day: "numeric", month: "short", hour: "2-digit", minute: "2-digit", timeZone: "Asia/Dhaka" })}</span> · {entry.message || entry.status}
-                    </li>
-                  ))}
-                </ul>
-              )}
-            </div>
-          ) : (
-            stage !== -1 && <p className="mt-3 text-sm text-neutral-600">Not handed to the courier yet. This updates once your order is on its way.</p>
-          )}
-        </div>
-      )}
-    </section>
-  );
-}
-
 /** A product's public page: pictures, price, choices, delivery and details, with Buy Now. Only what exists is shown. */
-export default function ProductPage({ token, product }) {
+export default function ProductPage({ token, product, shop = null }) {
+  const shopLink = shop ? `/shop/${encodeURIComponent(shop.slug)}` : null;
   const areas = product.delivery ? product.delivery.areas : [];
   // Options with no units left, when the business counts stock per option: shown crossed out and cannot be chosen.
   const soldOut = product.optionStock ? product.options.filter(item => (product.optionStock[item] ?? 0) <= 0) : [];
@@ -182,11 +107,28 @@ export default function ProductPage({ token, product }) {
   const maxQuantity = product.optionStock && option ? Math.min(product.maxQuantity, product.optionStock[option] ?? 0) : product.maxQuantity;
   const quantity = Math.min(Math.max(Number(form.quantity) || 1, 1), Math.max(maxQuantity, 1));
   const optionLeft = product.optionStock && option ? product.optionStock[option] ?? 0 : null;
+  // How many are left, said only when stock is counted and few remain: of the chosen option where each is counted.
+  const left = optionLeft ?? product.stockLeft ?? null;
+  const fewLeft = product.inStock && left !== null && left > 0 && left <= 20 ? left : null;
   const terms = areas.find(candidate => candidate.name === area) ?? null;
   const fee = terms ? terms.fee : null;
   const discount = coupon ? Math.min(coupon.discount, unit * quantity + (fee ?? 0)) : 0;
   const total = unit * quantity + (fee ?? 0) - discount;
   const images = product.images;
+  const [cartItems, changeCart] = useCart(shop?.slug ?? "");
+  const [added, setAdded] = useState(false);
+
+  function addToCart(event) {
+    if (product.options.length > 0 && !option) {
+      setNeedOption(true);
+      document.getElementById("choices")?.scrollIntoView({ behavior: "smooth", block: "center" });
+      return;
+    }
+    changeCart(items => addLine(items, { code: product.code, option, quantity: 1, name: product.name, image: product.images[0] ?? null, price: unit, currency: product.currency }));
+    flyToCart({ image: product.images[0], button: event.currentTarget, count: countOf(cartItems) + 1 });
+    setAdded(true);
+    window.setTimeout(() => setAdded(false), 2000);
+  }
   const hasOptions = product.options.length > 0;
   const paymentLabel = product.paymentMode === "full" ? "Full payment before delivery" : "Cash on delivery";
 
@@ -305,27 +247,43 @@ export default function ProductPage({ token, product }) {
   const cheapest = areas.length > 0 ? Math.min(...areas.map(item => item.fee)) : null;
   const tabs = [
     ...(product.description ? [{ id: "description", label: "Description" }] : []),
-    ...(product.delivery ? [{ id: "delivery", label: "Delivery" }] : []),
-    { id: "track", label: "Track order" }
+    // A shop page already shows delivery next to the price.
+    ...(product.delivery && !shop ? [{ id: "delivery", label: "Delivery" }] : []),
+    // With a shop, tracking has its own page in the menu.
+    ...(shop ? [] : [{ id: "track", label: "Track order" }])
   ];
-  const shownTab = tabs.some(item => item.id === tab) ? tab : tabs[0].id;
+  const shownTab = tabs.some(item => item.id === tab) ? tab : tabs[0]?.id;
 
   const buyButton = product.canOrder && !done && (
-    <button type="button" onClick={start} className="w-full rounded-2xl bg-neutral-900 px-10 py-4 text-base font-bold text-white transition hover:bg-neutral-700 md:w-auto md:min-w-64">
-      Buy Now · {formatPrice(product.currency, unit)}
-    </button>
+    <div className="flex flex-col gap-2 md:flex-row">
+      {shop && (
+        <button type="button" onClick={addToCart} className="w-full rounded-2xl border-2 border-neutral-900 px-6 py-3.5 text-base font-bold text-neutral-900 transition hover:bg-neutral-100 md:w-auto md:min-w-48">
+          {added ? "Added ✓" : "Add to cart"}
+        </button>
+      )}
+      <button type="button" onClick={start} className="w-full rounded-2xl bg-neutral-900 px-10 py-4 text-base font-bold text-white transition hover:bg-neutral-700 md:w-auto md:min-w-64">
+        Buy Now · {formatPrice(product.currency, unit)}
+      </button>
+    </div>
   );
 
   return (
-    <main className="mx-auto min-h-screen max-w-6xl bg-white pb-28 text-neutral-900 md:pb-12">
-      <p className="truncate px-5 pt-4 text-sm text-neutral-500 md:px-6 md:pt-6">
-        {product.businessName}
-        {product.category ? <> <span aria-hidden="true">›</span> {product.category}</> : null}
-      </p>
+    <main className={`mx-auto max-w-6xl bg-white pb-28 text-neutral-900 md:pb-12 ${shop ? "" : "min-h-screen"}`}>
+      {shopLink ? (
+        product.category && (
+          <p className="truncate px-5 pt-4 text-sm text-neutral-500 md:px-6 md:pt-6">
+            <a href={`${shopLink}/products?category=${encodeURIComponent(product.category)}`} className="hover:text-neutral-900">{product.category}</a>
+          </p>
+        )
+      ) : (
+        <p className="truncate px-5 pt-4 text-sm font-semibold text-neutral-700 md:px-6 md:pt-6">{product.businessName}</p>
+      )}
 
       <div className="mt-3 md:grid md:grid-cols-[minmax(0,1.05fr)_minmax(0,1fr)] md:gap-10 md:px-6 lg:gap-14">
         <div className="px-5 md:sticky md:top-6 md:self-start md:px-0">
-          <Gallery images={product.images} name={product.name} />
+          <div data-product-photo>
+            <Gallery images={product.images} name={product.name} />
+          </div>
         </div>
 
         <div className="px-5 pt-6 md:px-0 md:pt-0">
@@ -338,7 +296,7 @@ export default function ProductPage({ token, product }) {
           </div>
           <p className={`mt-3 inline-flex items-center gap-2 text-sm font-semibold ${product.inStock ? "text-emerald-700" : "text-red-700"}`}>
             <span className={`h-2 w-2 rounded-full ${product.inStock ? "bg-emerald-600" : "bg-red-600"}`} aria-hidden="true" />
-            {product.inStock ? "In stock" : "Out of stock"}
+            {!product.inStock ? "Out of stock" : fewLeft ? `Only ${fewLeft} left in stock` : "In stock"}
           </p>
 
           {hasOptions && (
@@ -353,6 +311,7 @@ export default function ProductPage({ token, product }) {
             <div role="status" className="mt-6 rounded-2xl bg-emerald-50 p-4 text-emerald-950">
               <p className="font-bold">Your order is received</p>
               <p className="mt-1 text-sm">Order {done.orderNumber} · Total {formatPrice(done.currency, done.total)}{done.deliveryFee > 0 ? ` (delivery ${formatPrice(done.currency, done.deliveryFee)} included)` : ""}</p>
+              {shopLink && <p className="mt-1 text-sm"><a href={`${shopLink}/track`} className="font-bold underline">Track this order</a></p>}
               {done.billSentToChat && <p className="mt-1 text-sm">We also sent the bill to your chat.</p>}
               {done.couponApplied && done.discount > 0 && <p className="mt-1 text-sm">Coupon {done.couponApplied} applied: {formatPrice(done.currency, done.discount)} off.</p>}
               {done.chatUrl && <p className="mt-2 text-sm">Taking you back to your chat… <a href={done.chatUrl} className="font-bold underline">Open chat now</a></p>}
@@ -377,11 +336,18 @@ export default function ProductPage({ token, product }) {
           )}
 
           <div className="mt-6 hidden md:block">{buyButton}</div>
+          {product.canOrder && !done && (
+            <ul className="mt-4 flex flex-wrap gap-2 text-sm text-neutral-600">
+              <li className="rounded-full border border-neutral-200 px-3 py-1.5">{paymentLabel}</li>
+              <li className="rounded-full border border-neutral-200 px-3 py-1.5">No account needed</li>
+              {shop && <li className="rounded-full border border-neutral-200 px-3 py-1.5">Track your order any time</li>}
+            </ul>
+          )}
           {!product.canOrder && !done && <p className="mt-6 rounded-2xl bg-neutral-100 p-4 text-sm text-neutral-600">This product can't be ordered right now.</p>}
         </div>
       </div>
 
-      <section className="mt-10 md:mt-14" aria-label="More about this product">
+      {tabs.length > 0 && <section className="mt-10 md:mt-14" aria-label="More about this product">
         <div role="tablist" aria-label="Product information" className="sticky top-0 z-30 flex gap-1 overflow-x-auto border-b border-neutral-200 bg-white/95 px-5 backdrop-blur [scrollbar-width:none] md:px-6 [&::-webkit-scrollbar]:hidden">
           {tabs.map(item => (
             <button
@@ -425,10 +391,10 @@ export default function ProductPage({ token, product }) {
                 <p className="mt-4 text-sm text-neutral-500">{paymentLabel}. Payment options are shown when you place the order.</p>
               </div>
             )}
-            {shownTab === "track" && <TrackOrder token={token} placed={done} />}
+            {shownTab === "track" && <TrackOrder find={(number, phone) => trackStorefrontOrder(token, number, phone)} placed={done} />}
           </div>
         </div>
-      </section>
+      </section>}
 
       {product.similar.length > 0 && (
         <section className="mt-4 px-5 md:px-6" aria-label="You may also like">
@@ -436,7 +402,7 @@ export default function ProductPage({ token, product }) {
           <ul className="mt-4 flex gap-4 overflow-x-auto pb-2 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
             {product.similar.map(item => (
               <li key={item.token} className="w-40 shrink-0 md:w-52">
-                <a href={`/p/${item.token}`} className="block rounded-2xl border border-neutral-200 p-2 transition hover:border-neutral-900">
+                <a href={shopLink ? `${shopLink}/product/${encodeURIComponent(item.code)}` : `/p/${item.token}`} className="block rounded-2xl border border-neutral-200 p-2 transition hover:border-neutral-900">
                   {item.image ? (
                     // eslint-disable-next-line @next/next/no-img-element
                     <img src={item.image} alt="" className="aspect-square w-full rounded-xl bg-neutral-50 object-contain" />
@@ -452,7 +418,7 @@ export default function ProductPage({ token, product }) {
         </section>
       )}
 
-      <p className="mt-10 text-center text-sm text-neutral-500">Powered by <a href="https://www.ormitechit.com" className="font-bold text-neutral-900">OrmiTech</a></p>
+      {!shop && <PoweredBy className="mt-8 pb-6" />}
 
       {buyButton && <div className="fixed inset-x-0 bottom-0 z-40 border-t border-neutral-200 bg-white/95 px-4 py-3 backdrop-blur md:hidden">{buyButton}</div>}
 
