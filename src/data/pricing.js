@@ -23,16 +23,19 @@ export const billing = {
   ]
 };
 
+/** What the Free plan is: a trial. The length and the credits are set in the admin panel; change this line with them. */
+export const FREE_TRIAL_NOTE = "7 days free trial — all features + 200 credits";
+
 export const plans = [
   {
     id: "free",
     name: "Free",
-    tagline: "For businesses ready to explore OrmiTech.",
+    tagline: "Try every feature for 7 days.",
     monthlyPrice: 0,
-    cta: { label: "Get started free", href: authLinks.register },
+    cta: { label: "Start free trial", href: authLinks.register },
     limits: { conversations: 100, teamMembers: 1, socialChannels: 1 },
     summary: "100 conversations / month · 1 team member",
-    features: ["Unified inbox", "Website chat widget", "1 social or messaging channel", "AI replies from your business knowledge", "Manual human takeover"]
+    features: ["7 days free trial", "All features included", "200 AI credits", "Upgrade any time to keep them"]
   },
   {
     id: "starter",
@@ -134,11 +137,11 @@ export function getPlanPrice(plan, period, config = billing) {
   return { perMonth, yearly: perMonth * 12, original: discount ? base : null };
 }
 
-// Short price label for tables and summaries, e.g. "$0 forever", "$29 / month" or "Custom".
+// Short price label for tables and summaries, e.g. "$0 for 7 days", "$29 / month" or "Custom".
 export function getPriceLabel(plan, period = "monthly", config = billing) {
   const price = getPlanPrice(plan, period, config);
   if (!price) return plan.priceLabel;
-  return plan.monthlyPrice === 0 ? `${formatPrice(0, config)} forever` : `${formatPrice(price.perMonth, config)} / month`;
+  return plan.monthlyPrice === 0 ? `${formatPrice(0, config)} for 7 days` : `${formatPrice(price.perMonth, config)} / month`;
 }
 
 export const pricingHero = {
@@ -174,9 +177,9 @@ export const comparison = [
     rows: [
       row("AI replies from your business knowledge", true, true, true, true, "Business information, FAQs, products and hours"),
       row("Reply in English, Bangla or both", true, true, true, true),
-      row("Suggested replies", false, true, true, true),
-      row("Conversation summaries", false, false, true, true),
-      row("Intent detection", false, false, true, true)
+      row("Suggested replies", true, true, true, true),
+      row("Conversation summaries", true, false, true, true),
+      row("Intent detection", true, false, true, true)
     ]
   },
   {
@@ -184,21 +187,21 @@ export const comparison = [
     label: "Automation and handover",
     rows: [
       row("Human takeover", true, true, true, true),
-      row("Auto-replies", false, true, true, true),
-      row("Handover rules", false, true, true, true),
-      row("Workflow automation", false, "Basic", "Advanced", "Advanced", "Routing, tags and team notifications"),
-      row("Lead management", false, false, true, true)
+      row("Auto-replies", true, true, true, true),
+      row("Handover rules", true, true, true, true),
+      row("Workflow automation", "Advanced", "Basic", "Advanced", "Advanced", "Routing, tags and team notifications"),
+      row("Lead management", true, false, true, true)
     ]
   },
   {
     id: "team",
     label: "Team",
-    rows: [limitRow("Team members", "teamMembers"), row("Conversation assignment", false, true, true, true), row("Roles and permissions", false, false, true, true)]
+    rows: [limitRow("Team members", "teamMembers"), row("Conversation assignment", true, true, true, true), row("Roles and permissions", true, false, true, true)]
   },
   {
     id: "insights",
     label: "Insights",
-    rows: [row("Order history on customer profiles", false, true, true, true), row("Analytics dashboard", false, false, true, true)]
+    rows: [row("Order history on customer profiles", true, true, true, true), row("Analytics dashboard", true, false, true, true)]
   },
   {
     id: "support",
@@ -320,7 +323,7 @@ export const buildFaq = freePlan => ({
   items: [
     {
       question: "Is there a free plan?",
-      answer: `Yes. The Free plan costs ${formatPrice(freePlan.monthlyPrice ?? 0)} and includes the unified inbox, website chat, one social or messaging channel and AI replies from your business knowledge, with ${formatNumber(freePlan.limits.conversations ?? null)} conversations a month.`
+      answer: `The Free plan is a 7-day free trial: ${formatPrice(freePlan.monthlyPrice ?? 0)}, with all features and 200 AI credits. After 7 days the features close until you choose a paid plan. You can still read your messages and reply yourself, and the AI keeps replying while your credits last.`
     },
     { question: "Can I upgrade later?", answer: "Yes. Start on any plan and move to a higher one when you need more channels, team members or conversations." },
     { question: "Do you offer monthly and annual billing?", answer: "Yes. Use the Monthly / Annual switch above the plans to see the price for each billing period." },
@@ -330,7 +333,7 @@ export const buildFaq = freePlan => ({
     },
     {
       question: "Which channels are supported?",
-      answer: "Facebook, Instagram, WhatsApp and website chat. Free includes website chat plus one social or messaging channel; Starter and above include all of them."
+      answer: "Facebook, Instagram, WhatsApp and website chat. The free trial includes website chat plus one social or messaging channel; Starter and above include all of them."
     },
     {
       question: "Can I connect my website?",
