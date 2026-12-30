@@ -34,11 +34,11 @@ const TITLE_SIZES = {
   md: "text-3xl sm:text-4xl lg:text-[42px]"
 };
 
-export default function SectionHeading({ id, eyebrow, title, description, align = "left", size = "md", className = "" }) {
+export default function SectionHeading({ id, eyebrow, title, description, align = "left", size = "md", className = "", dark = false }) {
   return (
     <div className={`max-w-2xl ${align === "center" ? "mx-auto text-center" : ""} ${className}`}>
-      {eyebrow && <Eyebrow>{eyebrow}</Eyebrow>}
-      <h2 id={id} className={`mt-4 font-bold leading-[1.12] tracking-[-0.03em] text-navy [text-wrap:balance] ${TITLE_SIZES[size]}`}>
+      {eyebrow && <Eyebrow className={dark ? "!bg-brand/15 !text-[#ff6b85]" : ""}>{eyebrow}</Eyebrow>}
+      <h2 id={id} className={`mt-4 font-bold leading-[1.12] tracking-[-0.03em] ${dark ? "text-white" : "text-navy"} [text-wrap:balance] ${TITLE_SIZES[size]}`}>
         {title}
       </h2>
       {description && <p className="mt-4 text-base leading-7 text-slate-600 sm:text-lg">{description}</p>}
