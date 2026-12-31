@@ -6,6 +6,7 @@ import { addLine, countOf } from "@/lib/cartItems.mjs";
 import { flyToCart } from "@/lib/flyToCart";
 import { useCart } from "@/lib/useCart";
 import Description from "./Description";
+import { goneChoices, pairOf, splitPairs } from "@/lib/choicePairs.mjs";
 import Gallery from "./Gallery";
 import PaymentModal from "./PaymentModal";
 import PaymentSection from "./PaymentSection";
@@ -81,6 +82,16 @@ export default function ProductPage({ token, product, shop = null }) {
   const [area, setArea] = useState(areas[0]?.name || "");
   const [open, setOpen] = useState(false);
   const [needOption, setNeedOption] = useState(false);
+  // A size with colours inside it: two rows of buttons, and the option is the pair once both are chosen.
+  const pairs = splitPairs(product.options, product.optionLabel);
+  const [picked, setPicked] = useState(() => (pairs && option ? option.split(" / ") : ["", ""]));
+  const gone = pairs ? goneChoices(pairs, product.options, soldOut, picked[0]) : null;
+  function pick(first, second) {
+    const left = second && !(first && goneChoices(pairs, product.options, soldOut, first).seconds.includes(second)) ? second : "";
+    setPicked([first, left]);
+    setOption(pairOf(first, left));
+    setNeedOption(false);
+  }
   const [done, setDone] = useState(null);
   const [error, setError] = useState("");
   const [sending, setSending] = useState(false);
@@ -301,9 +312,20 @@ export default function ProductPage({ token, product, shop = null }) {
 
           {hasOptions && (
             <div id="choices" className="mt-6">
-              <p className={label}>{product.optionLabel || "Choose one"}</p>
-              <Chips items={product.options} value={option} onChange={value => { setOption(value); setNeedOption(false); }} name={product.optionLabel || "Options"} soldOut={soldOut} />
-              {needOption && <p role="alert" className="mt-2 text-sm font-medium text-red-700">Please choose one.</p>}
+              {pairs ? (
+                <>
+                  <p className={label}>{pairs.firstName}</p>
+                  <Chips items={pairs.firsts} value={picked[0]} onChange={value => pick(value, picked[1])} name={pairs.firstName} soldOut={gone.firsts} />
+                  <p className={`${label} mt-4`}>{pairs.secondName}</p>
+                  <Chips items={pairs.seconds} value={picked[1]} onChange={value => pick(picked[0], value)} name={pairs.secondName} soldOut={gone.seconds} />
+                </>
+              ) : (
+                <>
+                  <p className={label}>{product.optionLabel || "Choose one"}</p>
+                  <Chips items={product.options} value={option} onChange={value => { setOption(value); setNeedOption(false); }} name={product.optionLabel || "Options"} soldOut={soldOut} />
+                </>
+              )}
+              {needOption && <p role="alert" className="mt-2 text-sm font-medium text-red-700">{pairs ? `Please choose a ${(picked[0] ? pairs.secondName : pairs.firstName).toLowerCase()}.` : "Please choose one."}</p>}
             </div>
           )}
 
