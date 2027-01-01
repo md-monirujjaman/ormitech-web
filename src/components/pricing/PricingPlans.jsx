@@ -8,7 +8,7 @@ import { buttonClasses, ButtonShine } from "@/components/common/ButtonLink";
 import { DotGrid, Pill } from "@/components/sections/kit";
 import { Spotlight } from "@/components/ui/effects";
 import { Stagger, StaggerItem, ease } from "@/components/ui/Reveal";
-import { formatMoney, getPlanPrice, getPricingConfig } from "@/data/pricing";
+import { FREE_TRIAL_NOTE, formatMoney, getPlanPrice, getPricingConfig } from "@/data/pricing";
 import { usePricing } from "./PricingProvider";
 import EnterpriseBanner from "./EnterpriseBanner";
 
@@ -112,7 +112,7 @@ function endsOn(discount) {
 
 function priceNote(plan, period, price, currency, billing) {
   if (!price) return plan.priceNote;
-  if (plan.monthlyPrice === 0) return "Free forever";
+  if (plan.monthlyPrice === 0) return FREE_TRIAL_NOTE;
   const ends = price.original !== null ? endsOn(plan.discount) : null;
   const billed = period === "annual" ? `Billed yearly · ${formatMoney(price.yearly, currency, billing)} per year` : "Billed monthly";
   return ends ? `${billed} · offer ends ${ends}` : billed;

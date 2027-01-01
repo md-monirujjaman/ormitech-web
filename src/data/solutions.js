@@ -258,7 +258,7 @@ export const bangladeshPage = {
   faq: [
     { question: "Does OrmiTech work with Facebook and WhatsApp in Bangladesh?", answer: "OrmiTech connects Facebook, Instagram, WhatsApp and website chat into one inbox. Availability of each channel follows the platform's own rules." },
     { question: "Can OrmiTech understand Bangla messages?", answer: "OrmiTech's product walkthrough shows customer messages in Bangla and English, including mixed Bangla-English. Confirm your exact language needs with the team before you rely on it." },
-    { question: "Is there a free plan?", answer: "OrmiTech has a Free plan to start with. See the pricing page for the current plans." },
+    { question: "Is there a free plan?", answer: "OrmiTech has a 7-day free trial with all features and 200 AI credits. See the pricing page for the current plans." },
     { question: "What is F-commerce?", answer: "F-commerce means selling products through Facebook, typically via a Page and Messenger conversations." }
   ],
   related: ["/solutions/facebook-messenger-automation", "/solutions/ecommerce-chatbot", "/solutions/whatsapp-ai-chatbot", "/bn/facebook-page-auto-reply"]
