@@ -156,8 +156,7 @@ function PlanCard({ plan, period, currency, billing, reserveOfferRow }) {
 
         {hasOffer && (
           // The corner offer, set per plan in the admin panel (Pricing → the plan → Discount).
-          <p className="absolute right-3 top-5 flex max-w-[calc(100%-5rem)] items-center gap-1.5 rounded-full bg-gradient-to-r from-brand to-[#C1093A] py-1 pl-2.5 pr-1 text-[10.5px] font-bold uppercase tracking-[.06em] text-white shadow-[0_10px_22px_-8px_rgba(242,13,69,.85)]">
-            <Sparkles aria-hidden className="h-3 w-3 shrink-0" />
+          <p className="absolute right-3 top-5 flex max-w-[calc(100%-5rem)] items-center gap-1.5 rounded-full bg-gradient-to-r from-brand to-[#C1093A] py-1 pl-3 pr-1 text-[10.5px] font-bold uppercase tracking-[.06em] text-white shadow-[0_10px_22px_-8px_rgba(242,13,69,.85)]">
             <span className="truncate">{plan.discount.label || "Special offer"}</span>
             <span className="shrink-0 rounded-full bg-[#fff] px-1.5 py-0.5 text-[#C1093A] tabular-nums">{plan.discount.percent}% off</span>
           </p>
