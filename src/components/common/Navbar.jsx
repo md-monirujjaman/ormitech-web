@@ -66,10 +66,10 @@ const isExternal = href => href.startsWith("http");
 const triggerClass = (on, active, dark) =>
   `relative isolate inline-flex items-center gap-1 whitespace-nowrap rounded-full px-2.5 py-2.5 text-[13px] font-semibold transition-colors duration-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand/30 xl:px-4 ${on ? "text-[#fff]" : active ? (dark ? "text-[#c1093a]" : "text-brandInk") : dark ? "text-[#334155]" : "text-slate-700"}`;
 
-// One pill with a dark rim, gliding from item to item.
+// One glossy pill, gliding from item to item.
 function NavPill({ on, label }) {
   if (!on) return null;
-  return <motion.span layoutId="nav-pill" layoutDependency={label} aria-hidden className="absolute inset-0 -z-10 rounded-full border-[3px] border-[#101218] bg-gradient-to-b from-[#f7315c] to-[#d5093a] shadow-[0_8px_18px_-8px_rgba(242,13,69,.75),inset_0_1px_0_rgba(255,255,255,.35)]" transition={{ type: "spring", stiffness: 380, damping: 32 }} />;
+  return <motion.span layoutId="nav-pill" layoutDependency={label} aria-hidden className="absolute inset-0 -z-10 rounded-full bg-gradient-to-b from-[#ff3d66] to-[#e00b3f] shadow-[0_8px_20px_-6px_rgba(242,13,69,.7),inset_0_1px_0_rgba(255,255,255,.4),inset_0_-2px_4px_rgba(122,0,28,.35)]" transition={{ type: "spring", stiffness: 380, damping: 32 }} />;
 }
 
 // `dark` is only passed from the home page: black bar that floats and shrinks once the page is scrolled.

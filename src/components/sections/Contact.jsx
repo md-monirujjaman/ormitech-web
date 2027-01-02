@@ -96,21 +96,25 @@ export default function Contact({ headingLevel: Heading = "h2" }) {
         <div aria-hidden className="pointer-events-none absolute inset-x-0 top-0 h-[460px] opacity-40 [background-image:radial-gradient(rgba(255,255,255,.14)_1px,transparent_1px)] [background-size:24px_24px] [mask-image:radial-gradient(ellipse_at_top,#000,transparent_70%)]" />
 
         <div className="container-x relative">
-          <motion.div variants={rise} initial="hidden" animate="show" className="mx-auto max-w-2xl text-center">
-            <p className="inline-flex items-center gap-2 rounded-full border border-brand/40 bg-brand/10 px-3.5 py-1.5 text-[11px] font-bold uppercase tracking-[.16em] text-brand">
+          {/* The page's opening: the title set large on its own, the ways to reach us follow below a thin rule. */}
+          <motion.div variants={rise} initial="hidden" animate="show" className="relative flex min-h-[300px] flex-col items-center justify-center py-6 text-center sm:min-h-[380px]">
+            <div aria-hidden className="pointer-events-none absolute left-1/2 top-1/2 h-[320px] w-[min(760px,100vw)] -translate-x-1/2 -translate-y-1/2 [background:radial-gradient(closest-side,rgba(242,13,69,.22),transparent)]" />
+            <p className="relative inline-flex items-center gap-2 rounded-full border border-brand/40 bg-brand/10 px-3.5 py-1.5 text-[11px] font-bold uppercase tracking-[.16em] text-brand">
               <span className="relative flex h-1.5 w-1.5" aria-hidden>
                 <span className="absolute inset-0 rounded-full bg-brand opacity-60 motion-safe:animate-ping" />
                 <span className="relative h-1.5 w-1.5 rounded-full bg-brand" />
               </span>
               Get in touch
             </p>
-            <Heading className="mt-5 text-[36px] font-bold leading-[1.06] tracking-[-0.035em] text-white [text-wrap:balance] sm:text-[52px]">
-              Talk to the <span className="bg-gradient-to-r from-brand to-[#FF6B8E] bg-clip-text text-transparent">OrmiTech team.</span>
+            <Heading className="relative mt-6 text-[clamp(52px,11vw,148px)] font-extrabold uppercase leading-[.92] tracking-[-0.035em]">
+              <span className="bg-gradient-to-b from-[#ffffff] to-[#c4c4cc] bg-clip-text text-transparent">Contact</span>{" "}
+              <span className="whitespace-nowrap bg-gradient-to-r from-[#ffd9e1] via-[#FF6B8E] to-brand bg-clip-text text-transparent">us<span className="text-brand">.</span></span>
             </Heading>
-            <p className="mx-auto mt-4 max-w-xl text-[15px] leading-7 text-white/60">
+            <p className="relative mx-auto mt-6 max-w-xl text-[15px] leading-7 text-white/60 sm:text-base">
               Have a question about your channels, pricing or getting started? Send a message, call us or visit the office. We’re here to help.
             </p>
           </motion.div>
+          <div aria-hidden className="h-px bg-gradient-to-r from-transparent via-brand/50 to-transparent" />
 
           <motion.ul initial="hidden" animate="show" variants={{ show: { transition: { staggerChildren: 0.07, delayChildren: 0.1 } } }} className="mt-10 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
             {contactDetails.map(({ icon: Icon, label, lines }) => (
