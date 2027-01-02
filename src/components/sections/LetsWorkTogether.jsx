@@ -11,10 +11,9 @@ export default function LetsWorkTogether() {
       <div aria-hidden className="pointer-events-none absolute inset-0 opacity-50 [background-image:radial-gradient(rgba(255,255,255,.12)_1px,transparent_1px)] [background-size:24px_24px] [mask-image:radial-gradient(ellipse_at_top,#000,transparent_65%)]" />
 
       <div className="relative mx-auto w-full max-w-[1400px]">
-        <h2 id="work-title" className="relative z-10 px-4 text-center text-[clamp(42px,7.6vw,112px)] font-extrabold uppercase leading-[.94]">
-          <span className="block text-[.72em] font-medium tracking-[.01em] text-[#fff]">Let’s</span>
-          <span className="block bg-gradient-to-b from-[#ffffff] to-[#c4c4cc] bg-clip-text text-[1.5em] tracking-[-0.02em] text-transparent">Work</span>
-          <span className="block bg-gradient-to-r from-[#ffd9e1] via-[#FF6B8E] to-brand bg-clip-text tracking-[-0.015em] text-transparent">
+        <h2 id="work-title" className="relative z-10 px-4 text-center text-[clamp(40px,8.2vw,118px)] font-extrabold uppercase leading-[.96] tracking-[-0.025em]">
+          <span className="block bg-gradient-to-b from-[#ffffff] to-[#c4c4cc] bg-clip-text text-transparent">Let’s work</span>
+          <span className="block bg-gradient-to-r from-[#ffd9e1] via-[#FF6B8E] to-brand bg-clip-text text-transparent">
             Together<span className="text-brand">.</span>
           </span>
         </h2>
@@ -27,7 +26,7 @@ export default function LetsWorkTogether() {
               <rect width="1672" height="941" fill="white" />
               <path d={ARMS} fill="black" />
             </mask>
-            <path d="M-20 232 C190 205 340 385 620 405 S1010 520 1215 392 S1500 250 1692 176" mask="url(#behind-arms)" fill="none" stroke="#F20D45" strokeWidth="5" strokeLinecap="round" />
+            <path d="M-20 262 C150 165 340 235 545 318 S900 405 1105 305 S1440 175 1692 22" mask="url(#behind-arms)" fill="none" stroke="#F20D45" strokeWidth="5" strokeLinecap="round" />
           </svg>
         </div>
       </div>

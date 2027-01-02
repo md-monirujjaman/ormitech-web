@@ -55,24 +55,21 @@ function GlowBorder({ className = "", children }) {
         aria-hidden
         className="pointer-events-none absolute -inset-[100%] [background:conic-gradient(from_0deg,transparent_0_60%,rgba(255,200,214,.9)_82%,#fff_100%)] motion-safe:animate-[spin_2.6s_linear_infinite]"
       />
-      <span className="relative flex w-full">{children}</span>
+      <span className="relative flex w-full whitespace-nowrap">{children}</span>
     </span>
   );
 }
 
 const isExternal = href => href.startsWith("http");
 
-const triggerClass = (active, dark) =>
-  `relative isolate inline-flex items-center gap-1 rounded-full px-4 py-2.5 text-[13px] font-semibold transition-colors duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand/30 ${active ? (dark ? "text-[#c1093a]" : "text-brandInk") : dark ? "text-[#334155] hover:text-[#101218]" : "text-slate-700 hover:text-[#0B0D12]"}`;
+// `on` is the item wearing the pill: the one under the pointer, or else the page you are on.
+const triggerClass = (on, active, dark) =>
+  `relative isolate inline-flex items-center gap-1 whitespace-nowrap rounded-full px-2.5 py-2.5 text-[13px] font-semibold transition-colors duration-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand/30 xl:px-4 ${on ? "text-[#fff]" : active ? (dark ? "text-[#c1093a]" : "text-brandInk") : dark ? "text-[#334155]" : "text-slate-700"}`;
 
-// Pills behind the nav items: a soft grey one follows the pointer, a pink one marks the page you are on.
-function NavPills({ active, hovered, dark }) {
-  return (
-    <>
-      {hovered && !active && <motion.span layoutId="nav-hover-pill" aria-hidden className={`absolute inset-0 -z-10 rounded-full ${dark ? "bg-[#000]/[.05]" : "bg-slate-100"}`} transition={{ type: "spring", stiffness: 420, damping: 34 }} />}
-      {active && <span aria-hidden className={`absolute inset-0 -z-10 rounded-full ${"bg-brand/10"} shadow-[inset_0_0_0_1px_rgba(242,13,69,.16)]`} />}
-    </>
-  );
+// One pill with a dark rim, gliding from item to item.
+function NavPill({ on, label }) {
+  if (!on) return null;
+  return <motion.span layoutId="nav-pill" layoutDependency={label} aria-hidden className="absolute inset-0 -z-10 rounded-full border-[3px] border-[#101218] bg-gradient-to-b from-[#f7315c] to-[#d5093a] shadow-[0_8px_18px_-8px_rgba(242,13,69,.75),inset_0_1px_0_rgba(255,255,255,.35)]" transition={{ type: "spring", stiffness: 380, damping: 32 }} />;
 }
 
 // `dark` is only passed from the home page: black bar that floats and shrinks once the page is scrolled.
@@ -129,16 +126,21 @@ export default function Navbar({ dark = true, home = false }) {
           {dark ? <Image src={open ? "/images/ormitech-wordmark.png" : "/images/ormitech-logo.webp"} alt="OrmiTech IT" width={1897} height={275} className={`w-auto object-contain transition-[height] duration-700 h-[22px]`} priority /> : <Image src="/images/ormitech-logo.webp" alt="OrmiTech IT" width={1897} height={275} className="h-7 w-auto object-contain" priority />}
         </Link>
 
-        <nav aria-label="Main" className={`hidden lg:block transition-[opacity,max-width] duration-500 ${compact ? "pointer-events-none max-w-0 overflow-hidden opacity-0" : "max-w-[800px] opacity-100"}`}>
-          <ul className="flex items-center gap-0.5" onMouseLeave={() => setHovered(null)}>
-            {navItems.map(item => {
+        {/* The menu keeps its own width while the bar grows or shrinks, so nothing in it wraps or jumps; its items only fade and settle. */}
+        <nav aria-label="Main" className={`hidden min-w-0 flex-1 justify-center lg:flex ${compact ? "pointer-events-none" : ""}`}>
+          <ul className="flex shrink-0 items-center gap-0.5" onMouseLeave={() => setHovered(null)}>
+            {navItems.map((item, index) => {
               const active = isItemActive(item);
+              const on = hovered ? hovered === item.label : active;
+              // `transform: none` once shown: a transform left on the item would move its dropdown, which is positioned against the bar.
+              const reveal = { transitionDelay: compact ? "0ms" : `${180 + index * 40}ms`, transform: compact ? "translateY(-8px)" : "none" };
+              const shown = `transition-[opacity,transform,visibility] duration-300 ease-out ${compact ? "invisible opacity-0" : "visible opacity-100"}`;
 
               if (!item.children) {
                 return (
-                  <li key={item.label} onMouseEnter={() => setHovered(item.label)} onFocus={() => setHovered(item.label)}>
-                    <Link href={item.href} aria-current={active ? "page" : undefined} className={triggerClass(active, dark)}>
-                      <NavPills active={active} hovered={hovered === item.label} dark={dark} />
+                  <li key={item.label} style={reveal} className={shown} onMouseEnter={() => setHovered(item.label)} onFocus={() => setHovered(item.label)}>
+                    <Link href={item.href} aria-current={active ? "page" : undefined} className={triggerClass(on, active, dark)}>
+                      <NavPill on={on} label={item.label} />
                       {item.label}
                     </Link>
                   </li>
@@ -146,16 +148,16 @@ export default function Navbar({ dark = true, home = false }) {
               }
 
               return (
-                <li key={item.label} className="group relative" onMouseEnter={() => setHovered(item.label)} onFocus={() => setHovered(item.label)}>
+                <li key={item.label} style={reveal} className={`group relative ${shown}`} onMouseEnter={() => setHovered(item.label)} onFocus={() => setHovered(item.label)}>
                   {item.href ? (
-                    <Link href={item.href} aria-current={active ? "page" : undefined} className={triggerClass(active, dark)}>
-                      <NavPills active={active} hovered={hovered === item.label} dark={dark} />
+                    <Link href={item.href} aria-current={active ? "page" : undefined} className={triggerClass(on, active, dark)}>
+                      <NavPill on={on} label={item.label} />
                       {item.label}
                       <ChevronDown aria-hidden className="h-3.5 w-3.5 transition-transform duration-200 group-hover:rotate-180 group-focus-within:rotate-180" />
                     </Link>
                   ) : (
-                    <button type="button" aria-haspopup="true" className={triggerClass(active, dark)}>
-                      <NavPills active={active} hovered={hovered === item.label} dark={dark} />
+                    <button type="button" aria-haspopup="true" className={triggerClass(on, active, dark)}>
+                      <NavPill on={on} label={item.label} />
                       {item.label}
                       <ChevronDown aria-hidden className="h-3.5 w-3.5 transition-transform duration-200 group-hover:rotate-180 group-focus-within:rotate-180" />
                     </button>
@@ -169,7 +171,7 @@ export default function Navbar({ dark = true, home = false }) {
         </nav>
 
         <div className="hidden items-center gap-3 lg:flex">
-          <a href={authLinks.login} className={`group/login relative inline-flex h-11 items-center gap-2 rounded-[10px] border px-5 text-[14px] font-semibold ${dark ? "border-[#0B0D12]/10 bg-[#fff]/70 text-[#334155]" : "border-slate-200 bg-white text-slate-700"} shadow-[0_8px_18px_-14px_rgba(13,27,61,.4)] transition-[transform,border-color,color,background-color,box-shadow] duration-300 hover:-translate-y-0.5 hover:border-brand/40 ${dark ? "hover:bg-brand/15 hover:text-white" : "hover:bg-[#FFF5F7] hover:text-brandInk"} hover:shadow-[0_14px_26px_-14px_rgba(242,13,69,.35)] focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-brand/20 active:translate-y-0`}>
+          <a href={authLinks.login} className={`group/login relative inline-flex h-11 items-center gap-2 whitespace-nowrap rounded-[10px] border px-3 xl:px-5 text-[14px] font-semibold ${dark ? "border-[#0B0D12]/10 bg-[#fff]/70 text-[#334155]" : "border-slate-200 bg-white text-slate-700"} shadow-[0_8px_18px_-14px_rgba(13,27,61,.4)] transition-[transform,border-color,color,background-color,box-shadow] duration-300 hover:-translate-y-0.5 hover:border-brand/40 ${dark ? "hover:bg-brand/15 hover:text-white" : "hover:bg-[#FFF5F7] hover:text-brandInk"} hover:shadow-[0_14px_26px_-14px_rgba(242,13,69,.35)] focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-brand/20 active:translate-y-0`}>
             <LogIn aria-hidden className="h-4 w-4 transition-transform duration-300 group-hover/login:translate-x-0.5" />
             Log in
           </a>
