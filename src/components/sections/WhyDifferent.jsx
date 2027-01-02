@@ -3,7 +3,7 @@
 import { useEffect, useRef, useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
-import { AnimatePresence, MotionConfig, motion, useInView } from "framer-motion";
+import { MotionConfig, motion, useInView } from "framer-motion";
 import { ArrowRight, BellRing, Bot, Check, Clock, Languages, MessageCircle, ShoppingBag, Sparkles, UserRoundCheck } from "lucide-react";
 import BrandMark from "@/components/common/BrandMark";
 import ChannelLogo from "@/components/common/ChannelLogo";
@@ -238,7 +238,6 @@ function Point({ point, index, active, onActive }) {
 
 export default function WhyDifferent() {
   const [active, setActive] = useState(0);
-  const Active = points[active].Visual;
 
   return (
     <MotionConfig reducedMotion="user">
@@ -265,11 +264,14 @@ export default function WhyDifferent() {
 
             <div className="relative hidden lg:block">
               <div className="sticky top-[calc(50vh-190px)]"><div aria-hidden className="pointer-events-none absolute -inset-10 rounded-full bg-[radial-gradient(closest-side,rgba(242,13,69,.28),transparent)] blur-2xl motion-safe:animate-beam" />
-                <AnimatePresence mode="wait">
-                  <motion.div key={active} initial={{ opacity: 0, y: 18, scale: 0.98 }} animate={{ opacity: 1, y: 0, scale: 1 }} exit={{ opacity: 0, y: -12 }} transition={{ duration: 0.35, ease }}>
-                    <Stage bare={points[active].bare} floats={stageFloats[active]}><Active /></Stage>
-                  </motion.div>
-                </AnimatePresence>
+                {/* All the pictures stay mounted on top of each other, so each is already loaded when its point comes up. */}
+                <div className="grid">
+                  {points.map(({ n, Visual, bare }, index) => (
+                    <div key={n} aria-hidden={index !== active} className={`[grid-area:1/1] transition-[opacity,transform] duration-300 ease-out ${index === active ? "opacity-100" : "pointer-events-none translate-y-3 opacity-0"}`}>
+                      <Stage bare={bare} floats={stageFloats[index]}><Visual /></Stage>
+                    </div>
+                  ))}
+                </div>
               </div>
             </div>
           </div>

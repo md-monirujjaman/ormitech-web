@@ -13,7 +13,7 @@ const fadeMask = {
   WebkitMaskImage: "linear-gradient(to right, transparent, #000 8%, #000 92%, transparent)"
 };
 
-const channels = ["Facebook", "Instagram", "WhatsApp"];
+const channels = ["Facebook", "Messenger", "Instagram", "WhatsApp", "Gmail", "Website"];
 
 export default function DashboardShowcase() {
   const cardRef = useRef(null);
@@ -84,7 +84,7 @@ export default function DashboardShowcase() {
           <p className="mx-auto mt-4 max-w-xl text-[15px] leading-7 text-white/60 sm:text-base">
             Contacts, orders and AI replies from every channel — all in one place, so your team always has the full picture.
           </p>
-          <div className="mt-6 flex items-center justify-center gap-2.5">
+          <div className="mt-6 flex flex-wrap items-center justify-center gap-2.5">
             {channels.map(name => (
               <span key={name} className="flex h-10 w-10 items-center justify-center rounded-xl bg-white shadow-[0_12px_26px_-14px_rgba(242,13,69,.55)] ring-1 ring-white/20">
                 <ChannelLogo name={name} className="h-5 w-5" />

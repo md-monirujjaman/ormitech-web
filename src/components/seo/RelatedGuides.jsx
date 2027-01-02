@@ -1,3 +1,4 @@
+import GuideShowcase from "@/components/seo/GuideShowcase";
 import RelatedLinks from "@/components/seo/RelatedLinks";
 import { getBlogPosts } from "@/lib/blog";
 
@@ -8,5 +9,6 @@ export default async function RelatedGuides({ slugs, latest, title = "Related gu
   const posts = await getBlogPosts().catch(() => []);
   const chosen = slugs ? slugs.map(slug => posts.find(post => post.slug === slug)).filter(Boolean) : posts.filter(post => !post.noindex).slice(0, latest);
   if (chosen.length === 0) return null;
+  if (latest && dark) return <GuideShowcase posts={chosen} title={title} />;
   return <RelatedLinks items={chosen.map(post => ({ path: `/blog/${post.slug}`, title: post.title }))} eyebrow="Blog" title={title} dark={dark} />;
 }

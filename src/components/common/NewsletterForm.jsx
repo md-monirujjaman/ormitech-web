@@ -51,7 +51,7 @@ export default function NewsletterForm() {
         <button
           type="submit"
           disabled={busy}
-          className="shrink-0 rounded-full bg-white px-5 py-2.5 text-[13px] font-semibold text-[#09090D] transition-colors duration-200 hover:bg-[#F43F5E] hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#F43F5E]/70 disabled:cursor-wait disabled:opacity-70"
+          className="shrink-0 rounded-full bg-[#fff] px-5 py-2.5 text-[13px] font-semibold text-[#09090D] transition-colors duration-200 hover:bg-[#F43F5E] hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#F43F5E]/70 disabled:cursor-wait disabled:opacity-70"
         >
           {busy ? "Subscribing…" : "Subscribe"}
         </button>

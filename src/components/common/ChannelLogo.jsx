@@ -1,4 +1,4 @@
-import { Facebook, Instagram, Whatsapp } from "@thesvg/react";
+import { Facebook, Gmail, Instagram, Messenger, Whatsapp } from "@thesvg/react";
 import { Globe } from "lucide-react";
 
 // Official brand marks from @thesvg/react. The "default" variant carries each brand's own colours, including
@@ -7,6 +7,8 @@ const BRANDS = {
   Facebook,
   Instagram,
   WhatsApp: Whatsapp,
+  Messenger,
+  Gmail,
 };
 
 export default function ChannelLogo({ name, className = "" }) {

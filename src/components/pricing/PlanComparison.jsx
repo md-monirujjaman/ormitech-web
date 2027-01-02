@@ -31,6 +31,16 @@ function CellValue({ value, align = "center" }) {
   return <span className="text-[13.5px] font-medium text-navy">{value}</span>;
 }
 
+// The row under the pointer gets a box around it. The box is drawn with inset shadows on the cells, so nothing moves.
+const rowClass = [
+  "border-t border-slate-100",
+  "[&>*]:transition-shadow [&>*]:duration-200",
+  "[&:hover>*]:bg-brand/[.06]",
+  "[&:hover>*]:shadow-[inset_0_1px_0_#F20D45,inset_0_-1px_0_#F20D45]",
+  "[&:hover>*:first-child]:shadow-[inset_0_1px_0_#F20D45,inset_0_-1px_0_#F20D45,inset_1px_0_0_#F20D45]",
+  "[&:hover>*:last-child]:shadow-[inset_0_1px_0_#F20D45,inset_0_-1px_0_#F20D45,inset_-1px_0_0_#F20D45]"
+].join(" ");
+
 function DesktopTable({ openCategories, onToggle }) {
   const { billing, plans } = usePricing();
   const comparison = useMemo(() => getComparison(plans), [plans]);
@@ -75,7 +85,7 @@ function DesktopTable({ openCategories, onToggle }) {
                     type="button"
                     aria-expanded={open}
                     onClick={() => onToggle(category.id)}
-                    className="group flex w-full items-center justify-between px-5 py-3 text-left text-[12px] font-bold uppercase tracking-[.12em] text-navy transition-colors hover:bg-slate-100/80 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-brand/40"
+                    className="group flex w-full items-center justify-between px-5 py-3 text-left text-[12px] font-bold uppercase tracking-[.12em] text-navy transition-colors hover:bg-brand/5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-brand/40"
                   >
                     {category.label}
                     <ChevronDown aria-hidden className={`h-4 w-4 text-slate-500 transition-transform duration-300 group-hover:text-navy ${open ? "rotate-180" : ""}`} />
@@ -89,7 +99,7 @@ function DesktopTable({ openCategories, onToggle }) {
                     initial={{ opacity: 0 }}
                     animate={{ opacity: 1 }}
                     transition={{ duration: 0.25, delay: index * 0.03 }}
-                    className="border-t border-slate-100 transition-colors duration-200 hover:bg-slate-50/70"
+                    className={rowClass}
                   >
                     <th scope="row" className="px-5 py-3 text-sm font-medium text-slate-700">
                       {row.label}
