@@ -1,14 +1,16 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
-import { AnimatePresence, motion, useInView, useReducedMotion } from "framer-motion";
-import { ArrowRight, CheckCheck, ChevronLeft, ImageIcon, Mic, Phone as PhoneIcon, Play, SendHorizontal, Star, Video } from "lucide-react";
+import { memo, useEffect, useRef, useState } from "react";
+import { AnimatePresence, motion, useMotionValueEvent, useReducedMotion, useScroll, useSpring, useTransform } from "framer-motion";
+import { Check, CheckCheck, ChevronLeft, ImageIcon, Mic, Phone as PhoneIcon, Play, SendHorizontal, Star, Video } from "lucide-react";
+import { Messenger } from "@thesvg/react";
 import ChannelLogo from "@/components/common/ChannelLogo";
 import { authLinks } from "@/data/site";
 import { interTight } from "@/styles/fonts";
 
-// "The all-new AI that runs every order is here": a red band with a phone in the middle, where a chat plays from "Assalamualaikum" to
-// the review while the section is on screen. It is an illustration of the product, not live data; "Nokshi" is an invented shop.
+// "The all-new AI that runs every order is here": a pinned red card. A phone rises into view, slides left, and then the chat plays from
+// "Assalamualaikum" to the review as the page scrolls, while the checklist on the right follows it. It is an illustration of the product,
+// not live data; "Nokshi" is an invented shop.
 
 const phases = ["Recognises the post you shared", "Shows the products", "Answers every question", "Takes the order", "Sends the receipt", "Asks for a rating", "Tracks the courier", "Closes with the review"];
 
@@ -134,16 +136,15 @@ function Typing() {
   );
 }
 
-// To show a recording in the phone instead of the coded chat, put the file in public/videos and name it here, for example
-// { src: "/videos/order-journey.mp4", poster: "/videos/order-journey-poster.jpg" }.
+// The chat in the phone is coded. To show a recording first, put the file in public/videos and name it here, for example
+// { src: "/videos/order-journey.mp4", poster: "/videos/order-journey-poster.jpg" }; the coded chat then carries on after it.
 const VIDEO = null;
-
-// How long the finished chat stays before it starts over.
-const REPLAY_AFTER = 6000;
-
+// The part of the story the video covers: items before this index are already in the chat when the coded part takes over.
+// Without a recording the phone opens with the shared post already sent, so it is never blank while it rises.
+const CODED_FROM = VIDEO ? script.findIndex(item => item.p >= 2) : 2;
 const CODED_WIDTH = 300;
 
-// The chat is designed for a 300px wide screen and scaled to whatever width the phone has.
+// The coded chat is designed for a 300px wide screen and scaled to whatever width the phone has, so the text matches the video's.
 function ScaledChat({ visible, typing }) {
   const box = useRef(null);
   const [size, setSize] = useState({ w: CODED_WIDTH, h: 400 });
@@ -200,17 +201,20 @@ function ChatScreen({ visible, typing }) {
   );
 }
 
-// Width drives the size, and the height follows from it, so the frame keeps a phone's shape in every browser.
-function Phone({ children }) {
+const Phone = memo(function Phone({ videoRef, onEnded, onError, onTime, chatOn, visible, typing, still }) {
   return (
-    <div style={{ "--pw": "min(310px, 80vw)", width: "var(--pw)", height: "calc(var(--pw) * 2.03)" }} className="relative box-border rounded-[2.8rem] bg-[#0B0D12] p-[9px] shadow-[0_50px_90px_-30px_rgba(0,0,0,.75)] ring-1 ring-white/15">
-      <div className="relative h-full w-full overflow-hidden rounded-[2.25rem] bg-white">
-        {children}
-        <div aria-hidden className="absolute left-1/2 top-2 z-10 h-[18px] w-[76px] -translate-x-1/2 rounded-full bg-[#0B0D12]" />
+    // Height decides the size and the width follows from it, so the frame keeps a phone's shape on every screen.
+    <div style={{ "--ph": "min(660px, 76vh, calc(100vh - 170px), calc(82vw * 2.03))", height: "var(--ph)", width: "calc(var(--ph) / 2.03)" }} className="relative box-border shrink-0 rounded-[2.8rem] bg-[#0B0D12] p-[9px] shadow-[0_40px_90px_-20px_rgba(0,0,0,.55)] ring-1 ring-white/20">
+      <div className="relative h-full w-full overflow-hidden rounded-[2.2rem] bg-white">
+        {(chatOn || !VIDEO) && <ChatScreen visible={visible} typing={typing} />}
+        {VIDEO && !chatOn && (
+          <video ref={videoRef} src={VIDEO.src} poster={VIDEO.poster} muted playsInline preload="auto" aria-hidden disablePictureInPicture onEnded={onEnded} onError={onError} onTimeUpdate={still ? undefined : event => onTime(event.currentTarget.currentTime)} className="pointer-events-none absolute inset-0 h-full w-full object-cover" />
+        )}
+        <div className="absolute left-1/2 top-2 z-10 h-[18px] w-[72px] -translate-x-1/2 rounded-full bg-[#0B0D12]" />
       </div>
     </div>
   );
-}
+});
 
 const glow = "radial-gradient(60% 55% at 82% 0%,rgba(255,120,150,.28),transparent 70%)";
 const dark = "linear-gradient(135deg,#4A0A1C 0%,#8E0C2E 38%,#C70A3A 62%,#2A0A15 100%)";
@@ -219,62 +223,148 @@ const hexPattern = "url(\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/200
 export default function OrderJourney() {
   const reduced = useReducedMotion();
   const ref = useRef(null);
-  const inView = useInView(ref, { amount: 0.4 });
-  const [visible, setVisible] = useState(1);
+  const { scrollYProgress } = useScroll({ target: ref, offset: ["start start", "end end"] });
+  // Every movement follows an eased copy of the scroll position, so it glides instead of jumping with each wheel step.
+  const progress = useSpring(scrollYProgress, { stiffness: 90, damping: 24, mass: 0.6, restDelta: 0.0005 });
+  const videoRef = useRef(null);
+  // "video": the recording plays. "chat": the coded chat carries on (or plays from the top if the video cannot play).
+  const [mode, setMode] = useState(reduced || !VIDEO ? "chat" : "video");
+  const [videoTime, setVideoTime] = useState(0);
+  const [visible, setVisible] = useState(reduced ? script.length : CODED_FROM);
   const [typing, setTyping] = useState(false);
+  const [started, setStarted] = useState(false);
+  const [wide, setWide] = useState(true);
+  const fromRef = useRef(CODED_FROM);
 
-  // One step at a time while the phone is on screen; off screen it waits where it is. The shop "types" before each of its replies.
   useEffect(() => {
-    if (reduced || VIDEO || !inView) return undefined;
-    if (visible >= script.length) {
-      const replay = setTimeout(() => setVisible(1), REPLAY_AFTER);
-      return () => clearTimeout(replay);
-    }
-    const item = script[visible];
-    const theirs = item.t === "b" || item.t === "carousel" || item.t === "card" || item.t === "receipt" || item.t === "rating";
-    const wait = theirs ? 600 + Math.min(900, (item.text ? item.text.length : 40) * 7) : item.t === "time" ? 250 : 750;
-    setTyping(theirs);
-    const timer = setTimeout(() => {
+    const query = window.matchMedia("(min-width: 1024px)");
+    const sync = () => setWide(query.matches);
+    sync();
+    query.addEventListener("change", sync);
+    return () => query.removeEventListener("change", sync);
+  }, []);
+
+  // Scrolling only drives the card and phone moving into place. Once the phone has settled the recording plays by itself, then the chat
+  // carries on, and everything starts over if the visitor scrolls back up above the section.
+  useMotionValueEvent(scrollYProgress, "change", p => {
+    setStarted(prev => (prev ? p >= 0.3 : p >= 0.52));
+  });
+
+  // The video cannot play (blocked, missing or broken): the coded chat plays the whole story instead.
+  const videoFailed = () => {
+    fromRef.current = 0;
+    setVisible(0);
+    setMode("chat");
+  };
+
+  useEffect(() => {
+    if (reduced) return undefined;
+    const video = videoRef.current;
+    if (!started) {
+      fromRef.current = CODED_FROM;
+      setMode(VIDEO ? "video" : "chat");
+      setVideoTime(0);
+      setVisible(CODED_FROM);
       setTyping(false);
-      setVisible(visible + 1);
-    }, wait);
+      if (video) {
+        video.pause();
+        video.currentTime = 0;
+      }
+      return undefined;
+    }
+    if (video) video.play().catch(videoFailed);
+    return undefined;
+  }, [started, reduced]);
+
+  useEffect(() => {
+    if (reduced || !started || mode !== "chat") return undefined;
+    let timer;
+    const step = i => {
+      if (i >= script.length) return;
+      const item = script[i];
+      const theirs = item.t === "b" || item.t === "carousel" || item.t === "card" || item.t === "receipt" || item.t === "rating";
+      const wait = theirs ? 600 + Math.min(900, (item.text ? item.text.length : 40) * 7) : item.t === "time" ? 250 : 650;
+      setTyping(theirs);
+      timer = setTimeout(() => {
+        setTyping(false);
+        setVisible(i + 1);
+        timer = setTimeout(() => step(i + 1), 200);
+      }, wait);
+    };
+    timer = setTimeout(() => step(fromRef.current), 500);
     return () => clearTimeout(timer);
-  }, [visible, inView, reduced]);
+  }, [started, mode, reduced]);
 
-  const shown = reduced ? script.length : visible;
-  const phase = script[shown - 1].p;
+  // Plain functions, not range arrays: with arrays framer hands the work to the browser's native view timeline, which measures a pinned
+  // (sticky) section wrongly and fades things at the wrong scroll position.
+  const ramp = (p, a, b, from, to) => from + (to - from) * Math.min(1, Math.max(0, (p - a) / (b - a)));
+  const phoneY = useTransform(progress, p => `${ramp(p, 0, 0.3, 58, 0)}vh`);
+  // Moves with a transform (percent of the card width from the centre), not `left`, so scrolling never forces a layout.
+  const phoneShift = useTransform(progress, p => `${ramp(p, 0.3, 0.5, 0, wide ? -21 : 0)}%`);
+  const phoneScale = useTransform(progress, p => ramp(p, 0, 0.34, 1.14, 1));
+  const cardScale = useTransform(progress, p => ramp(p, 0, 0.22, 0.92, 1));
+  const introOpacity = useTransform(progress, p => ramp(p, 0.2, 0.38, 1, 0));
+  const sideOpacity = useTransform(progress, p => ramp(p, 0.4, 0.55, 0, 1));
+  const sideX = useTransform(progress, p => ramp(p, 0.4, 0.55, 48, 0));
 
-  return (
-    <section aria-labelledby="order-journey-title" className={`${interTight.className} relative overflow-hidden text-white`} style={{ backgroundImage: `${hexPattern}, ${glow}, ${dark}` }}>
-      <div className="container-x flex flex-col items-center py-14 text-center sm:py-20">
-        <div ref={ref}>
-          <Phone>
-            {VIDEO ? (
-              <video src={VIDEO.src} poster={VIDEO.poster} autoPlay={!reduced} loop muted playsInline aria-label="An order taken in chat" className="h-full w-full object-cover" />
-            ) : (
-              <ChatScreen visible={shown} typing={typing && !reduced} />
-            )}
-          </Phone>
-        </div>
+  // While the recording plays the step follows its clock (the post is sent in the first second, then the products show).
+  const phase = mode === "video" && !reduced ? (videoTime < 1 ? 0 : 1) : script[Math.max(0, visible - 1)].p;
+  const done = mode === "chat" && visible >= script.length;
 
-        {!VIDEO && <p className="mt-6 inline-flex items-center gap-2 rounded-full bg-white/10 px-4 py-1.5 text-[12.5px] font-semibold ring-1 ring-white/20"><CheckCheck aria-hidden className="h-4 w-4" />{phases[phase]}</p>}
-
-        <h2 id="order-journey-title" className="mt-7 max-w-[18ch] text-[clamp(1.9rem,4.4vw,3.4rem)] font-semibold leading-[1.06] tracking-[-.03em] [text-wrap:balance]">The all-new AI that runs every order is here</h2>
-        <p className="mt-4 max-w-xl text-[15px] leading-7 text-white/85 sm:text-base">From the first hello to the five-star review, the AI answers in your tone, shows your products, takes the order and keeps the customer updated.</p>
-
-        <div className="mt-6 flex flex-wrap items-center justify-center gap-2">
+  const body = (
+    <>
+      <motion.div style={reduced ? undefined : { opacity: introOpacity }} className="pointer-events-none absolute inset-x-0 top-[7vh] z-10 px-6 text-center text-white">
+        <h2 className="mx-auto max-w-[18ch] text-[clamp(1.9rem,4.6vw,3.6rem)] font-semibold leading-[1.05] tracking-[-.03em]">The all-new AI that runs every order is here</h2>
+        <div className="mt-5 flex flex-wrap items-center justify-center gap-2">
           {[["Messenger", "Messenger"], ["Instagram", "Instagram"], ["WhatsApp", "WhatsApp"], ["Website", "Website chat"]].map(([id, label]) => (
-            <span key={id} className="inline-flex items-center gap-1.5 rounded-full border border-white/35 bg-white/10 px-3.5 py-1.5 text-xs font-semibold">
-              <ChannelLogo name={id} className="h-3.5 w-3.5" />
+            <span key={id} className="inline-flex items-center gap-1.5 rounded-full border border-white/40 bg-white/10 px-3.5 py-1.5 text-xs font-semibold">
+              {id === "Messenger" ? <Messenger aria-hidden variant="default" className="h-3.5 w-3.5" /> : <ChannelLogo name={id} className="h-3.5 w-3.5" />}
               {label}
             </span>
           ))}
         </div>
+      </motion.div>
 
-        <a href={authLinks.register} className="group mt-8 inline-flex items-center gap-3 rounded-full bg-[#fff] py-2 pl-7 pr-2 text-sm font-semibold text-[#0B0D12] shadow-[0_18px_40px_-14px_rgba(0,0,0,.55)] transition-transform hover:-translate-y-0.5 focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-white/60">
-          Start free
-          <span className="grid h-9 w-9 place-items-center rounded-full bg-brand text-white"><ArrowRight aria-hidden className="h-4 w-4 transition-transform group-hover:translate-x-0.5" /></span>
-        </a>
+      <motion.div style={reduced ? undefined : { x: phoneShift, willChange: "transform" }} className="absolute inset-0 z-20 flex items-center justify-center">
+        <motion.div style={reduced ? undefined : { y: phoneY, scale: phoneScale, willChange: "transform" }} className="transform-gpu"><Phone videoRef={videoRef} onEnded={() => setMode("chat")} onError={videoFailed} onTime={t => setVideoTime(t < 1 ? 0 : 2)} chatOn={mode === "chat"} visible={visible} typing={typing} still={!!reduced} /></motion.div>
+      </motion.div>
+
+      {/* Phones are narrow: below lg the checklist collapses to one caption above the phone. */}
+      <motion.p style={reduced ? undefined : { opacity: sideOpacity }} className="absolute inset-x-0 top-[3.2vh] z-10 px-6 text-center text-sm font-semibold text-white lg:hidden">{done ? "Done. Ready for the next customer." : phases[phase]}</motion.p>
+
+      <div className="absolute inset-y-0 right-[5%] z-10 hidden w-[min(40%,520px)] items-center lg:flex">
+      <motion.div style={reduced ? undefined : { opacity: sideOpacity, x: sideX }} className="text-white">
+        <h3 className="text-[clamp(2rem,3.6vw,3.4rem)] font-semibold leading-[1.05] tracking-[-.03em]">Every order, start to finish. By itself.</h3>
+        <p className="mt-4 max-w-[44ch] text-base text-white/85">From the first hello to the five-star review, the AI answers in your tone, shows your products, takes the order and keeps the customer updated.</p>
+        <ol className="mt-6 space-y-2">
+          {phases.map((label, i) => {
+            const state = done || i < phase ? "done" : i === phase ? "active" : "todo";
+            return (
+              <li key={label} className={`flex items-center gap-3 text-[15px] transition-opacity ${state === "todo" ? "opacity-45" : "opacity-100"}`}>
+                <span className={`grid h-6 w-6 shrink-0 place-items-center rounded-full text-[11px] font-bold transition ${state === "done" ? "bg-brand text-white" : state === "active" ? "bg-white/25 ring-2 ring-white" : "bg-white/10"}`}>{state === "done" ? <Check aria-hidden className="h-3.5 w-3.5" /> : i + 1}</span>
+                <span className={state === "active" ? "font-semibold" : ""}>{label}</span>
+              </li>
+            );
+          })}
+        </ol>
+        <a href={authLinks.register} className="mt-7 inline-flex items-center gap-2 rounded-full bg-white px-6 py-3 text-sm font-semibold text-[#8E0C2E] shadow-[0_18px_40px_-14px_rgba(0,0,0,.45)] transition hover:-translate-y-0.5">Start free <CheckCheck aria-hidden className="h-4 w-4" /></a>
+      </motion.div>
+      </div>
+    </>
+  );
+
+  if (reduced) {
+    return (
+      <section aria-label="An order from hello to review" className={`${interTight.className} bg-[#05060A] px-3 py-10 md:px-6`}>
+        <div className="relative mx-auto h-[860px] max-w-[1400px] overflow-hidden rounded-[2rem] bg-gradient-to-br from-[#4A0A1C] to-[#C70A3A]" style={{ backgroundImage: `${hexPattern}, ${glow}, ${dark}` }}>{body}</div>
+      </section>
+    );
+  }
+
+  return (
+    <section ref={ref} aria-label="An order from hello to review" className={`${interTight.className} relative h-[250vh] bg-[#05060A] [overflow-anchor:none]`}>
+      <div className="sticky top-0 h-screen pb-3 pt-20 md:pb-6 md:pt-24">
+        <motion.div style={{ scale: cardScale, backgroundImage: `${hexPattern}, ${glow}, ${dark}` }} className="relative mx-3 h-full overflow-hidden rounded-[2rem] shadow-[0_40px_120px_-40px_rgba(242,13,69,.55)] ring-1 ring-white/10 md:mx-6 md:rounded-[2.5rem]">{body}</motion.div>
       </div>
     </section>
   );

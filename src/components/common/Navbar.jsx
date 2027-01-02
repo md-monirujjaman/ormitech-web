@@ -55,7 +55,7 @@ function GlowBorder({ className = "", children }) {
         aria-hidden
         className="pointer-events-none absolute -inset-[100%] [background:conic-gradient(from_0deg,transparent_0_60%,rgba(255,200,214,.9)_82%,#fff_100%)] motion-safe:animate-[spin_2.6s_linear_infinite]"
       />
-      <span className="relative flex w-full whitespace-nowrap">{children}</span>
+      <span className="relative flex w-full">{children}</span>
     </span>
   );
 }
@@ -63,24 +63,20 @@ function GlowBorder({ className = "", children }) {
 const isExternal = href => href.startsWith("http");
 
 const triggerClass = (active, dark) =>
-  `relative isolate inline-flex items-center gap-1 whitespace-nowrap rounded-full px-2.5 py-2.5 xl:px-4 text-[13px] font-semibold transition-colors duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand/30 ${active ? (dark ? "text-white" : "text-brandInk") : dark ? "text-white/70 hover:text-white" : "text-slate-700 hover:text-[#0B0D12]"}`;
+  `relative isolate inline-flex items-center gap-1 rounded-full px-4 py-2.5 text-[13px] font-semibold transition-colors duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand/30 ${active ? (dark ? "text-[#c1093a]" : "text-brandInk") : dark ? "text-[#334155] hover:text-[#101218]" : "text-slate-700 hover:text-[#0B0D12]"}`;
 
 // Pills behind the nav items: a soft grey one follows the pointer, a pink one marks the page you are on.
 function NavPills({ active, hovered, dark }) {
   return (
     <>
-      {hovered && !active && <motion.span layoutId="nav-hover-pill" aria-hidden className={`absolute inset-0 -z-10 rounded-full ${dark ? "bg-white/10" : "bg-slate-100"}`} transition={{ type: "spring", stiffness: 420, damping: 34 }} />}
-      {active && <span aria-hidden className={`absolute inset-0 -z-10 rounded-full ${dark ? "bg-brand/25" : "bg-brand/10"} shadow-[inset_0_0_0_1px_rgba(242,13,69,.16)]`} />}
+      {hovered && !active && <motion.span layoutId="nav-hover-pill" aria-hidden className={`absolute inset-0 -z-10 rounded-full ${dark ? "bg-[#000]/[.05]" : "bg-slate-100"}`} transition={{ type: "spring", stiffness: 420, damping: 34 }} />}
+      {active && <span aria-hidden className={`absolute inset-0 -z-10 rounded-full ${"bg-brand/10"} shadow-[inset_0_0_0_1px_rgba(242,13,69,.16)]`} />}
     </>
   );
 }
 
-// Set to false for the dark bar that floats and shrinks once the page is scrolled.
-const WHITE_BAR = true;
-
-// `darkPage` marks the page as dark (see the theme rules in styles/globals.css); the bar itself is chosen by WHITE_BAR.
-export default function Navbar({ dark: darkPage = true, home = false }) {
-  const dark = darkPage && !WHITE_BAR;
+// `dark` is only passed from the home page: black bar that floats and shrinks once the page is scrolled.
+export default function Navbar({ dark = true, home = false }) {
   const pathname = usePathname();
   const [scrolled, setScrolled] = useState(false);
   const [pillHover, setPillHover] = useState(false);
@@ -126,11 +122,11 @@ export default function Navbar({ dark: darkPage = true, home = false }) {
 
   return (
     <>
-    {darkPage && !home && <span hidden className="dark-flag" />}
-    <header onMouseEnter={() => dark && setPillHover(true)} onMouseLeave={() => setPillHover(false)} className={`${interTight.className} ${WHITE_BAR ? "nav-white shadow-[0_6px_24px_-18px_rgba(0,0,0,.5)]" : ""} fixed inset-x-0 z-50 mx-auto backdrop-blur-xl ${dark ? `transition-[top,width,border-radius,background-color,box-shadow] duration-700 ease-[cubic-bezier(.22,1,.36,1)] ${`top-4 rounded-full border border-white/10 bg-[#0A0B10]/75 shadow-[0_20px_60px_-24px_rgba(242,13,69,.5)] max-lg:w-[94%] ${compact ? "lg:w-[640px]" : "lg:w-[min(98%,1320px)]"}`}` : "top-0 border-b border-slate-200/70 bg-white"}`}>
-      <div className={`${dark ? "px-4 sm:px-6" : "container-x max-xl:!px-4"} flex ${dark ? "h-[68px]" : "h-20"} transition-[height] duration-700 items-center justify-between gap-3 xl:gap-6`}>
+    {dark && !home && <span hidden className="dark-flag" />}
+    <header onMouseEnter={() => dark && setPillHover(true)} onMouseLeave={() => setPillHover(false)} className={`${interTight.className} fixed inset-x-0 z-50 mx-auto backdrop-blur-xl ${dark ? `transition-[top,width,border-radius,background-color,box-shadow] duration-700 ease-[cubic-bezier(.22,1,.36,1)] ${`top-4 rounded-full border ${open ? "border-white/10 bg-[#0A0B10]/75" : "border-[#fff]/60 bg-[#fff]/90"} shadow-[0_20px_60px_-24px_rgba(242,13,69,.5)] max-lg:w-[94%] ${compact ? "lg:w-[640px]" : "lg:w-[min(98%,1320px)]"}`}` : "top-0 border-b border-slate-200/70 bg-white/90"}`}>
+      <div className={`${dark ? "px-4 sm:px-6" : "container-x"} flex ${dark ? "h-[68px]" : "h-20"} transition-[height] duration-700 items-center justify-between gap-6`}>
         <Link href="/" aria-label="OrmiTech home" className="shrink-0 rounded-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand/40">
-          {dark ? <Image src="/images/ormitech-wordmark.png" alt="OrmiTech IT" width={1897} height={272} className={`w-auto object-contain transition-[height] duration-700 h-[22px]`} priority /> : <Image src="/images/ormitech-logo.webp" alt="OrmiTech IT" width={1897} height={275} className="h-7 w-auto object-contain lg:h-[22px] xl:h-7" priority />}
+          {dark ? <Image src={open ? "/images/ormitech-wordmark.png" : "/images/ormitech-logo.webp"} alt="OrmiTech IT" width={1897} height={275} className={`w-auto object-contain transition-[height] duration-700 h-[22px]`} priority /> : <Image src="/images/ormitech-logo.webp" alt="OrmiTech IT" width={1897} height={275} className="h-7 w-auto object-contain" priority />}
         </Link>
 
         <nav aria-label="Main" className={`hidden lg:block transition-[opacity,max-width] duration-500 ${compact ? "pointer-events-none max-w-0 overflow-hidden opacity-0" : "max-w-[800px] opacity-100"}`}>
@@ -173,7 +169,7 @@ export default function Navbar({ dark: darkPage = true, home = false }) {
         </nav>
 
         <div className="hidden items-center gap-3 lg:flex">
-          <a href={authLinks.login} className={`group/login relative inline-flex h-11 items-center gap-2 whitespace-nowrap rounded-[10px] border px-3 xl:px-5 text-[14px] font-semibold ${dark ? "border-white/15 bg-white/[.06] text-white" : "border-slate-200 bg-white text-slate-700"} shadow-[0_8px_18px_-14px_rgba(13,27,61,.4)] transition-[transform,border-color,color,background-color,box-shadow] duration-300 hover:-translate-y-0.5 hover:border-brand/40 ${dark ? "hover:bg-brand/15 hover:text-white" : "hover:bg-[#FFF5F7] hover:text-brandInk"} hover:shadow-[0_14px_26px_-14px_rgba(242,13,69,.35)] focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-brand/20 active:translate-y-0`}>
+          <a href={authLinks.login} className={`group/login relative inline-flex h-11 items-center gap-2 rounded-[10px] border px-5 text-[14px] font-semibold ${dark ? "border-[#0B0D12]/10 bg-[#fff]/70 text-[#334155]" : "border-slate-200 bg-white text-slate-700"} shadow-[0_8px_18px_-14px_rgba(13,27,61,.4)] transition-[transform,border-color,color,background-color,box-shadow] duration-300 hover:-translate-y-0.5 hover:border-brand/40 ${dark ? "hover:bg-brand/15 hover:text-white" : "hover:bg-[#FFF5F7] hover:text-brandInk"} hover:shadow-[0_14px_26px_-14px_rgba(242,13,69,.35)] focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-brand/20 active:translate-y-0`}>
             <LogIn aria-hidden className="h-4 w-4 transition-transform duration-300 group-hover/login:translate-x-0.5" />
             Log in
           </a>
@@ -186,7 +182,7 @@ export default function Navbar({ dark: darkPage = true, home = false }) {
 
         <button
           type="button"
-          className={`flex h-10 w-10 items-center justify-center rounded-lg transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand/30 lg:hidden ${dark ? "text-white hover:bg-white/10" : "text-navy hover:bg-slate-100"}`}
+          className={`flex h-10 w-10 items-center justify-center rounded-lg transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand/30 lg:hidden ${dark ? (open ? "text-white hover:bg-white/10" : "text-[#101218] hover:bg-[#000]/[.05]") : "text-navy hover:bg-slate-100"}`}
           onClick={() => setOpen(value => !value)}
           aria-label={open ? "Close navigation" : "Open navigation"}
           aria-expanded={open}
