@@ -4,7 +4,7 @@ import { useEffect, useRef, useState } from "react";
 import { AnimatePresence, MotionConfig, motion } from "framer-motion";
 import { ArrowUpRight, CheckCircle2, Clock3, Loader2, Mail, MapPin, Phone, Send } from "lucide-react";
 import { ease } from "@/components/ui/Reveal";
-import { business, tradeLicenseLine } from "@/data/business";
+import { business } from "@/data/business";
 import { interTight } from "@/styles/fonts";
 
 // Enquiry types that other pages can link to with /contact?topic=…
@@ -16,7 +16,7 @@ const TOPICS = {
 const SUBJECTS = ["General enquiry", "Product demo", "Enterprise enquiry", "Support"];
 
 const contactDetails = [
-  { icon: MapPin, label: "Our office", lines: [{ text: business.address }, { text: tradeLicenseLine }] },
+  { icon: MapPin, label: "Our office", lines: [{ text: business.address }] },
   { icon: Mail, label: "Email us", lines: [{ text: "contact@ormitechit.com", href: "mailto:contact@ormitechit.com" }, { text: "support@ormitechit.com", href: "mailto:support@ormitechit.com" }] },
   {
     icon: Phone,
