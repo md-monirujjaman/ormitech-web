@@ -19,7 +19,7 @@ export default function BusinessImpact() {
           </div>
           <Stagger as="ul" stagger={0.08} className="divide-y divide-slate-100">
             {impact.rows.map(([before, after]) => (
-              <StaggerItem as="li" key={before} className="group grid transition-colors duration-300 hover:bg-slate-50/60 sm:grid-cols-2">
+              <StaggerItem as="li" key={before} className="group grid transition-colors duration-300 hover:bg-brand/[.06] sm:grid-cols-2">
                 <p className="flex items-start gap-3 px-6 py-4 text-[15px] text-slate-500">
                   <span aria-hidden className="mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-slate-100 text-slate-400">
                     <X className="h-3 w-3" strokeWidth={3} />
