@@ -7,7 +7,7 @@ import { Check, ChevronDown, Minus } from "lucide-react";
 import ButtonLink from "@/components/common/ButtonLink";
 import Reveal, { ease } from "@/components/ui/Reveal";
 import SectionHeading from "@/components/ui/SectionHeading";
-import { getComparison, getPriceLabel } from "@/data/pricing";
+import { defaultCurrency, formatMoney, getComparison, getPlanPrice, getPriceLabel } from "@/data/pricing";
 import { usePricing } from "./PricingProvider";
 
 function CellValue({ value, align = "center" }) {
@@ -41,12 +41,29 @@ const rowClass = [
   "[&:hover>*:last-child]:shadow-[inset_0_1px_0_#F20D45,inset_0_-1px_0_#F20D45,inset_-1px_0_0_#F20D45]"
 ].join(" ");
 
+// The plan names and prices stay under the site's top bar while the rows scroll. The strip drawn above the stuck cells hides the
+// rows passing behind that bar; until the cells are stuck it lies outside the table and is clipped away.
+const headCell = "sticky top-24 z-10 bg-white align-bottom shadow-[0_1px_0_rgba(255,255,255,.12),0_16px_24px_-18px_rgba(0,0,0,.9)] before:pointer-events-none before:absolute before:inset-x-0 before:bottom-full before:h-24 before:bg-[#05060A]";
+
+// A plan's offer in the table header: the price without it, struck through, and how much is off.
+function HeadOffer({ plan }) {
+  const { billing } = usePricing();
+  const price = getPlanPrice(plan, "monthly", billing);
+  if (price?.original == null) return null;
+  return (
+    <span className="mt-0.5 flex flex-wrap items-center justify-center gap-x-1.5 whitespace-nowrap text-[11px] font-normal">
+      <s className="text-slate-500">{formatMoney(price.original, defaultCurrency(billing), billing)}</s>
+      <span className="font-bold text-brand">{plan.discount.percent}% off</span>
+    </span>
+  );
+}
+
 function DesktopTable({ openCategories, onToggle }) {
   const { billing, plans } = usePricing();
   const comparison = useMemo(() => getComparison(plans), [plans]);
   return (
-    <div className="mt-12 hidden overflow-x-auto rounded-2xl border border-slate-200/80 bg-white shadow-[0_24px_48px_-36px_rgba(13,27,61,.35)] md:block">
-      <table className="w-full min-w-[760px] border-collapse text-left">
+    <div className="mt-12 hidden overflow-clip rounded-2xl border border-slate-200/80 bg-white shadow-[0_24px_48px_-36px_rgba(13,27,61,.35)] md:block">
+      <table className="w-full border-collapse text-left">
         <caption className="sr-only">Features included in each OrmiTech plan</caption>
         <colgroup>
           <col className="w-[32%]" />
@@ -55,15 +72,16 @@ function DesktopTable({ openCategories, onToggle }) {
           ))}
         </colgroup>
         <thead>
-          <tr className="border-b border-slate-200/80">
-            <th scope="col" className="px-5 py-5 align-bottom text-sm font-semibold text-slate-500">
+          <tr>
+            <th scope="col" className={`${headCell} px-3 py-4 text-sm font-semibold text-slate-500 lg:px-5`}>
               Features
             </th>
             {plans.map(plan => (
-              <th key={plan.id} scope="col" className="px-3 py-5 text-center align-bottom">
-                {plan.popular && <span className="mb-2 inline-block rounded-full bg-brand px-2 py-0.5 text-[10px] font-bold uppercase tracking-[.12em] text-white">Most popular</span>}
+              <th key={plan.id} scope="col" className={`${headCell} px-1.5 py-4 text-center lg:px-3 ${plan.popular ? "!shadow-[inset_0_3px_0_#F20D45,0_1px_0_rgba(255,255,255,.12),0_16px_24px_-18px_rgba(0,0,0,.9)]" : ""}`}>
+                {plan.popular && <span className="mb-2 inline-block rounded-full bg-brand px-2 py-0.5 text-[9px] font-bold uppercase tracking-[.06em] text-white lg:text-[10px] lg:tracking-[.12em]">Most popular</span>}
                 <span className="block text-base font-semibold text-navy">{plan.name}</span>
                 <span className="block text-[13px] font-normal text-slate-500">{getPriceLabel(plan, "monthly", billing)}</span>
+                <HeadOffer plan={plan} />
                 <Link
                   href={plan.cta.href}
                   className="mt-2.5 inline-block rounded text-[13px] font-semibold text-brandInk underline-offset-4 hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand/30"
@@ -146,9 +164,14 @@ function MobileComparison() {
         </div>
       </fieldset>
 
-      <div className="mt-4 rounded-2xl border border-slate-200/80 bg-white p-4">
-        <p className="text-sm text-slate-600">{selected.tagline}</p>
-        <ButtonLink href={selected.cta.href} variant={selected.popular ? "primary" : "secondary"} arrow className="mt-3 w-full">
+      <p className="mt-4 text-sm text-slate-600">{selected.tagline}</p>
+      {/* Stays on screen while the chosen plan's features scroll past. */}
+      <div className="sticky top-24 z-10 mt-3 rounded-2xl border border-brand/30 bg-white p-3 shadow-[0_18px_30px_-20px_rgba(0,0,0,.9)]">
+        <p className="flex items-baseline justify-between gap-3">
+          <span className="text-sm font-semibold text-navy">{selected.name}</span>
+          <span className="text-[13px] text-slate-500">{getPriceLabel(selected, "monthly", billing)}</span>
+        </p>
+        <ButtonLink href={selected.cta.href} variant={selected.popular ? "primary" : "secondary"} arrow className="mt-2 w-full">
           {selected.cta.label}
         </ButtonLink>
       </div>

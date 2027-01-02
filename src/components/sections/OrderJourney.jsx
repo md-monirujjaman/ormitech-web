@@ -1,8 +1,8 @@
 "use client";
 
 import { memo, useEffect, useRef, useState } from "react";
-import { AnimatePresence, motion, useMotionValueEvent, useReducedMotion, useScroll, useTransform } from "framer-motion";
-import { Check, CheckCheck, Play, Star } from "lucide-react";
+import { AnimatePresence, motion, useMotionValueEvent, useReducedMotion, useScroll, useSpring, useTransform } from "framer-motion";
+import { Check, CheckCheck, ChevronLeft, ImageIcon, Mic, Phone as PhoneIcon, Play, SendHorizontal, Star, Video } from "lucide-react";
 import { Messenger } from "@thesvg/react";
 import ChannelLogo from "@/components/common/ChannelLogo";
 import { authLinks } from "@/data/site";
@@ -136,11 +136,12 @@ function Typing() {
   );
 }
 
-// The phone shows a recorded chat (VIDEO) for the first part. When it ends, the chat region is covered by the coded chat, which carries on
-// from the same place; the video's own header and message bar stay in view underneath, so it looks like one continuous screen.
-const VIDEO = { src: "/videos/order-journey.mp4", poster: "/videos/order-journey-poster.jpg", w: 594, h: 956, chatTop: 13.2, chatBottom: 11.2 };
+// The chat in the phone is coded. To show a recording first, put the file in public/videos and name it here, for example
+// { src: "/videos/order-journey.mp4", poster: "/videos/order-journey-poster.jpg" }; the coded chat then carries on after it.
+const VIDEO = null;
 // The part of the story the video covers: items before this index are already in the chat when the coded part takes over.
-const CODED_FROM = script.findIndex(item => item.p >= 2);
+// Without a recording the phone opens with the shared post already sent, so it is never blank while it rises.
+const CODED_FROM = VIDEO ? script.findIndex(item => item.p >= 2) : 2;
 const CODED_WIDTH = 300;
 
 // The coded chat is designed for a 300px wide screen and scaled to whatever width the phone has, so the text matches the video's.
@@ -174,33 +175,42 @@ function ScaledChat({ visible, typing }) {
   );
 }
 
+function ChatScreen({ visible, typing }) {
+  return (
+    <div className="flex h-full flex-col bg-white pt-8">
+      <div aria-hidden className="flex items-center gap-2 border-b border-slate-100 px-3 pb-2">
+        <ChevronLeft className="h-4 w-4 text-[#0084FF]" />
+        <span className="grid h-7 w-7 place-items-center rounded-full bg-gradient-to-br from-brand to-[#8E0C2E] text-[12px] font-bold text-white">N</span>
+        <span className="min-w-0 flex-1 leading-tight">
+          <span className="block truncate text-[12px] font-semibold text-slate-900">Nokshi</span>
+          <span className="block text-[10px] text-emerald-600">Active now</span>
+        </span>
+        <PhoneIcon className="h-4 w-4 text-[#0084FF]" />
+        <Video className="h-4 w-4 text-[#0084FF]" />
+      </div>
+      <div className="min-h-0 flex-1">
+        <ScaledChat visible={visible} typing={typing} />
+      </div>
+      <div aria-hidden className="flex items-center gap-2 px-3 pb-3 pt-1.5">
+        <ImageIcon className="h-4 w-4 text-[#0084FF]" />
+        <Mic className="h-4 w-4 text-[#0084FF]" />
+        <span className="flex-1 rounded-full bg-[#F0F0F0] px-3 py-1.5 text-[11px] text-slate-400">Message</span>
+        <SendHorizontal className="h-4 w-4 text-[#0084FF]" />
+      </div>
+    </div>
+  );
+}
+
 const Phone = memo(function Phone({ videoRef, onEnded, onError, onTime, chatOn, visible, typing, still }) {
   return (
-    // Size is spelled out in both directions (height, and width from the video's ratio) instead of leaving the width to `aspect-ratio` inside a flex
-    // box: some browsers resolve that wrongly and stretch the frame into a tablet shape.
-    <div style={{ "--ph": "min(660px, 76vh, calc((84vw - 18px) * 1.609 + 18px))", height: "var(--ph)", width: `calc((var(--ph) - 18px) * ${VIDEO.w / VIDEO.h} + 18px)` }} className="relative box-border shrink-0 rounded-[2.8rem] bg-[#0B0D12] p-[9px] shadow-[0_40px_90px_-20px_rgba(0,0,0,.55)] ring-1 ring-white/20">
+    // Height decides the size and the width follows from it, so the frame keeps a phone's shape on every screen.
+    <div style={{ "--ph": "min(660px, 76vh, calc(100vh - 170px), calc(82vw * 2.03))", height: "var(--ph)", width: "calc(var(--ph) / 2.03)" }} className="relative box-border shrink-0 rounded-[2.8rem] bg-[#0B0D12] p-[9px] shadow-[0_40px_90px_-20px_rgba(0,0,0,.55)] ring-1 ring-white/20">
       <div className="relative h-full w-full overflow-hidden rounded-[2.2rem] bg-white">
-        <img src={VIDEO.poster} alt="" aria-hidden draggable="false" className="absolute inset-0 h-full w-full object-cover" />
-        {!still && (
-          <video
-            ref={videoRef}
-            src={VIDEO.src}
-            poster={VIDEO.poster}
-            muted
-            playsInline
-            preload="auto"
-            aria-hidden
-            disablePictureInPicture
-            onEnded={onEnded}
-            onError={onError}
-            onTimeUpdate={event => onTime(event.currentTarget.currentTime)}
-            className="pointer-events-none absolute inset-0 h-full w-full object-cover"
-          />
+        {(chatOn || !VIDEO) && <ChatScreen visible={visible} typing={typing} />}
+        {VIDEO && !chatOn && (
+          <video ref={videoRef} src={VIDEO.src} poster={VIDEO.poster} muted playsInline preload="auto" aria-hidden disablePictureInPicture onEnded={onEnded} onError={onError} onTimeUpdate={still ? undefined : event => onTime(event.currentTarget.currentTime)} className="pointer-events-none absolute inset-0 h-full w-full object-cover" />
         )}
         <div className="absolute left-1/2 top-2 z-10 h-[18px] w-[72px] -translate-x-1/2 rounded-full bg-[#0B0D12]" />
-        <div style={{ top: `${VIDEO.chatTop}%`, bottom: `${VIDEO.chatBottom}%` }} className={`absolute inset-x-0 bg-white transition-opacity duration-500 ${chatOn ? "opacity-100" : "pointer-events-none opacity-0"}`}>
-          <ScaledChat visible={visible} typing={typing} />
-        </div>
       </div>
     </div>
   );
@@ -214,9 +224,11 @@ export default function OrderJourney() {
   const reduced = useReducedMotion();
   const ref = useRef(null);
   const { scrollYProgress } = useScroll({ target: ref, offset: ["start start", "end end"] });
+  // Every movement follows an eased copy of the scroll position, so it glides instead of jumping with each wheel step.
+  const progress = useSpring(scrollYProgress, { stiffness: 90, damping: 24, mass: 0.6, restDelta: 0.0005 });
   const videoRef = useRef(null);
   // "video": the recording plays. "chat": the coded chat carries on (or plays from the top if the video cannot play).
-  const [mode, setMode] = useState(reduced ? "chat" : "video");
+  const [mode, setMode] = useState(reduced || !VIDEO ? "chat" : "video");
   const [videoTime, setVideoTime] = useState(0);
   const [visible, setVisible] = useState(reduced ? script.length : CODED_FROM);
   const [typing, setTyping] = useState(false);
@@ -250,7 +262,7 @@ export default function OrderJourney() {
     const video = videoRef.current;
     if (!started) {
       fromRef.current = CODED_FROM;
-      setMode("video");
+      setMode(VIDEO ? "video" : "chat");
       setVideoTime(0);
       setVisible(CODED_FROM);
       setTyping(false);
@@ -286,12 +298,14 @@ export default function OrderJourney() {
   // Plain functions, not range arrays: with arrays framer hands the work to the browser's native view timeline, which measures a pinned
   // (sticky) section wrongly and fades things at the wrong scroll position.
   const ramp = (p, a, b, from, to) => from + (to - from) * Math.min(1, Math.max(0, (p - a) / (b - a)));
-  const phoneY = useTransform(scrollYProgress, p => `${ramp(p, 0, 0.3, 58, 0)}vh`);
+  const phoneY = useTransform(progress, p => `${ramp(p, 0, 0.3, 58, 0)}vh`);
   // Moves with a transform (percent of the card width from the centre), not `left`, so scrolling never forces a layout.
-  const phoneShift = useTransform(scrollYProgress, p => `${ramp(p, 0.3, 0.5, 0, wide ? -21 : 0)}%`);
-  const introOpacity = useTransform(scrollYProgress, p => ramp(p, 0.2, 0.38, 1, 0));
-  const sideOpacity = useTransform(scrollYProgress, p => ramp(p, 0.4, 0.55, 0, 1));
-  const sideX = useTransform(scrollYProgress, p => ramp(p, 0.4, 0.55, 48, 0));
+  const phoneShift = useTransform(progress, p => `${ramp(p, 0.3, 0.5, 0, wide ? -21 : 0)}%`);
+  const phoneScale = useTransform(progress, p => ramp(p, 0, 0.34, 1.14, 1));
+  const cardScale = useTransform(progress, p => ramp(p, 0, 0.22, 0.92, 1));
+  const introOpacity = useTransform(progress, p => ramp(p, 0.2, 0.38, 1, 0));
+  const sideOpacity = useTransform(progress, p => ramp(p, 0.4, 0.55, 0, 1));
+  const sideX = useTransform(progress, p => ramp(p, 0.4, 0.55, 48, 0));
 
   // While the recording plays the step follows its clock (the post is sent in the first second, then the products show).
   const phase = mode === "video" && !reduced ? (videoTime < 1 ? 0 : 1) : script[Math.max(0, visible - 1)].p;
@@ -312,7 +326,7 @@ export default function OrderJourney() {
       </motion.div>
 
       <motion.div style={reduced ? undefined : { x: phoneShift, willChange: "transform" }} className="absolute inset-0 z-20 flex items-center justify-center">
-        <motion.div style={reduced ? undefined : { y: phoneY, willChange: "transform" }} className="transform-gpu"><Phone videoRef={videoRef} onEnded={() => setMode("chat")} onError={videoFailed} onTime={t => setVideoTime(t < 1 ? 0 : 2)} chatOn={mode === "chat"} visible={visible} typing={typing} still={!!reduced} /></motion.div>
+        <motion.div style={reduced ? undefined : { y: phoneY, scale: phoneScale, willChange: "transform" }} className="transform-gpu"><Phone videoRef={videoRef} onEnded={() => setMode("chat")} onError={videoFailed} onTime={t => setVideoTime(t < 1 ? 0 : 2)} chatOn={mode === "chat"} visible={visible} typing={typing} still={!!reduced} /></motion.div>
       </motion.div>
 
       {/* Phones are narrow: below lg the checklist collapses to one caption above the phone. */}
@@ -350,7 +364,7 @@ export default function OrderJourney() {
   return (
     <section ref={ref} aria-label="An order from hello to review" className={`${interTight.className} relative h-[250vh] bg-[#05060A] [overflow-anchor:none]`}>
       <div className="sticky top-0 h-screen pb-3 pt-20 md:pb-6 md:pt-24">
-        <div className="relative mx-3 h-full overflow-hidden rounded-[2rem] shadow-[0_40px_120px_-40px_rgba(242,13,69,.55)] ring-1 ring-white/10 md:mx-6 md:rounded-[2.5rem]" style={{ backgroundImage: `${hexPattern}, ${glow}, ${dark}` }}>{body}</div>
+        <motion.div style={{ scale: cardScale, backgroundImage: `${hexPattern}, ${glow}, ${dark}` }} className="relative mx-3 h-full overflow-hidden rounded-[2rem] shadow-[0_40px_120px_-40px_rgba(242,13,69,.55)] ring-1 ring-white/10 md:mx-6 md:rounded-[2.5rem]">{body}</motion.div>
       </div>
     </section>
   );

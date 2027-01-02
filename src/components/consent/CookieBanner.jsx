@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import { Cookie } from "lucide-react";
 import { useEffect, useId, useRef, useState } from "react";
 import { useConsent } from "@/components/consent/ConsentProvider";
 import { interTight } from "@/styles/fonts";
@@ -9,9 +10,9 @@ const RED = "#e10032";
 
 // Accept All and Reject All share one class so neither is easier to see or reach than the other.
 const equalButton =
-  "inline-flex min-h-[44px] flex-1 items-center justify-center rounded-full border px-5 text-[14px] font-semibold transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-offset-2 focus-visible:ring-offset-[#0A0A0C]";
+  "inline-flex min-h-[44px] flex-1 items-center justify-center whitespace-nowrap rounded-xl border px-4 text-[14px] font-semibold transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-offset-2 focus-visible:ring-offset-[#0A0A0C]";
 const solidButton = `${equalButton} border-[#e10032] bg-[#e10032] text-white hover:bg-[#c4002c]`;
-const outlineButton = `${equalButton} border-white bg-white text-[#0A0A0C] hover:bg-zinc-200`;
+const outlineButton = `${equalButton} border-[#fff] bg-[#fff] text-[#0A0A0C] hover:bg-[#e4e4e7]`;
 const linkButton =
   "inline-flex min-h-[44px] items-center justify-center rounded-full px-4 text-[14px] font-semibold text-white underline decoration-white/40 underline-offset-4 transition-colors hover:decoration-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white";
 
@@ -32,7 +33,7 @@ function Switch({ id, checked, onChange, disabled, label, describedBy }) {
         checked ? "border-[#e10032] bg-[#e10032]" : "border-white/30 bg-white/10"
       } ${disabled ? "cursor-not-allowed opacity-70" : "cursor-pointer"}`}
     >
-      <span aria-hidden className={`absolute top-0.5 h-5 w-5 rounded-full bg-white transition-all ${checked ? "left-[24px]" : "left-0.5"}`} />
+      <span aria-hidden className={`absolute top-0.5 h-5 w-5 rounded-full bg-[#fff] transition-all ${checked ? "left-[24px]" : "left-0.5"}`} />
     </button>
   );
 }
@@ -174,20 +175,26 @@ export default function CookieBanner() {
       {showBanner && (
         <section
           aria-label="Cookie consent"
-          className={`${interTight.className} fixed inset-x-3 bottom-3 z-[2147482000] mx-auto max-w-[560px] rounded-3xl border border-white/10 bg-[#0A0A0C] p-5 text-white shadow-[0_30px_90px_-20px_rgba(0,0,0,.85)] sm:inset-x-auto sm:bottom-5 sm:left-5 sm:mx-0 sm:p-6`}
+          className={`${interTight.className} fixed inset-x-3 bottom-3 z-[2147482000] mx-auto max-w-[440px] overflow-hidden rounded-2xl border border-white/[.12] bg-[#0E0F14]/95 text-white shadow-[0_32px_80px_-24px_rgba(0,0,0,.9),0_0_0_1px_rgba(225,0,50,.08)] backdrop-blur-xl sm:inset-x-auto sm:bottom-5 sm:left-5 sm:mx-0`}
         >
-          <span aria-hidden className="absolute inset-x-6 top-0 h-[2px] rounded-full" style={{ background: `linear-gradient(90deg, ${RED}, transparent)` }} />
-          <h2 className="text-[17px] font-semibold tracking-[-.01em]">Your cookie choices</h2>
-          <p className="mt-2 text-[13.5px] leading-6 text-zinc-300">
-            We use essential storage to run this website. With your permission we also use analytics (Google Analytics) to see how it is used. We do not use advertising cookies.
-            Read our <Link href="/privacy#cookies" className="font-semibold text-white underline underline-offset-4">Privacy Policy</Link>.
-          </p>
-          <div className="mt-4 flex flex-col gap-2.5 sm:flex-row">
-            <button type="button" className={outlineButton} onClick={rejectAll}>Reject All</button>
-            <button type="button" className={solidButton} onClick={acceptAll}>Accept All</button>
-          </div>
-          <div className="mt-1 flex justify-center">
-            <button type="button" className={linkButton} onClick={openSettings}>Customize</button>
+          <span aria-hidden className="absolute inset-x-0 top-0 h-[2px]" style={{ background: `linear-gradient(90deg, transparent, ${RED}, transparent)` }} />
+          <span aria-hidden className="pointer-events-none absolute -right-16 -top-20 h-44 w-44 rounded-full bg-[radial-gradient(closest-side,rgba(225,0,50,.22),transparent)]" />
+          <div className="relative p-5">
+            <div className="flex items-center gap-3">
+              <span aria-hidden className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-[#e10032]/30 bg-[#e10032]/10 text-[#FF5C7A]">
+                <Cookie className="h-5 w-5" strokeWidth={1.9} />
+              </span>
+              <h2 className="text-[16.5px] font-semibold tracking-[-.01em]">We value your privacy</h2>
+            </div>
+            <p className="mt-3 text-[13px] leading-[1.65] text-zinc-300">
+              We use essential storage to run this website. With your permission we also use analytics (Google Analytics) to see how it is used. We do not use advertising cookies.
+              Read our <Link href="/privacy#cookies" className="font-semibold text-white underline decoration-white/40 underline-offset-4 hover:decoration-white">Privacy Policy</Link>.
+            </p>
+            <div className="mt-4 grid grid-cols-2 gap-2">
+              <button type="button" className={solidButton} onClick={acceptAll}>Accept All</button>
+              <button type="button" className={outlineButton} onClick={rejectAll}>Reject All</button>
+              <button type="button" className={`${equalButton} col-span-2 border-white/15 bg-white/[.04] text-white hover:border-white/30 hover:bg-white/10`} onClick={openSettings}>More Choices</button>
+            </div>
           </div>
         </section>
       )}

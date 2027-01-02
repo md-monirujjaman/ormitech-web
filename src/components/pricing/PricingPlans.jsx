@@ -8,7 +8,7 @@ import { buttonClasses, ButtonShine } from "@/components/common/ButtonLink";
 import { DotGrid, Pill } from "@/components/sections/kit";
 import { Spotlight } from "@/components/ui/effects";
 import { Stagger, StaggerItem, ease } from "@/components/ui/Reveal";
-import { FREE_TRIAL_NOTE, formatMoney, getPlanPrice, getPricingConfig } from "@/data/pricing";
+import { FREE_TRIAL_NOTE, formatMoney, formatSaving, formatYearly, getPlanPrice, getPricingConfig } from "@/data/pricing";
 import { usePricing } from "./PricingProvider";
 import EnterpriseBanner from "./EnterpriseBanner";
 
@@ -114,7 +114,7 @@ function priceNote(plan, period, price, currency, billing) {
   if (!price) return plan.priceNote;
   if (plan.monthlyPrice === 0) return FREE_TRIAL_NOTE;
   const ends = price.original !== null ? endsOn(plan.discount) : null;
-  const billed = period === "annual" ? `Billed yearly · ${formatMoney(price.yearly, currency, billing)} per year` : "Billed monthly";
+  const billed = period === "annual" ? `Billed yearly · ${formatYearly(price.perMonth, currency, billing)} per year` : "Billed monthly";
   return ends ? `${billed} · offer ends ${ends}` : billed;
 }
 
@@ -154,6 +154,14 @@ function PlanCard({ plan, period, currency, billing, reserveOfferRow }) {
           <Icon className="h-5 w-5" strokeWidth={2.3} />
         </span>
 
+        {hasOffer && (
+          // The corner offer, set per plan in the admin panel (Pricing → the plan → Discount).
+          <p className="absolute right-3 top-5 flex max-w-[calc(100%-5rem)] items-center gap-1.5 rounded-full bg-gradient-to-r from-brand to-[#C1093A] py-1 pl-3 pr-1 text-[10.5px] font-bold uppercase tracking-[.06em] text-white shadow-[0_10px_22px_-8px_rgba(242,13,69,.85)]">
+            <span className="truncate">{plan.discount.label || "Special offer"}</span>
+            <span className="shrink-0 rounded-full bg-[#fff] px-1.5 py-0.5 text-[#C1093A] tabular-nums">{plan.discount.percent}% off</span>
+          </p>
+        )}
+
         <h3 id={titleId} className="relative mt-3.5 text-[21px] font-bold tracking-[-0.02em] text-[#0B0D12]">
           {plan.name}
         </h3>
@@ -163,8 +171,8 @@ function PlanCard({ plan, period, currency, billing, reserveOfferRow }) {
         {!hasOffer && reserveOfferRow && <div aria-hidden className="mt-3.5 h-5" />}
         {hasOffer && (
           <p className="relative mt-3.5 flex h-5 items-center gap-2 text-[12px]">
-            <span className="rounded-full bg-brand/10 px-2 py-0.5 font-bold uppercase tracking-[.06em] text-brand">{plan.discount.label || `Save ${plan.discount.percent}%`}</span>
-            <span className="text-slate-400 line-through tabular-nums">{formatMoney(price.original, currency, billing)}</span>
+            <s className="text-[17px] font-medium text-slate-400 tabular-nums"><span className="sr-only">Regular price </span>{formatMoney(price.original, currency, billing)}</s>
+            <span className="rounded-full bg-brand/10 px-2 py-0.5 text-[11px] font-bold text-brand tabular-nums">Save {formatSaving(price, currency, billing)}</span>
           </p>
         )}
         <div className={`relative flex min-h-[42px] items-end gap-1.5 ${hasOffer || reserveOfferRow ? "mt-1.5" : "mt-4"}`}>
