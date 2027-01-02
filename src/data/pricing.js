@@ -114,6 +114,29 @@ export function formatMoney(amount, currencyId = "usd", config = billing) {
   return `${currency.symbol}${text}`;
 }
 
+// The currency the page opens in, used wherever there is no currency switch.
+export function defaultCurrency(config = billing) {
+  return (config.currencies.find(item => item.id === "bdt") ?? config.currencies[0]).id;
+}
+
+// A price in the chosen currency, rounded as it is shown and charged.
+export function shownAmount(amount, currencyId = "usd", config = billing) {
+  const currency = config.currencies.find(item => item.id === currencyId) ?? config.currencies[0];
+  return Math.round((amount * currency.rate) / currency.round) * currency.round;
+}
+
+// What a year costs: twelve of the monthly price as shown, which is what the API charges (`plan-pricing.ts`).
+export function formatYearly(perMonth, currencyId = "usd", config = billing) {
+  const currency = config.currencies.find(item => item.id === currencyId) ?? config.currencies[0];
+  return formatMoney((shownAmount(perMonth, currencyId, config) * 12) / currency.rate, currencyId, config);
+}
+
+// What the plan's own discount takes off each month, as the difference between the two prices on the card.
+export function formatSaving(price, currencyId = "usd", config = billing) {
+  const currency = config.currencies.find(item => item.id === currencyId) ?? config.currencies[0];
+  return formatMoney((shownAmount(price.original, currencyId, config) - shownAmount(price.perMonth, currencyId, config)) / currency.rate, currencyId, config);
+}
+
 export function formatNumber(value) {
   return value === null ? "Custom" : value.toLocaleString("en-US");
 }
@@ -141,7 +164,7 @@ export function getPlanPrice(plan, period, config = billing) {
 export function getPriceLabel(plan, period = "monthly", config = billing) {
   const price = getPlanPrice(plan, period, config);
   if (!price) return plan.priceLabel;
-  return plan.monthlyPrice === 0 ? `${formatPrice(0, config)} for 7 days` : `${formatPrice(price.perMonth, config)} / month`;
+  return plan.monthlyPrice === 0 ? `${formatMoney(0, defaultCurrency(config), config)} for 7 days` : `${formatMoney(price.perMonth, defaultCurrency(config), config)} / month`;
 }
 
 export const pricingHero = {
